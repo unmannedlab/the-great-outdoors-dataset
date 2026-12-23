@@ -241,6 +241,6 @@ permalink: /
         <p>Maggie Wigness, Philip Osteen, Tim Overbye, Christian Ellis, Long Quang</p>
       </div>
     </div>
-    <p class="license-note">All datasets and code on this page are copyrighted by the authors and published under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 License.</p>
+    <p class="license-note">All datasets on this page are copyrighted by the authors and published under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 License. The <a href="https://github.com/maskjp/go-devkit">go-devkit</a> Python toolkit is released under the Apache License 2.0.</p>
   </div>
 </section>

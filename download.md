@@ -48,10 +48,10 @@ permalink: /download/
         <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset">Open Bucket</a>
       </article>
       <article class="card download-card">
-        <span class="tag">Python SDK &amp; CLI</span>
+        <span class="tag">Python SDK &amp; CLI (Apache-2.0)</span>
         <h3>Great Outdoors Devkit</h3>
-        <p>Official Python toolkit (<code>go-devkit</code>) for downloading, calibration transforms, radar timestamp syncing, KITTI/Oxford/MCAP export, benchmark evaluation, and AI agent skills/MCP.</p>
-        <code>pip install great-outdoors-devkit &amp;&amp; go-devkit list</code>
+        <p>Official Python toolkit (<code>go-devkit</code>) for downloading, calibration transforms, radar timestamp syncing, KITTI/Oxford/MCAP export, benchmark evaluation, and AI agent skills/MCP: <code>pip install git+https://github.com/maskjp/go-devkit.git</code></p>
+        <a class="button" href="https://github.com/maskjp/go-devkit">Open GitHub</a>
       </article>
     </div>
   </div>
