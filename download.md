@@ -17,7 +17,10 @@ permalink: /download/
 <section class="section section--notice">
   <div class="wrap">
     <div class="notice">
-      <strong>Known issue:</strong> The 2024 dataset contains partial LiDAR data loss.
+      <strong>Dataset notes &amp; known issues:</strong>
+      (1) The 2024 dataset contains partial LiDAR data loss.
+      (2) Sensor mounting changed between <code>2024</code> and <code>2025</code> (<code>ouster_center_link</code> moved); all January 2025 sequences share the same physical rig, with <code>*_newcal.bag</code> containing updated camera <code>/tf_static</code> transforms. Use the two calibration files below (<code>calib_2024.yaml</code>, <code>calib_2025.yaml</code>) for LiDAR&harr;Radar and LiDAR&harr;RTK GPS.
+      (3) Navtech radar header timestamps drifted on <code>2025-01-23-*</code>, <code>tamu_full_high_speed_run_1</code>, and late <code>morning_run_2</code> (and Jan 23 morning bags <code>11-44-47</code>, <code>12-37-23</code>, <code>12-43-56</code> have partial radar packet loss); use the synced timestamp CSV package below or ROS bag receive times (<code>bag_time</code>) for <code>/Navtech/FFTData</code>.
     </div>
   </div>
 </section>
@@ -35,8 +38,20 @@ permalink: /download/
       <article class="card download-card">
         <span class="tag">Manifest</span>
         <h3>All Download Links</h3>
-        <p>JSON manifest with raw bag, radar, and annotation links for scripted downloads.</p>
+        <p>JSON manifest with raw bag, radar, calibration, and annotation links for scripted downloads.</p>
         <a class="button" href="{{ '/google_link.json' | relative_url }}" download>Download JSON</a>
+      </article>
+      <article class="card download-card">
+        <span class="tag">Hugging Face</span>
+        <h3>Hugging Face Bucket</h3>
+        <p>Browse or sync dataset files directly via CLI: <code>hf buckets sync hf://buckets/maskjp/the-great-outdoors-dataset ./go_dataset</code></p>
+        <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset">Open Bucket</a>
+      </article>
+      <article class="card download-card">
+        <span class="tag">Python SDK &amp; CLI</span>
+        <h3>Great Outdoors Devkit</h3>
+        <p>Official Python toolkit (<code>go-devkit</code>) for downloading, calibration transforms, radar timestamp syncing, KITTI/Oxford/MCAP export, benchmark evaluation, and AI agent skills/MCP.</p>
+        <code>pip install great-outdoors-devkit &amp;&amp; go-devkit list</code>
       </article>
     </div>
   </div>
@@ -59,22 +74,46 @@ permalink: /download/
         <a class="button" href="{{ '/images/go_semantic.svg' | relative_url }}">Open Ontology</a>
       </article>
       <article class="card download-card">
-        <span class="tag">RGB labels</span>
+        <span class="tag">RGB labels (v2)</span>
         <h3>RGB Segmentation</h3>
-        <p>RGB semantic segmentation package for the released image set.</p>
-        <a class="button" href="https://drive.google.com/file/d/1S5kNhSlOlikyaN6_ooWUGdD0YK7sVE9l/view?usp=drive_link">Download</a>
+        <p>RGB semantic segmentation package (2,784 frames, route-aware sequence-disjoint splits; legacy v1 preserved under <code>annotations/</code>).</p>
+        <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/annotations_v2/go_rgb_segmentation.zip">Download</a>
       </article>
       <article class="card download-card">
-        <span class="tag">Captions</span>
+        <span class="tag">Captions (v2)</span>
         <h3>RGB Captions</h3>
-        <p>Caption annotations for RGB frames.</p>
-        <a class="button" href="https://drive.google.com/file/d/1XbGxvHxoV6I4qJMAUL7cqrG7PSeElrVH/view?usp=drive_link">Download</a>
+        <p>Human-refined short and long caption annotations for RGB frames (1,765 triplets, route-aware sequence-disjoint splits).</p>
+        <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/annotations_v2/go_rgb_caption.zip">Download</a>
       </article>
       <article class="card download-card">
-        <span class="tag">Thermal labels</span>
+        <span class="tag">Thermal labels (v2)</span>
         <h3>LWIR Segmentation</h3>
-        <p>Long-wave infrared semantic segmentation package.</p>
-        <a class="button" href="https://drive.google.com/file/d/1SM6nif5QKQOTzdNrRVPSvRNV97a_tkl-/view?usp=drive_link">Download</a>
+        <p>Long-wave infrared semantic segmentation package (2,617 uniform 1-channel thermal frames, route-aware sequence-disjoint splits).</p>
+        <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/annotations_v2/go_lwir_segmentation.zip">Download</a>
+      </article>
+      <article class="card download-card">
+        <span class="tag">Thermal labels (Refined v2)</span>
+        <h3>LWIR Segmentation Refined</h3>
+        <p>775 manually refined LWIR semantic masks pairing 1-to-1 with images in <code>go_lwir_segmentation.zip</code>.</p>
+        <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/annotations_v2/go_lwir_segmentation_refined.zip">Download</a>
+      </article>
+      <article class="card download-card">
+        <span class="tag">Calibration</span>
+        <h3>2024 Sensor Calibration</h3>
+        <p>Recovered LiDAR&harr;Radar, LiDAR&harr;RTK GPS (<code>/lester/fix</code>), time offsets, and <code>/tf_static</code> for April 2024 bags.</p>
+        <a class="button" href="{{ '/calibration/calib_2024.yaml' | relative_url }}" download>Download YAML</a>
+      </article>
+      <article class="card download-card">
+        <span class="tag">Calibration</span>
+        <h3>2025 Sensor Calibration</h3>
+        <p>Unified LiDAR&harr;Radar, LiDAR&harr;RTK GPS (<code>/lester/fix</code>), time offsets, and updated camera <code>/tf_static</code> for all Jan 2025 bags.</p>
+        <a class="button" href="{{ '/calibration/calib_2025.yaml' | relative_url }}" download>Download YAML</a>
+      </article>
+      <article class="card download-card">
+        <span class="tag">Radar sync</span>
+        <h3>Radar Timestamp Sync</h3>
+        <p>Anchor-interpolated <code>header.stamp &rarr; bag_time</code> CSV mappings (with nominal 70 ms sweep offset) for drifted Oxford polar radar archives (Jan 23 &amp; 2024 runs) plus summary.</p>
+        <a class="button" href="{{ '/calibration/radar_timestamp_sync.zip' | relative_url }}" download>Download ZIP</a>
       </article>
     </div>
   </div>
@@ -229,13 +268,16 @@ permalink: /download/
           </tr>
         </thead>
         <tbody>
-          <tr><td>/Navtech/FFTData</td><td>nav_ross/HighPrecisionFFTData</td><td>Radar FFT data</td></tr>
+          <tr><td>/Navtech/FFTData</td><td>nav_ross/HighPrecisionFFTData</td><td>Navtech CTS350-X radar FFT azimuth data (400 azimuths/rev, 6000 bins @ 0.0438 m/bin, 4 Hz, CW)</td></tr>
+          <tr><td>/Navtech/Configuration_Topic</td><td>nav_ross/nav_msg</td><td>Navtech radar configuration metadata (range resolution, encoder size 5600, rotation rate)</td></tr>
+          <tr><td>/lester/fix</td><td>sensor_msgs/NavSatFix</td><td>4 Hz RTK GPS fix from the SparkFun RTK Facet receiver (present in all bags; primary GPS topic)</td></tr>
           <tr><td>/lester/imu/data</td><td>sensor_msgs/Imu</td><td>Filtered IMU data from the embedded Warthog IMU</td></tr>
           <tr><td>/lester/imu/data_raw</td><td>sensor_msgs/Imu</td><td>Raw IMU data from the embedded Warthog IMU</td></tr>
           <tr><td>/img_node/intensity_image</td><td>sensor_msgs/Image</td><td>Intensity image generated by the Ouster LiDAR</td></tr>
           <tr><td>/lester/imu/mag</td><td>sensor_msgs/MagneticField</td><td>Raw magnetic field data from the embedded Warthog IMU</td></tr>
-          <tr><td>/lester/lidar_points</td><td>sensor_msgs/PointCloud2</td><td>Point cloud data from the Ouster LiDAR</td></tr>
-          <tr><td>/lester/ouster_center/imu</td><td>sensor_msgs/Imu</td><td>Raw IMU data from the embedded Ouster LiDAR IMU</td></tr>
+          <tr><td>/lester/lidar_points</td><td>sensor_msgs/PointCloud2</td><td>10 Hz point cloud data from the Ouster OS1-64 LiDAR (frame: <code>lester/ouster_center_link</code>)</td></tr>
+          <tr><td>/lester/odom</td><td>nav_msgs/Odometry</td><td>Fused platform odometry (~200 Hz)</td></tr>
+          <tr><td>/lester/ouster_center/imu</td><td>sensor_msgs/Imu</td><td>Raw IMU data from the embedded Ouster LiDAR IMU (100 Hz)</td></tr>
           <tr><td>/lester/lwir_front/camera_info</td><td>sensor_msgs/CameraInfo</td><td>Intrinsics of the thermal camera</td></tr>
           <tr><td>/lester/lwir_front/image_rect/compressed</td><td>sensor_msgs/CompressedImage</td><td>Compressed thermal image stream</td></tr>
           <tr><td>/lester/stereo_left/camera_info</td><td>sensor_msgs/CameraInfo</td><td>Left RGB camera intrinsics</td></tr>
@@ -244,14 +286,14 @@ permalink: /download/
           <tr><td>/lester/stereo_right/image_rect_color/compressed</td><td>sensor_msgs/CompressedImage</td><td>Compressed image stream from the right RGB camera</td></tr>
           <tr><td>/lester/rear_center/camera_info</td><td>sensor_msgs/CameraInfo</td><td>Rear center RGB camera intrinsics</td></tr>
           <tr><td>/lester/rear_center/image_rect_color/compressed</td><td>sensor_msgs/CompressedImage</td><td>Compressed image stream from the rear RGB camera</td></tr>
-          <tr><td>/lester/ublox/fix</td><td>sensor_msgs/NavSatFix</td><td>INS data from u-blox</td></tr>
+          <tr><td>/lester/ublox/fix</td><td>sensor_msgs/NavSatFix</td><td>1 Hz standard u-blox GPS fix (absent in some Jan 23 bags; use <code>/lester/fix</code> for RTK GPS)</td></tr>
           <tr><td>/lester/right_drive/status/battery_current</td><td>std_msgs/Float64</td><td>Right drive battery current</td></tr>
           <tr><td>/lester/right_drive/status/battery_voltage</td><td>std_msgs/Float64</td><td>Right drive battery voltage</td></tr>
           <tr><td>/lester/left_drive/status/battery_current</td><td>std_msgs/Float64</td><td>Left drive battery current</td></tr>
           <tr><td>/lester/left_drive/status/battery_voltage</td><td>std_msgs/Float64</td><td>Left drive battery voltage</td></tr>
           <tr><td>/lester/rc_teleop/cmd_vel</td><td>geometry_msgs/Twist</td><td>RC input command to the Warthog</td></tr>
           <tr><td>/tf</td><td>tf2_msgs/TFMessage</td><td>Dynamic transforms</td></tr>
-          <tr><td>/tf_static</td><td>tf2_msgs/TFMessage</td><td>Static transforms</td></tr>
+          <tr><td>/tf_static</td><td>tf2_msgs/TFMessage</td><td>Static transforms (use <code>calib_2024.yaml</code> / <code>calib_2025.yaml</code> for Radar and RTK GPS)</td></tr>
         </tbody>
       </table>
     </div>

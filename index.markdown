@@ -191,6 +191,11 @@ permalink: /
         <h3>Outdoor complexity</h3>
         <p>Work with unstructured scenes that include gravel, mulch, mud, puddles, rubble, grass, trees, and water.</p>
       </div>
+      <div class="card feature">
+        <div class="feature-accent"></div>
+        <h3>Official devkit &amp; benchmarks</h3>
+        <p>Use <code>go-devkit</code> for calibrated loaders, radar deskewing, KITTI/Oxford/MCAP export, reproducible evaluators (mIoU, ATE/RPE, CIDEr/BLEU, Recall@K), and AI agent skills.</p>
+      </div>
     </div>
   </div>
 </section>

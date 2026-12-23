@@ -1,0 +1,312 @@
+dataset: The Great Outdoors Dataset
+campaign: '2024'
+description: April 2024 collection campaign (Spring).
+applies_to_bags:
+- route1_morning_2024-04-23-08-24-52.bag
+- tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag
+- tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag
+- tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag
+- tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag
+- tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag
+reference_frame: lester/ouster_center_link
+lidar:
+  sensor: Ouster OS1-64
+  topic: /lester/lidar_points
+  frame_id: lester/ouster_center_link
+  imu_topic: /lester/ouster_center/imu
+  rate_hz: 10.0
+radar:
+  sensor: Navtech CTS350-X
+  bag_topic: /Navtech/FFTData
+  config_topic: /Navtech/Configuration_Topic
+  frame_id: navtech
+  specs:
+    range_resolution_m: 0.0438
+    range_bins: 6000
+    azimuth_samples: 400
+    encoder_size: 5600
+    rotation_rate_hz: 4.0
+    sweep_duration_s: 0.25
+    azimuth_convention: cw
+    oxford_png_shape:
+    - 400
+    - 6011
+    oxford_header_cols: 11
+    oxford_header_notes: Columns 0:8 are legacy header bytes; columns 8:10 are uint16
+      little-endian Navtech azimuth encoder ticks in [0, 5600); column 10 is valid
+      flag (255); columns 11:6011 are 6000 uint8 range bins. PNG filenames are sweep-end
+      timestamps in microseconds.
+  T_lidar_radar:
+    translation_xyz_m:
+    - -0.34595
+    - 0.20994
+    - -0.15
+    rpy_deg:
+    - 0.0
+    - 0.0
+    - -0.9516
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - -0.008304
+    - 0.999966
+    matrix_4x4:
+    - - 0.999862
+      - 0.016608
+      - 0.0
+      - -0.345947
+    - - -0.016608
+      - 0.999862
+      - -0.0
+      - 0.209936
+    - - -0.0
+      - 0.0
+      - 1.0
+      - -0.15
+    - - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+  T_sensor_plate_radar:
+    translation_xyz_m:
+    - -0.93015
+    - -0.08216
+    - 0.4
+    rpy_deg:
+    - 0.0
+    - 0.0
+    - -0.9516
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - -0.008304
+    - 0.999966
+    matrix_4x4:
+    - - 0.999862
+      - 0.016608
+      - 0.0
+      - -0.930147
+    - - -0.016608
+      - 0.999862
+      - 0.0
+      - -0.082164
+    - - 0.0
+      - 0.0
+      - 1.0
+      - 0.4
+    - - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+  time_sync:
+    oxford_png_sweep_start_offset_s: -0.32697
+    oxford_png_formula: t_lidar(row_i) = t_png_filename_s + oxford_png_sweep_start_offset_s
+      + (i / 399.0) * 0.25
+    raw_fftdata_header_offset_s: -0.07697
+    raw_fftdata_formula: t_lidar = t_fft_header_s + raw_fftdata_header_offset_s (for
+      synced bags)
+    motion_compensation_note: Apply full SE(3) rotational + translational deskewing
+      across the 0.25 s sweep using chronological CW azimuth order (row 0 -> 399).
+  calibration_metrics:
+    num_keyframes: 80
+    mean_clipped_dist_before_m: 1.0267
+    mean_clipped_dist_after_m: 0.7844
+    median_dist_before_m: 0.4985
+    median_dist_after_m: 0.2407
+    inlier_ratio_before_0_75m: 0.5899
+    inlier_ratio_under_0_75m: 0.7492
+  cross_validation:
+    train_bag: tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag
+    held_out_bag: tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag
+    mean_clipped_dist_m: 0.759
+    median_dist_m: 0.229
+    inlier_ratio_under_0_75m: 0.751
+  bags_used:
+  - morning_run_1_odom
+  - morning_run_2_odom
+rtk_gps:
+  sensor: SparkFun RTK Facet
+  topic: /lester/fix
+  rate_hz: 4.0
+  note: /lester/fix is the 4 Hz SparkFun RTK Facet receiver (present in all bags).
+    /lester/ublox/fix is a separate 1 Hz standard u-blox receiver (~2-6 m std) absent
+    in some Jan 23 bags.
+  lever_arm_in_lidar_xyz_m:
+  - 0.19436
+  - 0.45184
+  - -0.19549
+  lever_arm_1sigma_m:
+  - 0.0292
+  - 0.02409
+  - 0.06578
+  lever_arm_in_sensor_plate_xyz_m:
+  - -0.38984
+  - 0.15974
+  - 0.35451
+  z_observability_note: Horizontal (tx, ty) and dt are tightly constrained by turns;
+    vertical tz is weakly observable on flat terrain and regularized with a soft physical
+    prior (-0.30 +/- 0.15 m).
+  time_offset_s: -0.21233
+  time_offset_1sigma_s: 0.0033
+  time_offset_convention: t_lidar = t_gps + time_offset_s
+  calibration_metrics:
+    horizontal_rmse_before_m: 0.4168
+    horizontal_rmse_after_m: 0.3138
+    median_xy_err_before_m: 0.3263
+    median_xy_err_after_m: 0.1668
+    rmse_3d_before_m: 0.5888
+    rmse_3d_after_m: 0.564
+  bags_used:
+  - tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag
+  - tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag
+tf_static_from_bags:
+- parent: lester/base_link
+  child: lester/sensor_plate_link
+  translation_xyz_m:
+  - 0.5714
+  - 0.305
+  - 0.796
+  quaternion_xyzw:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+- parent: lester/ouster_center_link
+  child: lester/os_imu
+  translation_xyz_m:
+  - 0.006253
+  - -0.011775
+  - 0.007645
+  quaternion_xyzw:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+- parent: lester/ouster_center_link
+  child: lester/os_lidar
+  translation_xyz_m:
+  - 0.0
+  - 0.0
+  - 0.03618
+  quaternion_xyzw:
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 180.0
+- parent: lester/sensor_plate_link
+  child: lester/forward_link
+  translation_xyz_m:
+  - 0.139331
+  - -0.253634
+  - 0.329866
+  quaternion_xyzw:
+  - -0.004646
+  - -0.008152
+  - -0.012362
+  - 0.99988
+  rpy_deg:
+  - -0.5209
+  - -0.9407
+  - -1.4124
+- parent: lester/sensor_plate_link
+  child: lester/imu_link
+  translation_xyz_m:
+  - -0.7
+  - -0.27682
+  - 0.0135
+  quaternion_xyzw:
+  - 0.025779
+  - 0.999668
+  - -0.000385
+  - 0.000135
+  rpy_deg:
+  - -179.9563
+  - 0.0166
+  - 177.0457
+- parent: lester/sensor_plate_link
+  child: lester/lwir_front_link
+  translation_xyz_m:
+  - 0.269583
+  - -0.176299
+  - 0.265077
+  quaternion_xyzw:
+  - -0.003339
+  - 0.012736
+  - 0.007726
+  - 0.999883
+  rpy_deg:
+  - -0.3714
+  - 1.4624
+  - 0.8807
+- parent: lester/sensor_plate_link
+  child: lester/ouster_center_link
+  translation_xyz_m:
+  - -0.5842
+  - -0.2921
+  - 0.55
+  quaternion_xyzw:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+- parent: lester/sensor_plate_link
+  child: lester/rear_center_link
+  translation_xyz_m:
+  - -1.425867
+  - -0.269325
+  - 0.216227
+  quaternion_xyzw:
+  - -0.003223
+  - -0.012029
+  - 0.99981
+  - 0.015009
+  rpy_deg:
+  - -1.3838
+  - 0.3486
+  - 178.2757
+- parent: lester/sensor_plate_link
+  child: lester/stereo_left_link
+  translation_xyz_m:
+  - 0.201349
+  - 0.026696
+  - 0.28971
+  quaternion_xyzw:
+  - -0.005117
+  - 0.011362
+  - -0.021555
+  - 0.99969
+  rpy_deg:
+  - -0.6144
+  - 1.289
+  - -2.4773
+- parent: lester/sensor_plate_link
+  child: lester/stereo_right_link
+  translation_xyz_m:
+  - 0.197713
+  - -0.495826
+  - 0.29833
+  quaternion_xyzw:
+  - -0.007018
+  - 0.008195
+  - -0.016492
+  - 0.999806
+  rpy_deg:
+  - -0.8197
+  - 0.9257
+  - -1.8966

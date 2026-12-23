@@ -57,6 +57,69 @@ permalink: /platform/
   </div>
 </section>
 
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Sensor calibration</p>
+        <h2>Extrinsics, time offsets, and radar format.</h2>
+      </div>
+      <p>Physical mounting changed between the April 2024 and January 2025 campaigns. All extrinsics below are expressed relative to the Ouster OS1-64 LiDAR frame (<code>lester/ouster_center_link</code>, X forward, Y left, Z up). All January 2025 runs share the same physical mounting; <code>*_newcal.bag</code> files contain updated camera <code>/tf_static</code> transforms.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Campaign</th>
+            <th>Sensor</th>
+            <th>Translation <code>[x, y, z]</code> (m)</th>
+            <th>Rotation <code>[r, p, y]</code> (deg)</th>
+            <th>Time offset <code>dt</code> (s)</th>
+            <th>YAML</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2024</strong></td>
+            <td>Navtech CTS350-X Radar (<code>T_lidar_radar</code>)</td>
+            <td><code>[-0.346, +0.210, -0.150]</code></td>
+            <td><code>[0.00, 0.00, -0.95]</code></td>
+            <td><code>-0.327</code> (Oxford PNG sweep-end) / <code>-0.077</code> (raw FFT)</td>
+            <td><a href="{{ '/calibration/calib_2024.yaml' | relative_url }}" download>calib_2024.yaml</a></td>
+          </tr>
+          <tr>
+            <td><strong>2024</strong></td>
+            <td>SparkFun RTK Facet GPS (<code>/lester/fix</code>)</td>
+            <td><code>[+0.194, +0.452, -0.195]</code></td>
+            <td>Lever arm only</td>
+            <td><code>-0.212</code> (<code>t_lidar = t_gps + dt</code>)</td>
+            <td><a href="{{ '/calibration/calib_2024.yaml' | relative_url }}" download>calib_2024.yaml</a></td>
+          </tr>
+          <tr>
+            <td><strong>2025</strong></td>
+            <td>Navtech CTS350-X Radar (<code>T_lidar_radar</code>)</td>
+            <td><code>[-0.524, +0.219, -0.150]</code></td>
+            <td><code>[0.00, 0.00, +0.53]</code></td>
+            <td><code>-0.336</code> (Oxford PNG sweep-end) / <code>-0.086</code> (raw FFT)</td>
+            <td><a href="{{ '/calibration/calib_2025.yaml' | relative_url }}" download>calib_2025.yaml</a></td>
+          </tr>
+          <tr>
+            <td><strong>2025</strong></td>
+            <td>SparkFun RTK Facet GPS (<code>/lester/fix</code>)</td>
+            <td><code>[-0.043, +0.367, -0.738*]</code></td>
+            <td>Lever arm only</td>
+            <td><code>-0.191</code> (<code>t_lidar = t_gps + dt</code>)</td>
+            <td><a href="{{ '/calibration/calib_2025.yaml' | relative_url }}" download>calib_2025.yaml</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption" style="margin-top: 1rem;">
+      <strong>Oxford Polar Radar PNG specification:</strong> Each PNG is <code>400 &times; 6011</code> uint8: 11 Oxford header bytes (columns <code>8:10</code> store little-endian <code>uint16</code> encoder ticks in <code>[0, 5600)</code>; column <code>10</code> is valid flag <code>255</code>) followed by <code>6000</code> range bins at <code>0.0438 m/bin</code>. Azimuth scans clockwise chronologically (<code>0.25 s/rev</code>), and filenames encode sweep-end timestamps in microseconds. Apply full SE(3) rotational + translational motion compensation across the 0.25 s sweep using <code>t_lidar(row_i) = t_png + dt_png + (i / 399) * 0.25</code>. For drifted Jan 23 / 2024 radar timestamps, use the <a href="{{ '/calibration/radar_timestamp_sync.zip' | relative_url }}" download>radar timestamp sync CSVs</a>. (*Vertical GPS <code>tz</code> is weakly observable on flat terrain; physical mounting is ~0.30 m below the LiDAR.)
+    </p>
+  </div>
+</section>
+
 <section class="section section--paper">
   <div class="wrap">
     <div class="section-head">

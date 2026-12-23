@@ -1,0 +1,17 @@
+rosbag,season,original_png_count,synced_png_count,status,min_offset_s,max_offset_s,sync_csv
+tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag,Spring,954,954,synced_via_bag_time,+136.661,+158.251,tamu_full_high_speed_run_1_2024-04-23-15-46-20_radar_sync.csv
+tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag,Spring,3126,3126,synced,0.00,0.00,
+tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag,Spring,4380,4380,synced_via_bag_time,-0.062,+19.048,tamu_full_stack_morning_run_2_2024-04-24-08-46-21_radar_sync.csv
+route1_morning_2024-04-23-08-24-52.bag,Spring,7492,7492,synced_via_bag_time,-0.062,+0.973,route1_morning_2024-04-23-08-24-52_radar_sync.csv
+tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag,Spring,7405,7405,synced,0.00,0.00,
+2025-01-23-11-44-47.bag,Winter,1856,1856,synced_via_bag_time,+622.299,+1862.944,2025-01-23-11-44-47_radar_sync.csv
+2025-01-23-12-37-23.bag,Winter,389,389,synced_via_bag_time,+3196.551,+3461.543,2025-01-23-12-37-23_radar_sync.csv
+2025-01-23-12-43-56.bag,Winter,538,538,synced_via_bag_time,+3495.064,+3854.723,2025-01-23-12-43-56_radar_sync.csv
+2025-01-23-16-57-14.bag,Winter,4794,4794,synced_via_bag_time,-0.060,+34.882,2025-01-23-16-57-14_radar_sync.csv
+2025-01-23-17-19-16.bag,Winter,3408,3408,synced_via_bag_time,+8.459,+38.480,2025-01-23-17-19-16_radar_sync.csv
+2025-01-24-09-44-24_newcal.bag,Winter,6921,3166,trimmed_extra_pngs,+0.000,+0.000,2025-01-24-09-44-24_newcal_radar_sync.csv
+2025-01-24-10-02-23_newcal.bag,Winter,4294,4294,synced,0.00,0.00,
+2025-01-24-10-24-27.bag,Winter,3755,3755,synced,0.00,0.00,
+2025-01-24-10-42-36_newcal.bag,Winter,3310,3310,synced,0.00,0.00,
+2025-01-24-12-01-38_newcal.bag,Winter,5859,5859,synced,0.00,0.00,
+2025-01-24-13-07-50_newcal.bag,Winter,1143,1143,synced,0.00,0.00,

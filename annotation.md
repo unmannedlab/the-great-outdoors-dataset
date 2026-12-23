@@ -24,9 +24,9 @@ permalink: /annotation/
     <div class="section-head">
       <div>
         <p class="eyebrow">Label set</p>
-        <h2>Twenty-two classes for terrain, objects, and void regions.</h2>
+        <h2>Twenty-three classes for terrain, objects, and void regions.</h2>
       </div>
-      <p>The classes cover vegetation, traversable and non-traversable terrain, structures, agents, vehicles, obstacles, and unlabeled areas for semantic segmentation research.</p>
+      <p>The classes cover vegetation, traversable and non-traversable terrain, structures, agents, vehicles, obstacles, and unlabeled areas for semantic segmentation research. Released mask PNGs store sparse base IDs (<code>0..37</code>), mapped to contiguous training indices (<code>0..22</code>) via <code>class_id_mapping.json</code> or <code>go-devkit</code>.</p>
     </div>
     <ul class="class-grid" aria-label="Semantic classes">
       <li>Void</li>
@@ -92,7 +92,7 @@ permalink: /annotation/
         <p class="eyebrow">Annotation examples</p>
         <h2>Representative RGB, LWIR, and language annotations.</h2>
       </div>
-      <p>This sample shows the paired visual annotations used in the release: semantic labels, RGB overlays, projected LWIR overlays, and human-refined captions.</p>
+      <p>This sample shows the paired visual annotations used in the release: semantic labels, RGB overlays, projected LWIR overlays (plus 775 manually refined LWIR masks available as an overlay package), and human-refined captions.</p>
     </div>
     <div class="annotation-panel-grid">
       <figure class="image-frame">
