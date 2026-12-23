@@ -210,14 +210,16 @@ permalink: /
       <p>Please cite the Great Outdoors Dataset paper if this data supports your research.</p>
     </div>
     <div class="card citation-card">
-<pre>@misc{jiang2025gogreatoutdoorsmultimodal,
+<pre>@INPROCEEDINGS{11623979,
+  author={Jiang, Peng and Viswanath, Kasi and Nagariya, Akhil and Chustz, George and Wigness, Maggie and Osteen, Philip and Overbye, Timothy and Ellis, Christian and Quang, Long and Huang, Jia and Saripalli, Srikanth},
+  booktitle={2026 IEEE Intelligent Vehicles Symposium (IV)},
   title={GO: The Great Outdoors Multimodal Dataset},
-  author={Peng Jiang and Kasi Viswanath and Akhil Nagariya and George Chustz and Maggie Wigness and Philip Osteen and Timothy Overbye and Christian Ellis and Long Quang and Jia Huang and Srikanth Saripalli},
-  year={2025},
-  eprint={2501.19274},
-  archivePrefix={arXiv},
-  primaryClass={cs.RO},
-  url={https://arxiv.org/abs/2501.19274},
+  year={2026},
+  volume={},
+  number={},
+  pages={1496-1502},
+  keywords={Modeling;Roads;Training;Image sensors;Printing;Radar;Testing;Cameras;Conferences;Labeling;Off-road Ground Robotics;Radar;Navigation;Semantic Segmentation},
+  doi={10.1109/IV66570.2026.11623979}
 }</pre>
     </div>
   </div>
