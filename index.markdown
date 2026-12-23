@@ -16,6 +16,7 @@ permalink: /
     <div class="hero__actions">
       <a class="button button--light" href="{{ '/download/' | relative_url }}">Download Dataset</a>
       <a class="button button--ghost" href="{{ '/annotation/' | relative_url }}">Explore Ontology</a>
+      <a class="button button--ghost" href="https://github.com/maskjp/go-devkit">go-devkit (GitHub)</a>
     </div>
     <div class="hero__stats" aria-label="Dataset highlights">
       <div class="stat">
@@ -60,6 +61,15 @@ permalink: /
 </section>
 
 {% assign analytics = site.data.analytics %}
+{% assign show_analytics_section = false %}
+{% if analytics.enabled %}
+  {% if analytics.location_stats_url and analytics.location_stats_url != '' %}
+    {% assign show_analytics_section = true %}
+  {% elsif analytics.dashboard_url and analytics.dashboard_url != '' %}
+    {% assign show_analytics_section = true %}
+  {% endif %}
+{% endif %}
+{% if show_analytics_section %}
 <section class="section section--paper analytics-section" id="visitor-analytics" data-analytics-section data-location-stats-url="{{ analytics.location_stats_url | escape }}" data-location-limit="{{ analytics.location_limit | default: 6 }}">
   <div class="wrap">
     <div class="section-head">
@@ -88,9 +98,6 @@ permalink: /
           </div>
         </div>
         <p>Displayed using a lightweight public visitor counter for static sites.</p>
-        {% else %}
-        <strong class="analytics-placeholder">Setup pending</strong>
-        <p>Configure <code>_data/analytics.yml</code> to show the live counter.</p>
         {% endif %}
       </article>
       <article class="card analytics-card">
@@ -105,7 +112,6 @@ permalink: /
           </li>
           {% endfor %}
         </ul>
-        <p class="analytics-note" data-analytics-status>Country or region statistics load only from a configured public aggregate endpoint.</p>
       </article>
       <article class="card analytics-card">
         <span class="tag">Privacy</span>
@@ -113,13 +119,12 @@ permalink: /
         <p>The website does not store analytics data itself and does not include private API keys. Configure only public service identifiers or public aggregate endpoints.</p>
         {% if analytics.dashboard_url and analytics.dashboard_url != '' %}
         <a class="button button--quiet" href="{{ analytics.dashboard_url }}">Open Analytics Dashboard</a>
-        {% else %}
-        <p class="analytics-note">Add a public dashboard URL in <code>_data/analytics.yml</code> after enabling shared analytics.</p>
         {% endif %}
       </article>
     </div>
   </div>
 </section>
+{% endif %}
 
 <section class="section">
   <div class="wrap split">
@@ -194,7 +199,7 @@ permalink: /
       <div class="card feature">
         <div class="feature-accent"></div>
         <h3>Official devkit &amp; benchmarks</h3>
-        <p>Use <code>go-devkit</code> for calibrated loaders, radar deskewing, KITTI/Oxford/MCAP export, reproducible evaluators (mIoU, ATE/RPE, CIDEr/BLEU, Recall@K), and AI agent skills.</p>
+        <p>Use <a href="https://github.com/maskjp/go-devkit"><code>go-devkit</code></a> (Apache-2.0) for calibrated loaders, radar deskewing, KITTI/Oxford/MCAP export, reproducible evaluators (mIoU, ATE/RPE, CIDEr/BLEU, Recall@K), and AI agent skills.</p>
       </div>
     </div>
   </div>
