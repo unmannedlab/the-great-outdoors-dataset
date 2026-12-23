@@ -8,6 +8,14 @@
 
 A multimodal off-road perception dataset collected with a Clearpath Robotics Warthog UGV, combining 64-channel Ouster LiDAR, multi-view RGB cameras, FLIR Boson LWIR thermal imagery, Navtech CTS350-X spinning mmWave radar, INS, and RTK GPS with 23-class semantic annotations and human-refined captions.
 
+## Try GO-Mini
+
+[Explore 12 scenes in your browser](https://unmannedlab.org/the-great-outdoors-dataset/mini/) · [Open in Colab](https://colab.research.google.com/github/maskjp/go-devkit/blob/v0.2.0/notebooks/01_thermal_labels.ipynb) · [Download GO-Mini (7.49 MB)](https://github.com/maskjp/go-devkit/releases/download/v0.2.0/go-mini-v2.zip)
+
+Compare RGB and thermal images, masks and captions from six spring and six winter training scenes. Run all cells in the CPU notebook to see where manual corrections changed **7.32% of the pixels** in the first thermal frame. This measures agreement between two annotations on one frame.
+
+For offline viewing, extract the [starter bundle (12.03 MB)](https://github.com/maskjp/go-devkit/releases/download/v0.2.0/go-mini-starter-0.2.0.zip) and open `go-demo/index.html`. For training and evaluation, use the [full v2 annotations](https://unmannedlab.org/the-great-outdoors-dataset/download/#v2-annotations).
+
 ## Links
 
 - **Website & Documentation**: https://unmannedlab.github.io/the-great-outdoors-dataset/
