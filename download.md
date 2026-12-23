@@ -20,7 +20,7 @@ permalink: /download/
       <strong>Dataset notes &amp; known issues:</strong>
       (1) The 2024 dataset contains partial LiDAR data loss.
       (2) Sensor mounting changed between <code>2024</code> and <code>2025</code> (<code>ouster_center_link</code> moved); all January 2025 sequences share the same physical rig, with <code>*_newcal.bag</code> containing updated camera <code>/tf_static</code> transforms. Use the two calibration files below (<code>calib_2024.yaml</code>, <code>calib_2025.yaml</code>) for LiDAR&harr;Radar and LiDAR&harr;RTK GPS.
-      (3) Navtech radar header timestamps drifted on <code>2025-01-23-*</code>, <code>tamu_full_high_speed_run_1</code>, and late <code>morning_run_2</code> (and Jan 23 morning bags <code>11-44-47</code>, <code>12-37-23</code>, <code>12-43-56</code> have partial radar packet loss); use the synced timestamp CSV package below or ROS bag receive times (<code>bag_time</code>) for <code>/Navtech/FFTData</code>.
+      (3) Navtech radar header timestamps in raw ROS bags drifted on <code>2025-01-23-*</code>, <code>tamu_full_high_speed_run_1</code>, <code>morning_run_2</code>, and slightly on <code>route1_morning</code> (and Jan 23 morning bags <code>11-44-47</code>, <code>12-37-23</code>, <code>12-43-56</code> have partial radar packet loss). All 16 Oxford polar radar archives hosted on Hugging Face are already re-stamped with verified 250 ms sweep timing; for raw ROS bag replay, use the synced timestamp CSV package below or ROS bag receive times (<code>bag_time</code>) for <code>/Navtech/FFTData</code>.
     </div>
   </div>
 </section>
@@ -143,7 +143,7 @@ permalink: /download/
         </div>
         <div class="card metric">
           <strong>34.18 km</strong>
-          <span>total recorded route length</span>
+          <span>total recorded route length (4.8 hr across 17 bags)</span>
         </div>
         <div class="card metric">
           <strong>0</strong>

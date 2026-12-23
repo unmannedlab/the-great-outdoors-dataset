@@ -84,7 +84,7 @@ permalink: /platform/
             <td>Navtech CTS350-X Radar (<code>T_lidar_radar</code>)</td>
             <td><code>[-0.346, +0.210, -0.150]</code></td>
             <td><code>[0.00, 0.00, -0.95]</code></td>
-            <td><code>-0.327</code> (Oxford PNG sweep-end) / <code>-0.077</code> (raw FFT)</td>
+            <td><code>-0.327</code> (Oxford PNG sweep-start from filename) / <code>-0.077</code> (raw FFT)</td>
             <td><a href="{{ '/calibration/calib_2024.yaml' | relative_url }}" download>calib_2024.yaml</a></td>
           </tr>
           <tr>
@@ -100,7 +100,7 @@ permalink: /platform/
             <td>Navtech CTS350-X Radar (<code>T_lidar_radar</code>)</td>
             <td><code>[-0.524, +0.219, -0.150]</code></td>
             <td><code>[0.00, 0.00, +0.53]</code></td>
-            <td><code>-0.336</code> (Oxford PNG sweep-end) / <code>-0.086</code> (raw FFT)</td>
+            <td><code>-0.336</code> (Oxford PNG sweep-start from filename) / <code>-0.086</code> (raw FFT)</td>
             <td><a href="{{ '/calibration/calib_2025.yaml' | relative_url }}" download>calib_2025.yaml</a></td>
           </tr>
           <tr>
@@ -115,7 +115,7 @@ permalink: /platform/
       </table>
     </div>
     <p class="caption" style="margin-top: 1rem;">
-      <strong>Oxford Polar Radar PNG specification:</strong> Each PNG is <code>400 &times; 6011</code> uint8: 11 Oxford header bytes (columns <code>8:10</code> store little-endian <code>uint16</code> encoder ticks in <code>[0, 5600)</code>; column <code>10</code> is valid flag <code>255</code>) followed by <code>6000</code> range bins at <code>0.0438 m/bin</code>. Azimuth scans clockwise chronologically (<code>0.25 s/rev</code>), and filenames encode sweep-end timestamps in microseconds. Apply full SE(3) rotational + translational motion compensation across the 0.25 s sweep using <code>t_lidar(row_i) = t_png + dt_png + (i / 399) * 0.25</code>. For drifted Jan 23 / 2024 radar timestamps, use the <a href="{{ '/calibration/radar_timestamp_sync.zip' | relative_url }}" download>radar timestamp sync CSVs</a>. (*Vertical GPS <code>tz</code> is weakly observable on flat terrain; physical mounting is ~0.30 m below the LiDAR.)
+      <strong>Oxford Polar Radar PNG specification:</strong> Each PNG is <code>400 &times; 6011</code> uint8: 11 Oxford header bytes (columns <code>0:8</code> store per-azimuth little-endian <code>uint64</code> timestamps in microseconds on synced Hugging Face archives; columns <code>8:10</code> store little-endian <code>uint16</code> encoder ticks in <code>[0, 5600)</code>; column <code>10</code> is valid flag <code>255</code> = valid, <code>0</code> = dropped azimuth) followed by <code>6000</code> range bins at <code>0.0438 m/bin</code>. Azimuth scans clockwise chronologically (<code>0.25 s/rev</code>), and filenames encode sweep-end timestamps in microseconds. Apply full SE(3) rotational + translational motion compensation across the 0.25 s sweep using <code>t_lidar(row_i) = t_png + dt_png + (i / 399) * 0.25</code> (where <code>dt_png</code> is <code>oxford_png_sweep_start_offset_s</code>). Pre-synced archives are hosted on Hugging Face; for raw ROS bags with drifted timestamps, use the <a href="{{ '/calibration/radar_timestamp_sync.zip' | relative_url }}" download>radar timestamp sync CSVs</a>. (*Vertical GPS <code>tz</code> is weakly observable on flat terrain; physical mounting is ~0.30 m below the LiDAR.)
     </p>
   </div>
 </section>
