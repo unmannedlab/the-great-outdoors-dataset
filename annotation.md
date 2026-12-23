@@ -194,6 +194,8 @@ permalink: /annotation/
   </div>
 </section>
 
+{% include go-mini.html %}
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">

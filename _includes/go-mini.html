@@ -1,0 +1,45 @@
+<section class="section section--paper section--tight" id="go-mini" aria-labelledby="mini-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">GO-Mini · 12 training scenes · v2</p>
+      <h2 id="mini-title">Where do thermal labels change?</h2>
+      <p class="lead">Explore RGB and thermal images, masks and captions from spring and winter in your browser.</p>
+      <p>The cameras see different angles, so labels projected from RGB can miss object edges. Move the slider and watch the utility pole and roofline.</p>
+      <p>Manual refinement changed <strong>23,988 of 327,680 pixels (7.32%)</strong> in this thermal frame. Run all cells in the notebook to reproduce the count on a CPU.</p>
+      <div class="button-row">
+        <a class="button" href="{{ '/mini/' | relative_url }}">Explore 12 scenes</a>
+        <a class="button button--quiet" href="https://colab.research.google.com/github/maskjp/go-devkit/blob/v0.2.0/notebooks/01_thermal_labels.ipynb">Open in Colab</a>
+      </div>
+      <p class="mini-links">
+        <a href="https://github.com/maskjp/go-devkit/releases/download/v0.2.0/go-mini-v2.zip">Download GO-Mini (7.49 MB)</a>
+        <a href="{{ '/download/' | relative_url }}#v2-annotations">Full v2 annotations</a>
+      </p>
+      {% if page.url == '/download/' %}
+      <p>For offline browsing, extract the <a href="https://github.com/maskjp/go-devkit/releases/download/v0.2.0/go-mini-starter-0.2.0.zip">starter bundle (12.03 MB)</a> and open <code>go-demo/index.html</code>. It also includes the data, notebook and Python wheel. <a href="https://github.com/maskjp/go-devkit/releases/download/v0.2.0/SHA256SUMS">Check SHA-256 hashes</a>.</p>
+      {% endif %}
+    </div>
+    <figure class="image-frame mini-compare">
+      <div class="mini-compare__images">
+        <img width="640" height="512" loading="lazy" src="{{ '/images/annotation_examples/annotation_lwir_refined_overlay.jpg' | relative_url }}" alt="Manually refined thermal labels on a garage and utility pole in snow">
+        <img width="640" height="512" loading="lazy" src="{{ '/images/annotation_examples/annotation_lwir_overlay.jpg' | relative_url }}" alt="Labels projected from the RGB camera onto the same thermal frame">
+      </div>
+      <figcaption class="caption">
+        <label for="mini-slider">Projected (left) and manually refined (right)</label>
+        <input id="mini-slider" type="range" min="0" max="100" value="50" hidden>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<script>
+  (() => {
+    const slider = document.getElementById('mini-slider');
+    const images = document.querySelector('.mini-compare__images');
+    function compare() {
+      images.style.setProperty('--divider', slider.value + '%');
+      slider.setAttribute('aria-valuetext', slider.value + '% projected, ' + (100 - slider.value) + '% refined');
+    }
+    slider.addEventListener('input', compare);
+    compare();
+    slider.hidden = false;
+  })();
+</script>

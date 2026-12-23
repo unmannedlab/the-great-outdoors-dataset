@@ -14,6 +14,8 @@ permalink: /download/
   </div>
 </section>
 
+{% include go-mini.html %}
+
 <section class="section section--notice">
   <div class="wrap">
     <div class="notice">
@@ -50,14 +52,14 @@ permalink: /download/
       <article class="card download-card">
         <span class="tag">Python SDK &amp; CLI (Apache-2.0)</span>
         <h3>Great Outdoors Devkit</h3>
-        <p>Official Python toolkit (<code>go-devkit</code>) for downloading, calibration transforms, radar timestamp syncing, KITTI/Oxford/MCAP export, benchmark evaluation, and AI agent skills/MCP: <code>pip install git+https://github.com/maskjp/go-devkit.git</code></p>
+        <p>Official Python toolkit (<code>go-devkit</code>) for downloading, calibration transforms, radar timestamp syncing, KITTI/Oxford/MCAP export, benchmark evaluation, and AI agent skills/MCP: <code>pip install git+https://github.com/maskjp/go-devkit.git@v0.2.0</code>. Run <code>go-devkit demo</code> to generate the gallery locally.</p>
         <a class="button" href="https://github.com/maskjp/go-devkit">Open GitHub</a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section--paper">
+<section class="section section--paper" id="v2-annotations">
   <div class="wrap">
     <div class="section-head">
       <div>

@@ -14,7 +14,8 @@ permalink: /
     <h1>The Great Outdoors Dataset</h1>
     <p class="hero__lead">A multimodal perception dataset for autonomous navigation in unstructured outdoor terrain, combining LiDAR, RGB imagery, thermal imaging, radar, INS, and RTK GPS with semantic annotations.</p>
     <div class="hero__actions">
-      <a class="button button--light" href="{{ '/download/' | relative_url }}">Download Dataset</a>
+      <a class="button button--light" href="#go-mini">Try GO-Mini</a>
+      <a class="button button--ghost" href="{{ '/download/' | relative_url }}">Download Dataset</a>
       <a class="button button--ghost" href="{{ '/annotation/' | relative_url }}">Explore Ontology</a>
       <a class="button button--ghost" href="https://github.com/maskjp/go-devkit">go-devkit (GitHub)</a>
     </div>
@@ -59,6 +60,8 @@ permalink: /
     </div>
   </div>
 </section>
+
+{% include go-mini.html %}
 
 {% assign analytics = site.data.analytics %}
 {% assign show_analytics_section = false %}
