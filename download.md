@@ -21,8 +21,8 @@ permalink: /download/
     <div class="notice">
       <strong>Dataset notes &amp; known issues:</strong>
       (1) The 2024 dataset contains partial LiDAR data loss.
-      (2) Sensor mounting changed between <code>2024</code> and <code>2025</code> (<code>ouster_center_link</code> moved); all January 2025 sequences share the same physical rig, with <code>*_newcal.bag</code> containing updated camera <code>/tf_static</code> transforms. Use the two calibration files below (<code>calib_2024.yaml</code>, <code>calib_2025.yaml</code>) for LiDAR&harr;Radar and LiDAR&harr;RTK GPS.
-      (3) Navtech radar header timestamps in raw ROS bags drifted on <code>2025-01-23-*</code>, <code>tamu_full_high_speed_run_1</code>, <code>morning_run_2</code>, and slightly on <code>route1_morning</code> (and Jan 23 morning bags <code>11-44-47</code>, <code>12-37-23</code>, <code>12-43-56</code> have partial radar packet loss). All 16 Oxford polar radar archives hosted on Hugging Face are already re-stamped with verified 250 ms sweep timing; for raw ROS bag replay, use the synced timestamp CSV package below or ROS bag receive times (<code>bag_time</code>) for <code>/Navtech/FFTData</code>.
+      (2) January 2025 camera and Ouster transforms vary by recording. Match the exact bag filename, including <code>_newcal</code> when present, in <a href="{{ '/calibration/calib_2025.yaml' | relative_url }}">calib_2025.yaml</a>. The original v0.2.0 devkit used a single January camera calibration. Check <a href="{{ '/platform/' | relative_url }}#calibration">profile selection</a> before reusing camera projections.
+      (3) Navtech radar header timestamps in raw ROS bags drifted on <code>2025-01-23-*</code>, <code>tamu_full_high_speed_run_1</code>, <code>morning_run_2</code>, and slightly on <code>route1_morning</code> (and Jan 23 morning bags <code>11-44-47</code>, <code>12-37-23</code>, <code>12-43-56</code> have partial radar packet loss). For these runs use the corrected Oxford archives. The sync CSVs map original PNG filenames to corrected sweep times. They do not give individual FFT packet times. The raw FFT offset applies only to synchronized headers. Bag receive time includes transport delay.
     </div>
   </div>
 </section>
@@ -52,8 +52,13 @@ permalink: /download/
       <article class="card download-card">
         <span class="tag">Python SDK &amp; CLI (Apache-2.0)</span>
         <h3>Great Outdoors Devkit</h3>
-        <p>Official Python toolkit (<code>go-devkit</code>) for downloading, calibration transforms, radar timestamp syncing, KITTI/Oxford/MCAP export, benchmark evaluation, and AI agent skills/MCP: <code>pip install git+https://github.com/maskjp/go-devkit.git@v0.2.0</code>. Run <code>go-devkit demo</code> to generate the gallery locally.</p>
-        <a class="button" href="https://github.com/maskjp/go-devkit">Open GitHub</a>
+        <p>For January calibration schema 2, use <code>go-devkit</code> v0.3.0 or later. From a compatible checkout, run <code>python -m pip install .</code>. For a local wheel, run <code>python -m pip install ./great_outdoors_devkit-0.3.0-py3-none-any.whl</code>.</p>
+        <p>Refresh an existing dataset with <code>go-devkit download --task calibrations --out /path/to/data</code>. The devkit upgrades the original v0.2.0 winter YAML and warns if a locally modified file needs attention.</p>
+        <div class="button-row">
+          <a class="button" href="https://github.com/maskjp/go-devkit/releases/download/v0.3.0/great_outdoors_devkit-0.3.0-py3-none-any.whl">Download wheel</a>
+          <a class="button button--quiet" href="https://github.com/maskjp/go-devkit/releases/tag/v0.3.0">Release notes</a>
+        </div>
+        <p><a href="https://github.com/maskjp/go-devkit">Source code and installation guide</a></p>
       </article>
     </div>
   </div>
@@ -108,7 +113,7 @@ permalink: /download/
       <article class="card download-card">
         <span class="tag">Calibration</span>
         <h3>2025 Sensor Calibration</h3>
-        <p>Unified LiDAR&harr;Radar, LiDAR&harr;RTK GPS (<code>/lester/fix</code>), time offsets, and updated camera <code>/tf_static</code> for all Jan 2025 bags.</p>
+        <p>January camera and Ouster transforms by bag, with shared LiDAR-relative radar and RTK GPS (<code>/lester/fix</code>) calibrations and time offsets. This schema (version 2) requires <code>go-devkit</code> v0.3.0 or another loader that supports <code>tf_profiles</code>. Devkit v0.2.0 cannot read it. See <a href="{{ '/platform/' | relative_url }}#calibration">profile selection</a>.</p>
         <a class="button" href="{{ '/calibration/calib_2025.yaml' | relative_url }}" download>Download YAML</a>
       </article>
       <article class="card download-card">
@@ -279,7 +284,7 @@ permalink: /download/
           <tr><td><code>/lester/lwir_front/camera_info</code></td><td>sensor_msgs/CameraInfo</td><td>17/17 (~59 Hz)</td><td>Intrinsics of the FLIR Boson 640 thermal camera</td></tr>
           <tr><td><code>/lester/lwir_front/image_rect/compressed</code></td><td>sensor_msgs/CompressedImage</td><td>17/17 (~59 Hz)</td><td>Compressed rectified LWIR thermal image stream</td></tr>
           <tr><td><code>/lester/stereo_left/camera_info</code></td><td>sensor_msgs/CameraInfo</td><td>17/17 (~30 Hz)</td><td>Left RGB camera intrinsics</td></tr>
-          <tr><td><code>/lester/stereo_left/image_rect_color/compressed</code></td><td>sensor_msgs/CompressedImage</td><td>17/17 (~30 Hz)</td><td>Compressed rectified image stream from the left RGB camera</td></tr>
+          <tr><td><code>/lester/stereo_left/image_rect_color/compressed</code></td><td>sensor_msgs/CompressedImage</td><td>17/17 (~30 Hz)</td><td>Use the recorded P for the left rectified image. The 09:44 January 24 rewrite has five zero header stamps. Receive-time fallback can reorder adjacent frames.</td></tr>
           <tr><td><code>/lester/stereo_right/camera_info</code></td><td>sensor_msgs/CameraInfo</td><td>17/17 (~30 Hz)</td><td>Right RGB camera intrinsics</td></tr>
           <tr><td><code>/lester/stereo_right/image_rect_color/compressed</code></td><td>sensor_msgs/CompressedImage</td><td>17/17 (~30 Hz)</td><td>Compressed rectified image stream from the right RGB camera</td></tr>
           <tr><td><code>/lester/rear_center/camera_info</code></td><td>sensor_msgs/CameraInfo</td><td>17/17 (~30 Hz)</td><td>Rear center RGB camera intrinsics</td></tr>
@@ -288,10 +293,10 @@ permalink: /download/
           <tr><td><code>/lester/time_reference</code></td><td>sensor_msgs/TimeReference</td><td>17/17 (~4 Hz)</td><td>GPS time reference synchronized with <code>/lester/fix</code></td></tr>
           <tr><td><code>/lester/ublox/fix</code></td><td>sensor_msgs/NavSatFix</td><td>16/17 (~1 Hz)</td><td>Standard u-blox GPS fix (absent in 1 Jan 23 bag; mirrored on <code>/lester/gps</code>; use <code>/lester/fix</code> for RTK)</td></tr>
           <tr><td><code>/lester/vel</code></td><td>geometry_msgs/TwistStamped</td><td>6/17 (2024 only, ~4 Hz)</td><td>GPS-derived linear velocity</td></tr>
-          <tr><td><code>/lester/imu/data</code></td><td>sensor_msgs/Imu</td><td>17/17 (~200 Hz)</td><td>Filtered MicroStrain 3DM-GX5-AHRS IMU data</td></tr>
-          <tr><td><code>/lester/imu/data_raw</code></td><td>sensor_msgs/Imu</td><td>6/17 (2024 only, ~35 Hz)</td><td>Raw embedded Warthog IMU data (also on <code>/lester/imu/embedded/data</code> in 2024)</td></tr>
-          <tr><td><code>/lester/imu/mag</code></td><td>sensor_msgs/MagneticField</td><td>6/17 (2024 only, ~35 Hz)</td><td>Embedded Warthog magnetometer data (April 2024 campaign)</td></tr>
-          <tr><td><code>/lester/imu/embedded/mag</code></td><td>sensor_msgs/MagneticField</td><td>11/17 (2025 only, ~35 Hz)</td><td>Embedded Warthog magnetometer data (January 2025 campaign)</td></tr>
+          <tr><td><code>/lester/imu/data</code></td><td>sensor_msgs/Imu</td><td>17/17 (~200 Hz)</td><td>Filtered MicroStrain 3DM-GX5-AHRS IMU data. A first orientation covariance entry of -1 means orientation is unavailable.</td></tr>
+          <tr><td><code>/lester/imu/data_raw</code></td><td>sensor_msgs/Imu</td><td>6/17 (2024 only, ~35 Hz)</td><td>Sampled raw messages have one extra byte and fail strict ROS 1 decoding. The separate <code>/lester/imu/embedded/data</code> topic decoded in these samples.</td></tr>
+          <tr><td><code>/lester/imu/mag</code></td><td>sensor_msgs/MagneticField</td><td>6/17 (2024 only, ~35 Hz)</td><td>Embedded Warthog magnetometer data (April 2024). Sampled messages have one extra byte and fail strict ROS 1 decoding.</td></tr>
+          <tr><td><code>/lester/imu/embedded/mag</code></td><td>sensor_msgs/MagneticField</td><td>11/17 (2025 only, ~35 Hz)</td><td>Embedded Warthog magnetometer data (January 2025). Sampled messages have one extra byte and fail strict ROS 1 decoding.</td></tr>
           <tr><td><code>/lester/odom</code></td><td>nav_msgs/Odometry</td><td>17/17 (~200 Hz)</td><td>Fused platform odometry</td></tr>
           <tr><td><code>/lester/pose</code></td><td>geometry_msgs/PoseStamped</td><td>17/17 (~200 Hz)</td><td>Fused platform pose</td></tr>
           <tr><td><code>/lester/warthog_velocity_controller/odom</code></td><td>nav_msgs/Odometry</td><td>17/17 (~20 Hz)</td><td>Wheel odometry from the Warthog velocity controller</td></tr>

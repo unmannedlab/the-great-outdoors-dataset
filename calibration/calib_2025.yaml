@@ -1,9 +1,11 @@
 dataset: The Great Outdoors Dataset
 campaign: '2025'
-description: January 2025 collection campaign (Winter, covering both 2025-01-23-*
-  and 2025-01-24-*_newcal bags). Physical sensor mounting is identical across all
-  Jan 2025 runs; *_newcal.bag files include updated camera /tf_static transforms (used
-  below).
+description: January 2025. Match the exact bag basename in tf_profiles, including
+  any _newcal suffix. Combine the shared tf_static_from_bags with the matching profile
+  edges. All listed source bags were checked against recorded /tf_static, including
+  all five _newcal rewrites. These checks establish recorded values only. The late
+  Jan 23 Ouster origin differs in recorded TF. Physical movement is unconfirmed. LiDAR-relative
+  radar and RTK fits remain campaign-wide. Plate values follow recorded TF.
 applies_to_bags:
 - 2025-01-23-11-44-47.bag
 - 2025-01-23-12-37-23.bag
@@ -75,37 +77,6 @@ radar:
       - 0.0
       - 0.0
       - 1.0
-  T_sensor_plate_radar:
-    translation_xyz_m:
-    - -0.97425
-    - 0.00853
-    - 0.34
-    rpy_deg:
-    - 0.0
-    - 0.0
-    - 0.5335
-    quaternion_xyzw:
-    - 0.0
-    - 0.0
-    - 0.004656
-    - 0.999989
-    matrix_4x4:
-    - - 0.999957
-      - -0.009312
-      - 0.0
-      - -0.974253
-    - - 0.009312
-      - 0.999957
-      - 0.0
-      - 0.008529
-    - - 0.0
-      - 0.0
-      - 1.0
-      - 0.34
-    - - 0.0
-      - 0.0
-      - 0.0
-      - 1.0
   time_sync:
     oxford_png_sweep_start_offset_s: -0.33565
     oxford_png_formula: t_lidar(row_i) = t_png_filename_s + oxford_png_sweep_start_offset_s
@@ -155,10 +126,6 @@ rtk_gps:
   - 0.01131
   - 0.00382
   - 0.17038
-  lever_arm_in_sensor_plate_xyz_m:
-  - -0.49311
-  - 0.15651
-  - -0.2478
   z_observability_note: Horizontal (tx, ty) and dt are tightly constrained by turns;
     vertical tz is weakly observable on flat terrain and regularized with a soft physical
     prior (-0.30 +/- 0.15 m).
@@ -200,7 +167,7 @@ tf_static_from_bags:
   translation_xyz_m:
   - -0.002441
   - -0.009725
-  - 0.007533
+  - 0.007533000000000001
   quaternion_xyzw:
   - 0.0
   - 0.0
@@ -228,14 +195,14 @@ tf_static_from_bags:
 - parent: lester/sensor_plate_link
   child: lester/forward_link
   translation_xyz_m:
-  - 0.139331
-  - -0.253634
-  - 0.329866
+  - 0.13933087065430383
+  - -0.25363397293190315
+  - 0.3298657938137912
   quaternion_xyzw:
-  - -0.004646
-  - -0.008152
-  - -0.012362
-  - 0.99988
+  - -0.004645941582328734
+  - -0.008152363672587976
+  - -0.012362386444864556
+  - 0.9998795555439421
   rpy_deg:
   - -0.5209
   - -0.9407
@@ -247,86 +214,487 @@ tf_static_from_bags:
   - -0.27682
   - 0.0135
   quaternion_xyzw:
-  - 0.025779
-  - 0.999668
-  - -0.000385
-  - 0.000135
+  - 0.02577852397691895
+  - 0.9996675953868167
+  - -0.0003849379371193973
+  - 0.00013512178122934742
   rpy_deg:
   - -179.9563
   - 0.0166
   - 177.0457
-- parent: lester/sensor_plate_link
-  child: lester/lwir_front_link
-  translation_xyz_m:
-  - 0.269523
-  - -0.174578
-  - 0.265221
-  quaternion_xyzw:
-  - -0.003472
-  - 0.018038
-  - 0.01757
-  - 0.999677
-  rpy_deg:
-  - -0.3617
-  - 2.0738
-  - 2.0073
-- parent: lester/sensor_plate_link
-  child: lester/ouster_center_link
-  translation_xyz_m:
-  - -0.45
-  - -0.21
-  - 0.49
-  quaternion_xyzw:
-  - 0.0
-  - 0.0
-  - 0.0
-  - 1.0
-  rpy_deg:
-  - 0.0
-  - 0.0
-  - 0.0
-- parent: lester/sensor_plate_link
-  child: lester/rear_center_link
-  translation_xyz_m:
-  - -1.052317
-  - -0.219746
-  - 0.244221
-  quaternion_xyzw:
-  - -0.019653
-  - -0.002781
-  - 0.999622
-  - 0.019016
-  rpy_deg:
-  - -0.3617
-  - 2.2457
-  - 177.8133
-- parent: lester/sensor_plate_link
-  child: lester/stereo_left_link
-  translation_xyz_m:
-  - 0.184814
-  - 0.038539
-  - 0.244849
-  quaternion_xyzw:
-  - 0.009688
-  - 0.0135
-  - -0.014174
-  - 0.999761
-  rpy_deg:
-  - 1.0884
-  - 1.5625
-  - -1.6096
-- parent: lester/sensor_plate_link
-  child: lester/stereo_right_link
-  translation_xyz_m:
-  - 0.190125
-  - -0.485044
-  - 0.244987
-  quaternion_xyzw:
-  - 0.006847
-  - 0.013539
-  - -0.014098
-  - 0.999786
-  rpy_deg:
-  - 0.7629
-  - 1.5624
-  - -1.6053
+schema_version: 2
+tf_profiles:
+  jan23_early:
+    source_bags:
+    - 2025-01-23-11-44-47.bag
+    - 2025-01-23-12-37-23.bag
+    - 2025-01-23-12-43-56.bag
+    provisional_bags: []
+    tf_static_from_bags:
+    - parent: lester/sensor_plate_link
+      child: lester/lwir_front_link
+      translation_xyz_m:
+      - 0.26958323422201713
+      - -0.17629917116261024
+      - 0.26507729165940597
+      quaternion_xyzw:
+      - -0.003338543717593055
+      - 0.012735893224185052
+      - 0.007726433578986235
+      - 0.9998834698972564
+      rpy_deg:
+      - -0.3714
+      - 1.4624
+      - 0.8807
+    - parent: lester/sensor_plate_link
+      child: lester/ouster_center_link
+      translation_xyz_m:
+      - -0.45
+      - -0.21
+      - 0.49
+      quaternion_xyzw:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 0.0
+    - parent: lester/sensor_plate_link
+      child: lester/rear_center_link
+      translation_xyz_m:
+      - -1.4258671088249892
+      - -0.26932480588116
+      - 0.216227106
+      quaternion_xyzw:
+      - -0.003223112306800875
+      - -0.012028587272682165
+      - 0.999809811355647
+      - 0.015008855794730826
+      rpy_deg:
+      - -1.3838
+      - 0.3486
+      - 178.2757
+    - parent: lester/sensor_plate_link
+      child: lester/stereo_left_link
+      translation_xyz_m:
+      - 0.2013485391372919
+      - 0.026696243327684943
+      - 0.289710244
+      quaternion_xyzw:
+      - -0.005117129679794254
+      - 0.011361503544868642
+      - -0.02155462485624416
+      - 0.9996900166393315
+      rpy_deg:
+      - -0.6144
+      - 1.289
+      - -2.4773
+    - parent: lester/sensor_plate_link
+      child: lester/stereo_right_link
+      translation_xyz_m:
+      - 0.19771259586121415
+      - -0.49582570282965005
+      - 0.298330441
+      quaternion_xyzw:
+      - -0.007018427709706747
+      - 0.00819498068233896
+      - -0.016491676322028925
+      - 0.9998057854284447
+      rpy_deg:
+      - -0.8197
+      - 0.9257
+      - -1.8966
+    T_sensor_plate_radar:
+      translation_xyz_m:
+      - -0.97425
+      - 0.00853
+      - 0.34
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 0.5335
+      quaternion_xyzw:
+      - 0.0
+      - 0.0
+      - 0.004656
+      - 0.999989
+      matrix_4x4:
+      - - 0.999957
+        - -0.009312
+        - 0.0
+        - -0.974253
+      - - 0.009312
+        - 0.999957
+        - 0.0
+        - 0.008529
+      - - 0.0
+        - 0.0
+        - 1.0
+        - 0.34
+      - - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+    lever_arm_in_sensor_plate_xyz_m:
+    - -0.49311
+    - 0.15651
+    - -0.2478
+  jan23_late:
+    source_bags:
+    - 2025-01-23-16-57-14.bag
+    - 2025-01-23-17-19-16.bag
+    geometry_note: The recorded Ouster origin differs from early January 23. Physical
+      movement is unconfirmed.
+    provisional_bags: []
+    tf_static_from_bags:
+    - parent: lester/sensor_plate_link
+      child: lester/lwir_front_link
+      translation_xyz_m:
+      - 0.26958323422201713
+      - -0.17629917116261024
+      - 0.26507729165940597
+      quaternion_xyzw:
+      - -0.003338543717593055
+      - 0.012735893224185052
+      - 0.007726433578986235
+      - 0.9998834698972564
+      rpy_deg:
+      - -0.3714
+      - 1.4624
+      - 0.8807
+    - parent: lester/sensor_plate_link
+      child: lester/ouster_center_link
+      translation_xyz_m:
+      - -0.5842
+      - -0.2921
+      - 0.535
+      quaternion_xyzw:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 0.0
+    - parent: lester/sensor_plate_link
+      child: lester/rear_center_link
+      translation_xyz_m:
+      - -1.4258671088249892
+      - -0.26932480588116
+      - 0.216227106
+      quaternion_xyzw:
+      - -0.003223112306800875
+      - -0.012028587272682165
+      - 0.999809811355647
+      - 0.015008855794730826
+      rpy_deg:
+      - -1.3838
+      - 0.3486
+      - 178.2757
+    - parent: lester/sensor_plate_link
+      child: lester/stereo_left_link
+      translation_xyz_m:
+      - 0.2013485391372919
+      - 0.026696243327684943
+      - 0.289710244
+      quaternion_xyzw:
+      - -0.005117129679794254
+      - 0.011361503544868642
+      - -0.02155462485624416
+      - 0.9996900166393315
+      rpy_deg:
+      - -0.6144
+      - 1.289
+      - -2.4773
+    - parent: lester/sensor_plate_link
+      child: lester/stereo_right_link
+      translation_xyz_m:
+      - 0.19771259586121415
+      - -0.49582570282965005
+      - 0.298330441
+      quaternion_xyzw:
+      - -0.007018427709706747
+      - 0.00819498068233896
+      - -0.016491676322028925
+      - 0.9998057854284447
+      rpy_deg:
+      - -0.8197
+      - 0.9257
+      - -1.8966
+    T_sensor_plate_radar:
+      translation_xyz_m:
+      - -1.10845
+      - -0.07357
+      - 0.385
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 0.5335
+      quaternion_xyzw:
+      - 0.0
+      - 0.0
+      - 0.004656
+      - 0.999989
+      matrix_4x4:
+      - - 0.999957
+        - -0.009312
+        - 0.0
+        - -1.108453
+      - - 0.009312
+        - 0.999957
+        - 0.0
+        - -0.073571
+      - - 0.0
+        - 0.0
+        - 1.0
+        - 0.385
+      - - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+    lever_arm_in_sensor_plate_xyz_m:
+    - -0.62731
+    - 0.07441
+    - -0.2028
+  jan24_original:
+    source_bags:
+    - 2025-01-24-10-24-27.bag
+    - 2025-01-24-09-44-24.bag
+    - 2025-01-24-10-02-23.bag
+    - 2025-01-24-10-42-36.bag
+    - 2025-01-24-12-01-38.bag
+    - 2025-01-24-13-07-50.bag
+    provisional_bags: []
+    tf_static_from_bags:
+    - parent: lester/sensor_plate_link
+      child: lester/lwir_front_link
+      translation_xyz_m:
+      - 0.2695231688378007
+      - -0.174578243164575
+      - 0.26522129975227215
+      quaternion_xyzw:
+      - -0.00347224119236211
+      - 0.018038427265165066
+      - 0.017570393328473884
+      - 0.9996768677733742
+      rpy_deg:
+      - -0.3617
+      - 2.0738
+      - 2.0073
+    - parent: lester/sensor_plate_link
+      child: lester/ouster_center_link
+      translation_xyz_m:
+      - -0.45
+      - -0.21
+      - 0.49
+      quaternion_xyzw:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 0.0
+    - parent: lester/sensor_plate_link
+      child: lester/rear_center_link
+      translation_xyz_m:
+      - -1.052316883780068
+      - -0.21974578243164575
+      - 0.24422129975227214
+      quaternion_xyzw:
+      - -0.019652853301417493
+      - -0.0027811530820114035
+      - 0.9996221404891599
+      - 0.019015961414503183
+      rpy_deg:
+      - -0.3617
+      - 2.2457
+      - 177.8133
+    - parent: lester/sensor_plate_link
+      child: lester/stereo_left_link
+      translation_xyz_m:
+      - 0.18481380186362517
+      - 0.03853866035759013
+      - 0.2448488255058847
+      quaternion_xyzw:
+      - 0.009687954657795308
+      - 0.013499900564171493
+      - -0.014173521521658052
+      - 0.9997614753064759
+      rpy_deg:
+      - 1.0884
+      - 1.5625
+      - -1.6096
+    - parent: lester/sensor_plate_link
+      child: lester/stereo_right_link
+      translation_xyz_m:
+      - 0.19012476632995456
+      - -0.4850439390675931
+      - 0.2449866320063848
+      quaternion_xyzw:
+      - 0.0068473562398212486
+      - 0.013539161629050922
+      - -0.014097578021690968
+      - 0.999785508551124
+      rpy_deg:
+      - 0.7629
+      - 1.5624
+      - -1.6053
+    T_sensor_plate_radar:
+      translation_xyz_m:
+      - -0.97425
+      - 0.00853
+      - 0.34
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 0.5335
+      quaternion_xyzw:
+      - 0.0
+      - 0.0
+      - 0.004656
+      - 0.999989
+      matrix_4x4:
+      - - 0.999957
+        - -0.009312
+        - 0.0
+        - -0.974253
+      - - 0.009312
+        - 0.999957
+        - 0.0
+        - 0.008529
+      - - 0.0
+        - 0.0
+        - 1.0
+        - 0.34
+      - - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+    lever_arm_in_sensor_plate_xyz_m:
+    - -0.49311
+    - 0.15651
+    - -0.2478
+  jan24_newcal:
+    source_bags:
+    - 2025-01-24-09-44-24_newcal.bag
+    - 2025-01-24-10-02-23_newcal.bag
+    - 2025-01-24-10-42-36_newcal.bag
+    - 2025-01-24-12-01-38_newcal.bag
+    - 2025-01-24-13-07-50_newcal.bag
+    provisional_bags: []
+    tf_static_from_bags:
+    - parent: lester/sensor_plate_link
+      child: lester/lwir_front_link
+      translation_xyz_m:
+      - 0.22998066365600012
+      - -0.1124708065849015
+      - 0.23844038415861868
+      quaternion_xyzw:
+      - 0.0007967837666428539
+      - 0.017537661092181994
+      - 0.006500429639916303
+      - 0.9998247546413028
+      rpy_deg:
+      - 0.1044
+      - 2.0091
+      - 0.7468
+    - parent: lester/sensor_plate_link
+      child: lester/ouster_center_link
+      translation_xyz_m:
+      - -0.45
+      - -0.21
+      - 0.49
+      quaternion_xyzw:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 0.0
+    - parent: lester/sensor_plate_link
+      child: lester/rear_center_link
+      translation_xyz_m:
+      - -1.053690676486015
+      - -0.2044185719574169
+      - 0.24000457088030425
+      quaternion_xyzw:
+      - -0.017899255884715796
+      - 0.00021037422055087174
+      - 0.9996958556714857
+      - 0.01696374176639913
+      rpy_deg:
+      - -0.0107
+      - 2.0513
+      - 178.0555
+    - parent: lester/sensor_plate_link
+      child: lester/stereo_left_link
+      translation_xyz_m:
+      - 0.17662172963423195
+      - 0.06261524279521435
+      - 0.23535563052517783
+      quaternion_xyzw:
+      - -0.0019233493672315076
+      - 0.01673354837359148
+      - -0.019886639415296586
+      - 0.9996603476475429
+      rpy_deg:
+      - -0.2586
+      - 1.9128
+      - -2.2836
+    - parent: lester/sensor_plate_link
+      child: lester/stereo_right_link
+      translation_xyz_m:
+      - 0.18066113844143783
+      - -0.4696001011500733
+      - 0.2384014108514263
+      quaternion_xyzw:
+      - -0.0038394144314801526
+      - 0.01193913609256901
+      - -0.01723542508444757
+      - 0.9997728022147557
+      rpy_deg:
+      - -0.4636
+      - 1.3604
+      - -1.9808
+    T_sensor_plate_radar:
+      translation_xyz_m:
+      - -0.97425
+      - 0.00853
+      - 0.34
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 0.5335
+      quaternion_xyzw:
+      - 0.0
+      - 0.0
+      - 0.004656
+      - 0.999989
+      matrix_4x4:
+      - - 0.999957
+        - -0.009312
+        - 0.0
+        - -0.974253
+      - - 0.009312
+        - 0.999957
+        - 0.0
+        - 0.008529
+      - - 0.0
+        - 0.0
+        - 1.0
+        - 0.34
+      - - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+    lever_arm_in_sensor_plate_xyz_m:
+    - -0.49311
+    - 0.15651
+    - -0.2478

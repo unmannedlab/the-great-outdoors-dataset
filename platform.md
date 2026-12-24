@@ -57,14 +57,20 @@ permalink: /platform/
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="calibration">
   <div class="wrap">
     <div class="section-head">
       <div>
         <p class="eyebrow">Sensor calibration</p>
         <h2>Extrinsics, time offsets, and radar format.</h2>
       </div>
-      <p>Physical mounting changed between the April 2024 and January 2025 campaigns. All extrinsics below are expressed relative to the Ouster OS1-64 LiDAR frame (<code>lester/ouster_center_link</code>, X forward, Y left, Z up). All January 2025 runs share the same physical mounting; <code>*_newcal.bag</code> files contain updated camera <code>/tf_static</code> transforms.</p>
+      <p>The table gives the radar and GPS calibrations relative to the Ouster OS1-64 LiDAR frame (<code>lester/ouster_center_link</code>, X forward, Y left, Z up). Select the campaign first, then check the recording for camera and sensor plate transforms.</p>
+    </div>
+    <p><strong>January 2025.</strong> Find the exact bag filename under <code>source_bags</code> in <code>tf_profiles</code>. Combine the selected profile’s <code>tf_static_from_bags</code> entries with the shared entries at the top level. Use the same profile’s sensor plate values for radar and GPS. Original and <code>_newcal</code> versions of the same run have different camera poses.</p>
+    <p>All five January 24 <code>_newcal</code> bags share the same ten published static transforms, including the thermal camera mount. LiDAR and image comparisons favor the updated front stereo mounts. The same tests could not reliably distinguish the rear or thermal mounts from their earlier values. The January 23 recordings at 16:57 and 17:19 report a different Ouster origin. We have not established whether the sensor moved.</p>
+    <div class="button-row">
+      <a class="button" href="{{ '/calibration/demo/' | relative_url }}">Compare LiDAR projections</a>
+      <a class="button button--quiet" href="https://github.com/maskjp/go-devkit/blob/v0.3.0/notebooks/02_calibration.ipynb">View the calibration notebook</a>
     </div>
     <div class="table-wrap">
       <table>
@@ -115,8 +121,10 @@ permalink: /platform/
       </table>
     </div>
     <p class="caption" style="margin-top: 1rem;">
-      <strong>Oxford Polar Radar PNG specification:</strong> Each PNG is <code>400 &times; 6011</code> uint8: 11 Oxford header bytes (columns <code>0:8</code> store per-azimuth little-endian <code>uint64</code> timestamps in microseconds on synced Hugging Face archives; columns <code>8:10</code> store little-endian <code>uint16</code> encoder ticks in <code>[0, 5600)</code>; column <code>10</code> is valid flag <code>255</code> = valid, <code>0</code> = dropped azimuth) followed by <code>6000</code> range bins at <code>0.0438 m/bin</code>. Azimuth scans clockwise chronologically (<code>0.25 s/rev</code>), and filenames encode sweep-end timestamps in microseconds. Apply full SE(3) rotational + translational motion compensation across the 0.25 s sweep using <code>t_lidar(row_i) = t_png + dt_png + (i / 399) * 0.25</code> (where <code>dt_png</code> is <code>oxford_png_sweep_start_offset_s</code>). Pre-synced archives are hosted on Hugging Face; for raw ROS bags with drifted timestamps, use the <a href="{{ '/calibration/radar_timestamp_sync.zip' | relative_url }}" download>radar timestamp sync CSVs</a>. (*Vertical GPS <code>tz</code> is weakly observable on flat terrain; physical mounting is ~0.30 m below the LiDAR.)
+      <strong>Radar timing.</strong> Each Oxford PNG has 400 clockwise azimuth rows and 6011 columns of bytes. Columns 8–9 encode little-endian encoder ticks in [0, 5600). Column 10 is 255 for a valid row and 0 for a missing packet. The remaining 6000 columns are range bins at 0.0438 m per bin. The first eight bytes can contain legacy data. Use the sweep-end filename in microseconds, converted to seconds, and the <a href="{{ '/calibration/radar_timestamp_sync.zip' | relative_url }}" download>sync CSVs</a> for original archives that need correction. Apply the mapping only once.
     </p>
+    <p>For motion compensation use <code>t_lidar(i) = t_png + dt_png + (i / 399) * 0.25</code> with the campaign’s <code>oxford_png_sweep_start_offset_s</code> and a full SE(3) pose at each valid row. The 250 ms span is nominal. Missing sweeps can leave longer gaps. If an Oxford export already uses the LiDAR clock, its filename gives the LiDAR sweep end directly.</p>
+    <p><strong>Calibration limits.</strong> The vertical GPS lever arm (*) is weakly constrained on flat terrain. The radar cross-validation figures describe earlier experiments. Both final fits include a recording listed as held out in those experiments. Use separate data to test accuracy.</p>
   </div>
 </section>
 
