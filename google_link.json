@@ -2,71 +2,88 @@
   "bags": [
     {
       "name": "tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag",
+      "size_bytes": 10529124380
     },
     {
       "name": "tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag",
+      "size_bytes": 45242711455
     },
     {
       "name": "tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag",
+      "size_bytes": 59943334172
     },
     {
       "name": "tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag",
+      "size_bytes": 131570996151
     },
     {
       "name": "tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag",
+      "size_bytes": 116096155866
     },
     {
       "name": "2025-01-23-11-44-47.bag",
-      "link": "https://drive.google.com/file/d/1DnlHM0gBaXsVSXpLhgYeCKYOcRjuHkBh/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-11-44-47.bag",
+      "size_bytes": 110965742915
     },
     {
       "name": "2025-01-23-12-37-23.bag",
-      "link": "https://drive.google.com/file/d/1IkNbZnu8WRaM41K9LneI7obd5r7RQMHD/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-12-37-23.bag",
+      "size_bytes": 16356089256
     },
     {
       "name": "2025-01-23-12-43-56.bag",
-      "link": "https://drive.google.com/file/d/1mM1MaU_FbtOgnOgPt8c0rxIeDYrUpq6o/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-12-43-56.bag",
+      "size_bytes": 21630593098
     },
     {
       "name": "2025-01-23-16-57-14.bag",
-      "link": "https://drive.google.com/file/d/1vgIqpSPnvd-eoPEKLYlcioNDlK5dJBO1/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-16-57-14.bag",
+      "size_bytes": 87965479249
     },
     {
       "name": "2025-01-23-17-19-16.bag",
-      "link": "https://drive.google.com/file/d/1piAgZsgz3XjvBzHSlPJ3rVmc815EML7V/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-17-19-16.bag",
+      "size_bytes": 56870894127
     },
     {
       "name": "2025-01-24-09-44-24_newcal.bag",
-      "link": "https://drive.google.com/file/d/17ktBuuFHRcVtO69ox2zCDuDlj9Od2igh/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-09-44-24_newcal.bag",
+      "size_bytes": 57511623280
     },
     {
       "name": "2025-01-24-10-02-23_newcal.bag",
-      "link": "https://drive.google.com/file/d/1ZbI6u4ewPNK7709X7nAVmoCwfv3lb1hv/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-10-02-23_newcal.bag",
+      "size_bytes": 78836659019
     },
     {
       "name": "2025-01-24-10-42-36_newcal.bag",
-      "link": "https://drive.google.com/file/d/1qlGjFenEoXRKXIm6-0w9XRefIRavMWUg/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-10-42-36_newcal.bag",
+      "size_bytes": 61499289407
     },
     {
       "name": "2025-01-24-12-01-38_newcal.bag",
-      "link": "https://drive.google.com/file/d/1wjVojkr3fWL_vJYBZXZWTF6w6nlPhp91/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-12-01-38_newcal.bag",
+      "size_bytes": 108823139513
     },
     {
       "name": "2025-01-24-13-07-50_newcal.bag",
-      "link": "https://drive.google.com/file/d/1fb85bJM3pGi8X022zui68ElKp_huvIB2/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-13-07-50_newcal.bag",
+      "size_bytes": 15930617238
     },
     {
       "name": "route1_morning_2024-04-23-08-24-52.bag",
-      "link": "https://drive.google.com/file/d/1sj5XHC8OQ4ABZPTwhsh-zBXA-7KGLHDn/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/route1_morning_2024-04-23-08-24-52.bag",
+      "size_bytes": 77959975622
     },
     {
       "name": "2025-01-24-10-24-27.bag",
-      "link": "https://drive.google.com/file/d/1sveYnTHbjln9nY0z9tdHsdXJlHA608zR/view?usp=drive_link"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-10-24-27.bag",
+      "size_bytes": 68809933598
     }
   ],
   "annotations": [
@@ -103,82 +120,114 @@
     {
       "name": "2025-01-23-11-44-47.bag.tar.gz",
       "rosbag": "2025-01-23-11-44-47.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-11-44-47.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-11-44-47.bag.tar.gz",
+      "size_bytes": 1250765518,
+      "sha256": "d467f92db168d910b7d42e10a2624a588e6cd9780a5a270cee6b042466151bd5"
     },
     {
       "name": "2025-01-23-12-37-23.bag.tar.gz",
       "rosbag": "2025-01-23-12-37-23.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-12-37-23.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-12-37-23.bag.tar.gz",
+      "size_bytes": 214303851,
+      "sha256": "bfb467b4c7b7cfb559e00ea6f3ac2f316431e2a33a539b441c0a29a742f8f6a8"
     },
     {
       "name": "2025-01-23-12-43-56.bag.tar.gz",
       "rosbag": "2025-01-23-12-43-56.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-12-43-56.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-12-43-56.bag.tar.gz",
+      "size_bytes": 292456286,
+      "sha256": "f245c545bbef6defaeb76227757eee46514615b9475d3a5b9ed0412b57473784"
     },
     {
       "name": "2025-01-23-16-57-14.bag.tar.gz",
       "rosbag": "2025-01-23-16-57-14.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-16-57-14.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-16-57-14.bag.tar.gz",
+      "size_bytes": 4181117468,
+      "sha256": "b3c4ac19a6c78d94c52a144f457e2d75e9f880d8543a163686b6639d9590de52"
     },
     {
       "name": "2025-01-23-17-19-16.bag.tar.gz",
       "rosbag": "2025-01-23-17-19-16.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-17-19-16.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-17-19-16.bag.tar.gz",
+      "size_bytes": 2962073939,
+      "sha256": "812fa81ae6d1cd5eba3512b287fe728359b16cb815b5187a40618e3235e1f7df"
     },
     {
       "name": "2025-01-24-09-44-24_newcal.bag.tar.gz",
       "rosbag": "2025-01-24-09-44-24_newcal.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-09-44-24_newcal.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-09-44-24_newcal.bag.tar.gz",
+      "size_bytes": 2718971034,
+      "sha256": "642d190b52194b3baf842051d937a0981058dd2e8c6b343689bf9a9f77e0d6fc"
     },
     {
       "name": "2025-01-24-10-02-23_newcal.bag.tar.gz",
       "rosbag": "2025-01-24-10-02-23_newcal.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-02-23_newcal.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-02-23_newcal.bag.tar.gz",
+      "size_bytes": 3208135248,
+      "sha256": "bbb302eb9de67ff32c6b1080887d7bcd3b7f8160c4455c6ea08f6d7976094dee"
     },
     {
       "name": "2025-01-24-10-24-27.bag.tar.gz",
       "rosbag": "2025-01-24-10-24-27.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-24-27.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-24-27.bag.tar.gz",
+      "size_bytes": 2748155886,
+      "sha256": "726917c052a6b1b400a810433ebc01a5cda437fa7ffb19c8b6c126813270116c"
     },
     {
       "name": "2025-01-24-10-42-36_newcal.bag.tar.gz",
       "rosbag": "2025-01-24-10-42-36_newcal.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-42-36_newcal.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-42-36_newcal.bag.tar.gz",
+      "size_bytes": 2433343175,
+      "sha256": "1ceafedfd6d5ced3f1f64fbee5c781ec558b6d01cce23c38189c89ebf0f5f6f1"
     },
     {
       "name": "2025-01-24-12-01-38_newcal.bag.tar.gz",
       "rosbag": "2025-01-24-12-01-38_newcal.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-12-01-38_newcal.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-12-01-38_newcal.bag.tar.gz",
+      "size_bytes": 4397420597,
+      "sha256": "6296467916559e3e677ad1965cb03fc2e76df6556d8118554eb76caf125eacfb"
     },
     {
       "name": "2025-01-24-13-07-50_newcal.bag.tar.gz",
       "rosbag": "2025-01-24-13-07-50_newcal.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-13-07-50_newcal.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-13-07-50_newcal.bag.tar.gz",
+      "size_bytes": 849605179,
+      "sha256": "014b787aa389630ae9ebe1c215c04c1d21fedc7224b9d1f94beacee058874e45"
     },
     {
       "name": "tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag.tar.gz",
       "rosbag": "tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag.tar.gz",
+      "size_bytes": 876372075,
+      "sha256": "b3496be88e5d2af9fb60f62642a6b848576ac1915c77a9bad1d01ce034fcda22"
     },
     {
       "name": "tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag.tar.gz",
       "rosbag": "tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag.tar.gz",
+      "size_bytes": 2654424941,
+      "sha256": "0de62aaad4821079de2f8bcb209bf8608fc934927dc2f0bc3a3197ec1b5ecc7b"
     },
     {
       "name": "tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag.tar.gz",
       "rosbag": "tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag.tar.gz",
+      "size_bytes": 4062388178,
+      "sha256": "106891e1787777e4aaa6816c4fadccb654968b9a9d52024a1e3e1ea1248bab00"
     },
     {
       "name": "tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag.tar.gz",
       "rosbag": "tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag.tar.gz",
+      "size_bytes": 6282250694,
+      "sha256": "ab29eed9e446617c34734442fea613bf9ceb85ca12baa52d3b44aad4d3a7b781"
     },
     {
       "name": "route1_morning_2024-04-23-08-24-52.bag.tar.gz",
       "rosbag": "route1_morning_2024-04-23-08-24-52.bag",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/route1_morning_2024-04-23-08-24-52.bag.tar.gz"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/route1_morning_2024-04-23-08-24-52.bag.tar.gz",
+      "size_bytes": 7127478846,
+      "sha256": "df554af09e49942ba2a0022ba8f87e37b324d3476a3f7d61efabbbd6d6d90b51"
     }
   ],
   "calibrations": [

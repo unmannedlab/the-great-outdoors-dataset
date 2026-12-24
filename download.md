@@ -40,13 +40,13 @@ permalink: /download/
       <article class="card download-card">
         <span class="tag">Manifest</span>
         <h3>All Download Links</h3>
-        <p>JSON manifest with raw bag, radar, calibration, and annotation links for scripted downloads.</p>
+        <p>Get file links and sizes for all 17 ROS bags and 16 radar archives, plus calibration and annotation links. The manifest includes SHA-256 checksums for all radar archives and v2 annotation ZIPs.</p>
         <a class="button" href="{{ '/google_link.json' | relative_url }}" download>Download JSON</a>
       </article>
       <article class="card download-card">
         <span class="tag">Hugging Face</span>
         <h3>Hugging Face Bucket</h3>
-        <p>Browse or sync dataset files directly via CLI: <code>hf buckets sync hf://buckets/maskjp/the-great-outdoors-dataset ./go_dataset</code></p>
+        <p>All 17 ROS bags and 16 radar archives are available here. The bags alone total 1.13 TB. To download one route, use the links below. For a full sync, run <code>hf buckets sync hf://buckets/maskjp/the-great-outdoors-dataset ./go_dataset</code></p>
         <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset">Open Bucket</a>
       </article>
       <article class="card download-card">
@@ -191,12 +191,12 @@ permalink: /download/
           </dl>
           <div class="button-row">
             {% if trajectory.download_url %}
-            <a class="button" href="{{ trajectory.download_url }}">Download Bag</a>
+            <a class="button" href="{{ trajectory.download_url }}">Download Bag{% if trajectory.bag_size_bytes %} ({{ trajectory.bag_size_bytes | divided_by: 1000000000.0 | round: 2 }} GB){% endif %}</a>
             {% else %}
             <span class="button button--disabled" aria-disabled="true">No Bag Link</span>
             {% endif %}
             {% if trajectory.radar_download_url %}
-            <a class="button button--quiet" href="{{ trajectory.radar_download_url }}">Download Radar</a>
+            <a class="button button--quiet" href="{{ trajectory.radar_download_url }}">Download Radar{% if trajectory.radar_size_bytes %} ({{ trajectory.radar_size_bytes | divided_by: 1000000000.0 | round: 2 }} GB){% endif %}</a>
             {% endif %}
             <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">Open Map</a>
           </div>
@@ -238,12 +238,12 @@ permalink: /download/
           </dl>
           <div class="button-row">
             {% if trajectory.download_url %}
-            <a class="button" href="{{ trajectory.download_url }}">Download Bag</a>
+            <a class="button" href="{{ trajectory.download_url }}">Download Bag{% if trajectory.bag_size_bytes %} ({{ trajectory.bag_size_bytes | divided_by: 1000000000.0 | round: 2 }} GB){% endif %}</a>
             {% else %}
             <span class="button button--disabled" aria-disabled="true">No Bag Link</span>
             {% endif %}
             {% if trajectory.radar_download_url %}
-            <a class="button button--quiet" href="{{ trajectory.radar_download_url }}">Download Radar</a>
+            <a class="button button--quiet" href="{{ trajectory.radar_download_url }}">Download Radar{% if trajectory.radar_size_bytes %} ({{ trajectory.radar_size_bytes | divided_by: 1000000000.0 | round: 2 }} GB){% endif %}</a>
             {% endif %}
             <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">Open Map</a>
           </div>

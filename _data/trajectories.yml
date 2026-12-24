@@ -1,133 +1,162 @@
 ---
 - name: 2025-01-23-11-44-47.bag
   label: 2025-01-23-11-44-47
-  download_url: https://drive.google.com/file/d/1DnlHM0gBaXsVSXpLhgYeCKYOcRjuHkBh/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-11-44-47.bag
+  bag_size_bytes: 110965742915
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-23-11-44-47_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-23-11-44-47_trajectory.html
   length_km: 1.63
   duration_min: 23.6
   point_count: 5667
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-11-44-47.bag.tar.gz
+  radar_size_bytes: 1250765518
 - name: 2025-01-23-12-37-23.bag
   label: 2025-01-23-12-37-23
-  download_url: https://drive.google.com/file/d/1IkNbZnu8WRaM41K9LneI7obd5r7RQMHD/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-12-37-23.bag
+  bag_size_bytes: 16356089256
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-23-12-37-23_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-23-12-37-23_trajectory.html
   length_km: 0.85
   duration_min: 5.0
   point_count: 1208
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-12-37-23.bag.tar.gz
+  radar_size_bytes: 214303851
 - name: 2025-01-23-12-43-56.bag
   label: 2025-01-23-12-43-56
-  download_url: https://drive.google.com/file/d/1mM1MaU_FbtOgnOgPt8c0rxIeDYrUpq6o/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-12-43-56.bag
+  bag_size_bytes: 21630593098
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-23-12-43-56_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-23-12-43-56_trajectory.html
   length_km: 0.95
   duration_min: 6.8
   point_count: 1643
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-12-43-56.bag.tar.gz
+  radar_size_bytes: 292456286
 - name: 2025-01-23-16-57-14.bag
   label: 2025-01-23-16-57-14
-  download_url: https://drive.google.com/file/d/1vgIqpSPnvd-eoPEKLYlcioNDlK5dJBO1/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-16-57-14.bag
+  bag_size_bytes: 87965479249
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-23-16-57-14_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-23-16-57-14_trajectory.html
   length_km: 2.61
   duration_min: 19.5
   point_count: 4683
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-16-57-14.bag.tar.gz
+  radar_size_bytes: 4181117468
 - name: 2025-01-23-17-19-16.bag
   label: 2025-01-23-17-19-16
-  download_url: https://drive.google.com/file/d/1piAgZsgz3XjvBzHSlPJ3rVmc815EML7V/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-23-17-19-16.bag
+  bag_size_bytes: 56870894127
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-23-17-19-16_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-23-17-19-16_trajectory.html
   length_km: 2.61
   duration_min: 13.8
   point_count: 3314
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-23-17-19-16.bag.tar.gz
+  radar_size_bytes: 2962073939
 - name: 2025-01-24-09-44-24_newcal.bag
   label: 2025-01-24-09-44-24 newcal
-  download_url: https://drive.google.com/file/d/17ktBuuFHRcVtO69ox2zCDuDlj9Od2igh/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-09-44-24_newcal.bag
+  bag_size_bytes: 57511623280
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-24-09-44-24_newcal_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-24-09-44-24_newcal_trajectory.html
   length_km: 2.03
   duration_min: 13.2
   point_count: 3167
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-09-44-24_newcal.bag.tar.gz
+  radar_size_bytes: 2718971034
 - name: 2025-01-24-10-02-23_newcal.bag
   label: 2025-01-24-10-02-23 newcal
-  download_url: https://drive.google.com/file/d/1ZbI6u4ewPNK7709X7nAVmoCwfv3lb1hv/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-10-02-23_newcal.bag
+  bag_size_bytes: 78836659019
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-24-10-02-23_newcal_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-24-10-02-23_newcal_trajectory.html
   length_km: 2.74
   duration_min: 17.9
   point_count: 4294
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-02-23_newcal.bag.tar.gz
+  radar_size_bytes: 3208135248
 - name: 2025-01-24-10-24-27.bag
   label: 2025-01-24-10-24-27
-  download_url: https://drive.google.com/file/d/1sveYnTHbjln9nY0z9tdHsdXJlHA608zR/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-10-24-27.bag
+  bag_size_bytes: 68809933598
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-24-10-24-27_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-24-10-24-27_trajectory.html
   length_km: 2.58
   duration_min: 15.6
   point_count: 3756
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-24-27.bag.tar.gz
+  radar_size_bytes: 2748155886
 - name: 2025-01-24-10-42-36_newcal.bag
   label: 2025-01-24-10-42-36 newcal
-  download_url: https://drive.google.com/file/d/1qlGjFenEoXRKXIm6-0w9XRefIRavMWUg/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-10-42-36_newcal.bag
+  bag_size_bytes: 61499289407
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-24-10-42-36_newcal_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-24-10-42-36_newcal_trajectory.html
   length_km: 2.61
   duration_min: 13.8
   point_count: 3311
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-10-42-36_newcal.bag.tar.gz
+  radar_size_bytes: 2433343175
 - name: 2025-01-24-12-01-38_newcal.bag
   label: 2025-01-24-12-01-38 newcal
-  download_url: https://drive.google.com/file/d/1wjVojkr3fWL_vJYBZXZWTF6w6nlPhp91/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-12-01-38_newcal.bag
+  bag_size_bytes: 108823139513
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-24-12-01-38_newcal_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-24-12-01-38_newcal_trajectory.html
   length_km: 1.64
   duration_min: 24.4
   point_count: 5859
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-12-01-38_newcal.bag.tar.gz
+  radar_size_bytes: 4397420597
 - name: 2025-01-24-13-07-50_newcal.bag
   label: 2025-01-24-13-07-50 newcal
-  download_url: https://drive.google.com/file/d/1fb85bJM3pGi8X022zui68ElKp_huvIB2/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/2025-01-24-13-07-50_newcal.bag
+  bag_size_bytes: 15930617238
   map_png: /images/gps_trajectory_maps/per_bag/2025-01-24-13-07-50_newcal_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/2025-01-24-13-07-50_newcal_trajectory.html
   length_km: 0.86
   duration_min: 4.8
   point_count: 1144
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/2025-01-24-13-07-50_newcal.bag.tar.gz
+  radar_size_bytes: 849605179
 - name: tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag
   label: tamu full high speed run 1 2024-04-23-15-46-20
   download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag
+  bag_size_bytes: 10529124380
   map_png: /images/gps_trajectory_maps/per_bag/tamu_full_high_speed_run_1_2024-04-23-15-46-20_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/tamu_full_high_speed_run_1_2024-04-23-15-46-20_trajectory.html
   length_km: 0.57
   duration_min: 3.4
   point_count: 825
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag.tar.gz
+  radar_size_bytes: 876372075
 - name: tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag
   label: tamu full stack morning run 1 2024-04-24-08-30-42
   download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag
+  bag_size_bytes: 45242711455
   map_png: /images/gps_trajectory_maps/per_bag/tamu_full_stack_morning_run_1_2024-04-24-08-30-42_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/tamu_full_stack_morning_run_1_2024-04-24-08-30-42_trajectory.html
   length_km: 2.34
   duration_min: 13.0
   point_count: 3127
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag.tar.gz
+  radar_size_bytes: 2654424941
 - name: tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag
   label: tamu full stack morning run 2 2024-04-24-08-46-21
   download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag
+  bag_size_bytes: 59943334172
   map_png: /images/gps_trajectory_maps/per_bag/tamu_full_stack_morning_run_2_2024-04-24-08-46-21_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/tamu_full_stack_morning_run_2_2024-04-24-08-46-21_trajectory.html
   length_km: 2.84
   duration_min: 17.9
   point_count: 4233
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag.tar.gz
+  radar_size_bytes: 4062388178
 - name: tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag
   label: tamu full stack ravine run 1 2024-04-23-12-21-36
   download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag
+  bag_size_bytes: 131570996151
   map_png: /images/gps_trajectory_maps/per_bag/tamu_full_stack_ravine_run_1_2024-04-23-12-21-36_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/tamu_full_stack_ravine_run_1_2024-04-23-12-21-36_trajectory.html
   length_km: 1.85
@@ -136,18 +165,22 @@
 - name: tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag
   label: tamu full stack route 1 run 2 2024-04-23-10-27-20
   download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag
+  bag_size_bytes: 116096155866
   map_png: /images/gps_trajectory_maps/per_bag/tamu_full_stack_route_1_run_2_2024-04-23-10-27-20_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/tamu_full_stack_route_1_run_2_2024-04-23-10-27-20_trajectory.html
   length_km: 2.78
   duration_min: 30.9
   point_count: 7407
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag.tar.gz
+  radar_size_bytes: 6282250694
 - name: route1_morning_2024-04-23-08-24-52.bag
   label: route1 morning 2024-04-23-08-24-52
-  download_url: https://drive.google.com/file/d/1sj5XHC8OQ4ABZPTwhsh-zBXA-7KGLHDn/view?usp=drive_link
+  download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/bags/route1_morning_2024-04-23-08-24-52.bag
+  bag_size_bytes: 77959975622
   map_png: /images/gps_trajectory_maps/per_bag/tamu_route1_morning_2024-04-23-08-24-52_trajectory.png
   map_html: /images/gps_trajectory_maps/per_bag/tamu_route1_morning_2024-04-23-08-24-52_trajectory.html
   length_km: 2.68
   duration_min: 31.2
   point_count: 7485
   radar_download_url: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/radar_data/route1_morning_2024-04-23-08-24-52.bag.tar.gz
+  radar_size_bytes: 7127478846
