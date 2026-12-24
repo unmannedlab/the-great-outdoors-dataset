@@ -192,7 +192,10 @@
       "name": "calib_2025.yaml",
       "campaign": "2025",
       "path": "/calibration/calib_2025.yaml",
-      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/calibration/calib_2025.yaml"
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/calibration/v0.3.0/calib_2025.yaml",
+      "schema_version": 2,
+      "size_bytes": 16363,
+      "sha256": "7ae3ee0a6b29758a2f34e0e67323ae4ed9b7dc4cb655901982b90c9e4415e798"
     },
     {
       "name": "radar_timestamp_sync.zip",
