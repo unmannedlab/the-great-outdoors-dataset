@@ -8,15 +8,15 @@
       <p>Manual refinement changed <strong>23,988 of 327,680 pixels (7.32%)</strong> in this thermal frame. Run all cells in the notebook to reproduce the count on a CPU.</p>
       <div class="button-row">
         <a class="button" href="{{ '/mini/' | relative_url }}">Explore 12 scenes</a>
-        <a class="button button--quiet" href="https://colab.research.google.com/github/maskjp/go-devkit/blob/v0.3.0/notebooks/01_thermal_labels.ipynb">Open in Colab</a>
+        <a class="button button--quiet" href="https://colab.research.google.com/github/{{ site.devkit.repository }}/blob/v{{ site.devkit.version }}/notebooks/01_thermal_labels.ipynb">Open in Colab</a>
       </div>
       <p class="mini-links">
-        <a href="https://github.com/maskjp/go-devkit/releases/download/v0.3.0/go-mini-v2.zip">Download GO-Mini (7.49 MB)</a>
+        <a href="https://github.com/{{ site.devkit.repository }}/releases/download/v{{ site.devkit.version }}/go-mini-v2.zip">Download GO-Mini (7.49 MB)</a>
         <a href="{{ '/calibration/demo/' | relative_url }}">Compare camera poses</a>
         <a href="{{ '/download/' | relative_url }}#v2-annotations">Full v2 annotations</a>
       </p>
       {% if page.url == '/download/' %}
-      <p>For offline use, extract the <a href="https://github.com/maskjp/go-devkit/releases/download/v0.3.0/go-mini-starter-0.3.0.zip">v0.3.0 starter bundle (about 24 MB)</a>. Open <code>go-demo/index.html</code> for labels or <code>calibration.html</code> for LiDAR projections. The bundle includes both notebooks, their data and the Python wheel. <a href="https://github.com/maskjp/go-devkit/releases/download/v0.3.0/SHA256SUMS">Check SHA-256 hashes</a>.</p>
+      <p>For offline use, extract the <a href="https://github.com/{{ site.devkit.repository }}/releases/download/v{{ site.devkit.version }}/go-mini-starter-{{ site.devkit.version }}.zip">v{{ site.devkit.version }} starter bundle (about 24 MB)</a>. Open <code>go-demo/index.html</code> for labels or <code>calibration.html</code> for LiDAR projections. The bundle includes both notebooks, their data and the Python wheel. <a href="https://github.com/{{ site.devkit.repository }}/releases/download/v{{ site.devkit.version }}/SHA256SUMS">Check SHA-256 hashes</a>.</p>
       {% endif %}
     </div>
     <figure class="image-frame mini-compare">

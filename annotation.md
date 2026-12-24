@@ -13,7 +13,7 @@ permalink: /annotation/
       <div class="button-row">
         <a class="button" href="{{ '/images/go_semantic.svg' | relative_url }}">Open Ontology Image</a>
         <a class="button button--quiet" href="{{ '/download/' | relative_url }}">Download v2 Annotations</a>
-        <a class="button button--quiet" href="https://github.com/maskjp/go-devkit">go-devkit (GitHub)</a>
+        <a class="button button--quiet" href="https://github.com/{{ site.devkit.repository }}">go-devkit (GitHub)</a>
       </div>
     </div>
     <figure class="image-frame">
@@ -30,7 +30,7 @@ permalink: /annotation/
         <p class="eyebrow">Label set</p>
         <h2>Twenty-three classes for terrain, objects, and void regions.</h2>
       </div>
-      <p>Released mask PNGs store sparse base IDs (<code>0..37</code>, shown in parentheses below), mapped to contiguous training indices (<code>0..22</code>) via <code>class_id_mapping.json</code> or <a href="https://github.com/maskjp/go-devkit"><code>go-devkit</code></a>. Colorized preview masks (<code>masks_color/</code>) in Release v2 follow the unified RGB palette shown on the left border of each class.</p>
+      <p>Released mask PNGs store sparse base IDs (<code>0..37</code>, shown in parentheses below), mapped to contiguous training indices (<code>0..22</code>) via <code>class_id_mapping.json</code> or <a href="https://github.com/{{ site.devkit.repository }}"><code>go-devkit</code></a>. Colorized preview masks (<code>masks_color/</code>) in Release v2 follow the unified RGB palette shown on the left border of each class.</p>
     </div>
     <ul class="class-grid" aria-label="Semantic classes">
       <li style="border-left-color: rgb(0, 0, 0);">Void (0)</li>
@@ -143,7 +143,7 @@ permalink: /annotation/
       <div class="card feature">
         <div class="feature-accent"></div>
         <h3>Refined LWIR masks</h3>
-        <p>Alongside 2,617 RGB-projected thermal masks, 775 frames include manually refined LWIR masks that tighten object boundaries and correct parallax drift; load automatically with <a href="https://github.com/maskjp/go-devkit"><code>go-devkit</code></a>.</p>
+        <p>Alongside 2,617 RGB-projected thermal masks, 775 frames include manually refined LWIR masks that tighten object boundaries and correct parallax drift; load automatically with <a href="https://github.com/{{ site.devkit.repository }}"><code>go-devkit</code></a>.</p>
       </div>
     </div>
   </div>

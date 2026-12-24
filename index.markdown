@@ -17,7 +17,7 @@ permalink: /
       <a class="button button--light" href="#go-mini">Try GO-Mini</a>
       <a class="button button--ghost" href="{{ '/download/' | relative_url }}">Download Dataset</a>
       <a class="button button--ghost" href="{{ '/annotation/' | relative_url }}">Explore Ontology</a>
-      <a class="button button--ghost" href="https://github.com/maskjp/go-devkit">go-devkit (GitHub)</a>
+      <a class="button button--ghost" href="https://github.com/{{ site.devkit.repository }}">go-devkit (GitHub)</a>
     </div>
     <div class="hero__stats" aria-label="Dataset highlights">
       <div class="stat">
@@ -202,7 +202,7 @@ permalink: /
       <div class="card feature">
         <div class="feature-accent"></div>
         <h3>Official devkit &amp; benchmarks</h3>
-        <p>Use <a href="https://github.com/maskjp/go-devkit"><code>go-devkit</code></a> (Apache-2.0) for calibrated loaders, radar deskewing, KITTI/Oxford/MCAP export, reproducible evaluators (mIoU, ATE/RPE, CIDEr/BLEU, Recall@K), and AI agent skills.</p>
+        <p>Use <a href="https://github.com/{{ site.devkit.repository }}"><code>go-devkit</code></a> (Apache-2.0) for calibrated loaders, radar deskewing, KITTI/Oxford/MCAP export, reproducible evaluators (mIoU, ATE/RPE, CIDEr/BLEU, Recall@K), and AI agent skills.</p>
       </div>
     </div>
   </div>
@@ -251,6 +251,6 @@ permalink: /
         <p>Maggie Wigness, Philip Osteen, Tim Overbye, Christian Ellis, Long Quang</p>
       </div>
     </div>
-    <p class="license-note">All datasets on this page are copyrighted by the authors and published under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 License. The <a href="https://github.com/maskjp/go-devkit">go-devkit</a> Python toolkit is released under the Apache License 2.0.</p>
+    <p class="license-note">All datasets on this page are copyrighted by the authors and published under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 License. The <a href="https://github.com/{{ site.devkit.repository }}">go-devkit</a> Python toolkit is released under the Apache License 2.0.</p>
   </div>
 </section>

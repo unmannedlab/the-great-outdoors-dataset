@@ -52,13 +52,13 @@ permalink: /download/
       <article class="card download-card">
         <span class="tag">Python SDK &amp; CLI (Apache-2.0)</span>
         <h3>Great Outdoors Devkit</h3>
-        <p>For January calibration schema 2, use <code>go-devkit</code> v0.3.0 or later. From a compatible checkout, run <code>python -m pip install .</code>. For a local wheel, run <code>python -m pip install ./great_outdoors_devkit-0.3.0-py3-none-any.whl</code>.</p>
+        <p>For January calibration schema 2, use <code>go-devkit</code> v0.3.0 or later. From a compatible checkout, run <code>python -m pip install .</code>. For a local wheel, run <code>python -m pip install ./great_outdoors_devkit-{{ site.devkit.version }}-py3-none-any.whl</code>.</p>
         <p>Refresh an existing dataset with <code>go-devkit download --task calibrations --out /path/to/data</code>. The devkit upgrades the original v0.2.0 winter YAML and warns if a locally modified file needs attention.</p>
         <div class="button-row">
-          <a class="button" href="https://github.com/maskjp/go-devkit/releases/download/v0.3.0/great_outdoors_devkit-0.3.0-py3-none-any.whl">Download wheel</a>
-          <a class="button button--quiet" href="https://github.com/maskjp/go-devkit/releases/tag/v0.3.0">Release notes</a>
+          <a class="button" href="https://github.com/{{ site.devkit.repository }}/releases/download/v{{ site.devkit.version }}/great_outdoors_devkit-{{ site.devkit.version }}-py3-none-any.whl">Download wheel</a>
+          <a class="button button--quiet" href="https://github.com/{{ site.devkit.repository }}/releases/tag/v{{ site.devkit.version }}">Release notes</a>
         </div>
-        <p><a href="https://github.com/maskjp/go-devkit">Source code and installation guide</a></p>
+        <p><a href="https://github.com/{{ site.devkit.repository }}">Source code and installation guide</a></p>
       </article>
     </div>
   </div>

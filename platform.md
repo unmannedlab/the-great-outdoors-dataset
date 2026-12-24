@@ -70,7 +70,7 @@ permalink: /platform/
     <p>All five January 24 <code>_newcal</code> bags share the same ten published static transforms, including the thermal camera mount. LiDAR and image comparisons favor the updated front stereo mounts. The same tests could not reliably distinguish the rear or thermal mounts from their earlier values. The January 23 recordings at 16:57 and 17:19 report a different Ouster origin. We have not established whether the sensor moved.</p>
     <div class="button-row">
       <a class="button" href="{{ '/calibration/demo/' | relative_url }}">Compare LiDAR projections</a>
-      <a class="button button--quiet" href="https://github.com/maskjp/go-devkit/blob/v0.3.0/notebooks/02_calibration.ipynb">View the calibration notebook</a>
+      <a class="button button--quiet" href="https://github.com/{{ site.devkit.repository }}/blob/v{{ site.devkit.version }}/notebooks/02_calibration.ipynb">View the calibration notebook</a>
     </div>
     <div class="table-wrap">
       <table>

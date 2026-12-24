@@ -27,7 +27,7 @@
           <a href="{{ '/platform/' | relative_url }}" {% if page.url contains '/platform' %}aria-current="page"{% endif %}>Platform</a>
           <a href="{{ '/annotation/' | relative_url }}" {% if page.url contains '/annotation' %}aria-current="page"{% endif %}>Annotation</a>
           <a href="{{ '/download/' | relative_url }}" {% if page.url contains '/download' %}aria-current="page"{% endif %}>Download</a>
-          <a href="https://github.com/maskjp/go-devkit">Devkit</a>
+          <a href="https://github.com/{{ site.devkit.repository }}">Devkit</a>
         </nav>
       </div>
     </header>
@@ -51,7 +51,7 @@
         <div class="footer-links" aria-label="Footer links">
           <a href="{{ '/download/' | relative_url }}">Dataset Downloads</a>
           <a href="{{ '/annotation/' | relative_url }}">Ontology</a>
-          <a href="https://github.com/maskjp/go-devkit">go-devkit (GitHub)</a>
+          <a href="https://github.com/{{ site.devkit.repository }}">go-devkit (GitHub)</a>
           <a href="https://github.com/unmannedlab/RELLIS-3D">RELLIS-3D</a>
         </div>
       </div>
