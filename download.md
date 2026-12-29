@@ -25,7 +25,7 @@ permalink: /download/
         <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip">Download poses (79 MB)</a>
         <a class="button button--quiet" href="{{ '/trajectories/' | relative_url }}">View all 17 routes</a>
       </div>
-      <p class="mini-links"><a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip.sha256">SHA-256</a><a href="{{ '/trajectories/recordings.csv' | relative_url }}">Recording index</a><a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.0/README.md#fused-trajectories-and-sensor-calibration">Python examples</a></p>
+      <p class="mini-links"><a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip.sha256">SHA-256</a><a href="{{ '/trajectories/recordings.csv' | relative_url }}">Recording index</a><a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.1/README.md#fused-trajectories-and-sensor-calibration">Python examples</a></p>
     </div>
     <div>
       <h3>Using the estimates</h3>
@@ -33,6 +33,27 @@ permalink: /download/
       <p><strong>Use for development and qualitative analysis only.</strong> Absolute accuracy is unverified. Scoring is disabled.</p>
       <p>With <a href="https://github.com/{{ site.devkit.repository }}/releases/tag/v{{ site.devkit.version }}">go-devkit {{ site.devkit.version }}</a>, run <code>go-devkit download --task trajectories --out ./go_data</code> and open <code>OPEN.html</code> in the printed folder.</p>
       <p><a href="#refined-calibration">Get the optional sensor calibration</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="route1-continuous" aria-labelledby="route1-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Optional reconstruction · v4.1.0</p>
+      <h2 id="route1-title">Continuous Route 1 morning</h2>
+      <p class="lead">Follow the full 31 min 11 s drive from April 23, 2024. This separate track keeps all 6,845 V4 scan poses and adds 11,870 estimates where LiDAR coverage is missing.</p>
+      <div class="button-row">
+        <a class="button" href="{{ '/trajectories/route1/' | relative_url }}">View the continuous route</a>
+        <a class="button button--quiet" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.1.0/GO_route1_continuous_v4.1.0.zip">Download CSV and TUM (2.16 MB)</a>
+      </div>
+      <p class="mini-links"><a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.1.0/GO_route1_continuous_v4.1.0.zip.sha256">SHA-256</a><a href="{{ '/trajectories/' | relative_url }}#route1">Original V4 intervals</a></p>
+    </div>
+    <div>
+      <h3>Where the estimates can drift</h3>
+      <p>LiDAR coverage ends 16 min 54 s into the drive. The rest uses a wheel and IMU motion model, GPS, terrain heights and radar matches to a January 2025 map where available. The final 181 seconds have no further radar map constraints.</p>
+      <p>Use <code>poses.csv</code> for source and quality at each timestamp. The TUM file omits flags. This companion is for visualization and development only. All scoring is disabled.</p>
+      <p>With go-devkit {{ site.devkit.version }}, run <code>go-devkit download --task route1-continuous --out ./go_data</code> and open the README in the printed folder.</p>
     </div>
   </div>
 </section>
@@ -283,6 +304,7 @@ permalink: /download/
             <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">GPS map</a>
             {% assign fused_label = site.data.fused[trajectory.name] %}
             {% if fused_label %}<a class="button button--quiet" href="{{ '/trajectories/' | relative_url }}#{{ fused_label }}">Fused trajectory</a>{% endif %}
+            {% if fused_label == 'route1' %}<a class="button button--quiet" href="{{ '/trajectories/route1/' | relative_url }}">Continuous v4.1</a>{% endif %}
           </div>
         </div>
       </article>

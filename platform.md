@@ -71,7 +71,7 @@ permalink: /platform/
       <p>In go-devkit 0.6.0, use <code>Calibration.for_sequence(name, refined=True)</code> with the exact public bag ID. This applies a separate set of estimates to the campaign calibration shown below. Values marked <code>campaign</code> use a shared estimate when a recording could not support its own fit.</p>
       <p>The overlay covers three RGB cameras and the thermal camera, including focal lengths, timing and thermal row readout. It also provides radar position in the horizontal plane, yaw and range corrections, GPS antenna offsets, IMU rotation and sensor clocks. Add the time offset to the sensor stamp to obtain LiDAR point time. Apply camera row timing and IMU timing explicitly.</p>
       <p>Radar height and tilt, IMU position and accelerometer axes remain outside the fit. GPS antenna height is a separate estimate. April LiDAR row errors can affect alignment. Treat the fitted values as experimental.</p>
-      <p><a href="{{ '/calibration/calib_refined.yaml' | relative_url }}" download>Download the YAML</a> · <a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.0/README.md#fused-trajectories-and-sensor-calibration">Python examples</a> · <a href="{{ '/download/' | relative_url }}#trajectories">Fused poses</a></p>
+      <p><a href="{{ '/calibration/calib_refined.yaml' | relative_url }}" download>Download the YAML</a> · <a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.1/README.md#fused-trajectories-and-sensor-calibration">Python examples</a> · <a href="{{ '/download/' | relative_url }}#trajectories">Fused poses</a></p>
     </div>
     <details class="refinement-checks">
       <summary>How did alignment change with the refined calibration?</summary>

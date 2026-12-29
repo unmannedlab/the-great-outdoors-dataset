@@ -273,6 +273,16 @@
       "recordings": 17,
       "scoring": false,
       "description": "Experimental fused LiDAR poses for development and qualitative analysis"
+    },
+    {
+      "name": "GO_route1_continuous_v4.1.0.zip",
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.1.0/GO_route1_continuous_v4.1.0.zip",
+      "size_bytes": 2158818,
+      "sha256": "4ed43580fd02aebfe4d0b51ca63120f4aa427048e380cad2a6629682c5ea85b7",
+      "version": "v4.1.0",
+      "recordings": 1,
+      "scoring": false,
+      "description": "Optional Route 1 morning reconstruction with source and quality flags for visualization and development"
     }
   ]
 }
