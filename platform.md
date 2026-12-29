@@ -66,6 +66,32 @@ permalink: /platform/
       </div>
       <p>The table gives the radar and GPS calibrations relative to the Ouster OS1-64 LiDAR frame (<code>lester/ouster_center_link</code>, X forward, Y left, Z up). Select the campaign first, then check the recording for camera and sensor plate transforms.</p>
     </div>
+    <div class="notice" id="refined-calibration">
+      <h3>Optional calibration for each recording</h3>
+      <p>In go-devkit 0.6.0, use <code>Calibration.for_sequence(name, refined=True)</code> with the exact public bag ID. This applies a separate set of estimates to the campaign calibration shown below. Values marked <code>campaign</code> use a shared estimate when a recording could not support its own fit.</p>
+      <p>The overlay covers three RGB cameras and the thermal camera, including focal lengths, timing and thermal row readout. It also provides radar position in the horizontal plane, yaw and range corrections, GPS antenna offsets, IMU rotation and sensor clocks. Add the time offset to the sensor stamp to obtain LiDAR point time. Apply camera row timing and IMU timing explicitly.</p>
+      <p>Radar height and tilt, IMU position and accelerometer axes remain outside the fit. GPS antenna height is a separate estimate. April LiDAR row errors can affect alignment. Treat the fitted values as experimental.</p>
+      <p><a href="{{ '/calibration/calib_refined.yaml' | relative_url }}" download>Download the YAML</a> · <a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.0/README.md#fused-trajectories-and-sensor-calibration">Python examples</a> · <a href="{{ '/download/' | relative_url }}#trajectories">Fused poses</a></p>
+    </div>
+    <details class="refinement-checks">
+      <summary>How did alignment change with the refined calibration?</summary>
+      <p>These checks reuse observations from calibration. They describe consistency with the sensor data. They cannot establish absolute accuracy or validate the fused trajectories independently.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Measurement</th><th>Recordings</th><th>Baseline</th><th>Refined</th><th>Recordings improved</th></tr></thead>
+          <tbody>
+            <tr><td>Left RGB track error (px)</td><td>17</td><td>5.09</td><td>2.39</td><td>17</td></tr>
+            <tr><td>Right RGB track error (px)</td><td>17</td><td>5.44</td><td>2.38</td><td>17</td></tr>
+            <tr><td>Rear RGB track error (px)</td><td>16</td><td>5.96</td><td>1.72</td><td>16</td></tr>
+            <tr><td>Thermal track error (px)</td><td>17</td><td>8.10</td><td>2.34</td><td>17</td></tr>
+            <tr><td>Radar returns within 20 cm (%)</td><td>16</td><td>44.05</td><td>74.56</td><td>16</td></tr>
+            <tr><td>GPS horizontal residual (cm)</td><td>17</td><td>8.38</td><td>8.46</td><td>11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The baseline and refined columns report medians across recordings. Camera errors measure how far a projected LiDAR point lands from the same tracked image feature one second later. Radar measures the share of returns near the LiDAR map, where higher is better. The radar comparison includes changes to row timing and masking. GPS reports the median horizontal RMS residual in aligned 20-second windows. For comparison, the baseline uses a radar clock fitted on separate sweeps and a 72 ms GPS adjustment to the LiDAR point clock. The rear camera and radar each lacked a usable comparison on one recording.</p>
+      <p><a href="{{ '/calibration/refinement_checks.csv' | relative_url }}" download>Download the per-recording checks (CSV)</a></p>
+    </details>
     <p><strong>January 2025.</strong> Find the exact bag filename under <code>source_bags</code> in <code>tf_profiles</code>. Combine the selected profile’s <code>tf_static_from_bags</code> entries with the shared entries at the top level. Use the same profile’s sensor plate values for radar and GPS. Original and <code>_newcal</code> versions of the same run have different camera poses.</p>
     <p>All five January 24 <code>_newcal</code> bags share the same ten published static transforms, including the thermal camera mount. LiDAR and image comparisons favor the updated front stereo mounts. The same tests could not reliably distinguish the rear or thermal mounts from their earlier values. The January 23 recordings at 16:57 and 17:19 report a different Ouster origin. We have not established whether the sensor moved.</p>
     <div class="button-row">
@@ -121,9 +147,9 @@ permalink: /platform/
       </table>
     </div>
     <p class="caption" style="margin-top: 1rem;">
-      <strong>Radar timing.</strong> Each Oxford PNG has 400 clockwise azimuth rows and 6011 columns of bytes. Columns 8–9 encode little-endian encoder ticks in [0, 5600). Column 10 is 255 for a valid row and 0 for a missing packet. The remaining 6000 columns are range bins at 0.0438 m per bin. The first eight bytes can contain legacy data. Use the sweep-end filename in microseconds, converted to seconds, and the <a href="{{ '/calibration/radar_timestamp_sync.zip' | relative_url }}" download>sync CSVs</a> for original archives that need correction. Apply the mapping only once.
+      <strong>Radar timing.</strong> Each Oxford PNG has 400 clockwise azimuth rows and 6011 columns of bytes. Columns 8–9 encode little-endian encoder ticks in [0, 5600). Column 10 stores a validity flag. Some packet losses left stale rows marked valid. Use <code>RadarArchive</code> and <code>scan.valid_azimuths</code> with the new row tables. The remaining 6000 columns are range bins at 0.0438 m per bin. The first eight bytes can contain legacy data. If measured row times are unavailable, use the sweep-end filename in microseconds, converted to seconds, and the <a href="{{ '/calibration/radar_timestamp_sync.zip' | relative_url }}" download>sync CSVs</a> for original archives that need correction. Apply the mapping only once.
     </p>
-    <p>For motion compensation use <code>t_lidar(i) = t_png + dt_png + (i / 399) * 0.25</code> with the campaign’s <code>oxford_png_sweep_start_offset_s</code> and a full SE(3) pose at each valid row. The 250 ms span is nominal. Missing sweeps can leave longer gaps. If an Oxford export already uses the LiDAR clock, its filename gives the LiDAR sweep end directly.</p>
+    <p>For motion compensation use <code>scan.row_timestamps_lidar(calib)</code>. For nominal timing only, use <code>t_lidar(i) = t_png + dt_png + (i / 399) * 0.25</code> with the campaign’s <code>oxford_png_sweep_start_offset_s</code> and a full SE(3) pose at each valid row. The 250 ms span is nominal. Missing sweeps can leave longer gaps. If an Oxford export already uses the LiDAR clock, its filename gives the LiDAR sweep end directly.</p>
     <p><strong>Calibration limits.</strong> The vertical GPS lever arm (*) is weakly constrained on flat terrain. The radar cross-validation figures describe earlier experiments. Both final fits include a recording listed as held out in those experiments. Use separate data to test accuracy.</p>
   </div>
 </section>

@@ -8,8 +8,31 @@ permalink: /download/
   <div class="wrap page-hero__grid">
     <div>
       <p class="eyebrow">Dataset access</p>
-      <h1>Download synchronized sensor data and annotations.</h1>
-      <p>Use the links below to access current annotation packages, raw ROS bags, trajectory previews, and the ontology definition.</p>
+      <h1>Download sensor data, poses and annotations.</h1>
+      <p>Use the links below to access current annotation packages, raw ROS bags, fused trajectories, calibration files and the ontology.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="trajectories" aria-labelledby="trajectory-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Experimental release · v4.0.0</p>
+      <h2 id="trajectory-title">Fused robot trajectories</h2>
+      <p class="lead">Explore 160,157 LiDAR poses from 11 January 2025 recordings and six April 2024 recordings. No ROS bag download is required.</p>
+      <p>The ZIP includes per-scan CSVs, TUM files, nominal 100 Hz model samples, offline plots and a Python reader. Keep the 157 intervals separate. Each campaign has its own east, north, up frame.</p>
+      <div class="button-row">
+        <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip">Download poses (79 MB)</a>
+        <a class="button button--quiet" href="{{ '/trajectories/' | relative_url }}">View all 17 routes</a>
+      </div>
+      <p class="mini-links"><a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip.sha256">SHA-256</a><a href="{{ '/trajectories/recordings.csv' | relative_url }}">Recording index</a><a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.0/README.md#fused-trajectories-and-sensor-calibration">Python examples</a></p>
+    </div>
+    <div>
+      <h3>Using the estimates</h3>
+      <p>The reader selects 64,786 preview poses by default. Set <code>include_diagnostic=True</code> to include 95,371 additional estimates with unresolved warnings. The TUM files include both. The 635 damaged headers remain empty.</p>
+      <p><strong>Use for development and qualitative analysis only.</strong> Absolute accuracy is unverified. Scoring is disabled.</p>
+      <p>With <a href="https://github.com/{{ site.devkit.repository }}/releases/tag/v{{ site.devkit.version }}">go-devkit {{ site.devkit.version }}</a>, run <code>go-devkit download --task trajectories --out ./go_data</code> and open <code>OPEN.html</code> in the printed folder.</p>
+      <p><a href="#refined-calibration">Get the optional sensor calibration</a></p>
     </div>
   </div>
 </section>
@@ -22,7 +45,7 @@ permalink: /download/
       <strong>Dataset notes &amp; known issues:</strong>
       (1) The 2024 dataset contains partial LiDAR data loss.
       (2) January 2025 camera and Ouster transforms vary by recording. Match the exact bag filename, including <code>_newcal</code> when present, in <a href="{{ '/calibration/calib_2025.yaml' | relative_url }}">calib_2025.yaml</a>. The original v0.2.0 devkit used a single January camera calibration. Check <a href="{{ '/platform/' | relative_url }}#calibration">profile selection</a> before reusing camera projections.
-      (3) Navtech radar header timestamps in raw ROS bags drifted on <code>2025-01-23-*</code>, <code>tamu_full_high_speed_run_1</code>, <code>morning_run_2</code>, and slightly on <code>route1_morning</code> (and Jan 23 morning bags <code>11-44-47</code>, <code>12-37-23</code>, <code>12-43-56</code> have partial radar packet loss). For these runs use the corrected Oxford archives. The sync CSVs map original PNG filenames to corrected sweep times. They do not give individual FFT packet times. The raw FFT offset applies only to synchronized headers. Bag receive time includes transport delay.
+      (3) Navtech radar header timestamps in raw ROS bags drifted on <code>2025-01-23-*</code>, <code>tamu_full_high_speed_run_1</code>, <code>morning_run_2</code>, and slightly on <code>route1_morning</code> (and Jan 23 morning bags <code>11-44-47</code>, <code>12-37-23</code>, <code>12-43-56</code> have partial radar packet loss). Use <code>RadarArchive</code> in go-devkit 0.6.0 for measured row times where available. The legacy sync CSVs map original PNG filenames to corrected sweep times. They do not give individual FFT packet times. The raw FFT offset applies only to synchronized headers. Bag receive time includes transport delay.
     </div>
   </div>
 </section>
@@ -104,6 +127,16 @@ permalink: /download/
         <p>775 manually refined LWIR semantic masks pairing 1-to-1 with images in <code>go_lwir_segmentation.zip</code>.</p>
         <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/annotations_v2/go_lwir_segmentation_refined.zip">Download</a>
       </article>
+      <article class="card download-card" id="refined-calibration">
+        <span class="tag">Optional · 17 recordings</span>
+        <h3>Per-recording sensor calibration</h3>
+        <p>LiDAR-relative camera, radar, GPS and IMU estimates with timing offsets. Choose <code>refined=True</code> in go-devkit. The campaign YAMLs remain the defaults.</p>
+        <div class="button-row">
+          <a class="button" href="{{ '/calibration/calib_refined.yaml' | relative_url }}" download>Download YAML</a>
+          <a class="button button--quiet" href="{{ '/platform/' | relative_url }}#refined-calibration">Usage and limits</a>
+        </div>
+        <p><a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/calibration/v0.6.0/calib_refined.yaml">Hugging Face mirror</a> · <a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/calibration/v0.6.0/calib_refined.yaml.sha256">SHA-256</a></p>
+      </article>
       <article class="card download-card">
         <span class="tag">Calibration</span>
         <h3>2024 Sensor Calibration</h3>
@@ -131,9 +164,9 @@ permalink: /download/
     <div class="section-head">
       <div>
         <p class="eyebrow">Raw sequences</p>
-        <h2>ROS bag downloads with trajectory previews.</h2>
+        <h2>ROS bag downloads with GPS previews.</h2>
       </div>
-      <p>Each bag contains the original synchronized sensor topics. Use the trajectory maps to select the route before downloading the raw data.</p>
+      <p>Each bag contains the original synchronized sensor topics. Use the GPS maps to choose a route. Each card also links to the corresponding experimental fused trajectory.</p>
     </div>
 
     <div class="trajectory-overview">
@@ -198,7 +231,9 @@ permalink: /download/
             {% if trajectory.radar_download_url %}
             <a class="button button--quiet" href="{{ trajectory.radar_download_url }}">Download Radar{% if trajectory.radar_size_bytes %} ({{ trajectory.radar_size_bytes | divided_by: 1000000000.0 | round: 2 }} GB){% endif %}</a>
             {% endif %}
-            <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">Open Map</a>
+            <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">GPS map</a>
+            {% assign fused_label = site.data.fused[trajectory.name] %}
+            {% if fused_label %}<a class="button button--quiet" href="{{ '/trajectories/' | relative_url }}#{{ fused_label }}">Fused trajectory</a>{% endif %}
           </div>
         </div>
       </article>
@@ -245,7 +280,9 @@ permalink: /download/
             {% if trajectory.radar_download_url %}
             <a class="button button--quiet" href="{{ trajectory.radar_download_url }}">Download Radar{% if trajectory.radar_size_bytes %} ({{ trajectory.radar_size_bytes | divided_by: 1000000000.0 | round: 2 }} GB){% endif %}</a>
             {% endif %}
-            <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">Open Map</a>
+            <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">GPS map</a>
+            {% assign fused_label = site.data.fused[trajectory.name] %}
+            {% if fused_label %}<a class="button button--quiet" href="{{ '/trajectories/' | relative_url }}#{{ fused_label }}">Fused trajectory</a>{% endif %}
           </div>
         </div>
       </article>

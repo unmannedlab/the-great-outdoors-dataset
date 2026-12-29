@@ -1,0 +1,5022 @@
+schema_version: 2
+note: 'Per-recording refinement. Opt-in: Calibration.for_sequence(name, refined=True). Offsets lead to the clock of the LiDAR points (stamp + time_offsets_s). source:
+  recording means the recording determined the value itself; source: campaign means it got the campaign estimate, because its own fit was not accepted, was less precise
+  than the campaign estimate, or disagreed with it. Clocks are properties of a recording: clock_source says where each came from. Positions are relative to the LiDAR''s
+  own range measurements. campaign_estimates lists the campaign estimate of every sensor with the spread between the recordings behind it, for those who prefer one
+  calibration per campaign.'
+thermal_readout_ms_per_frame:
+  '2025': 16.18
+  '2024': 16.18
+campaign_estimates:
+  '2025':
+    recordings: 11
+    cameras:
+      rgb_left:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63926
+          - 0.27975
+          - -0.27823
+          quaternion_xyzw:
+          - -0.00097941
+          - 0.01347649
+          - -0.02088752
+          - 0.99969052
+        fx: 1019.924
+        fy: 1116.422
+        time_offset_s: 7.8e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        recordings: 10
+        between_recordings:
+          position_sd_m:
+          - 0.005
+          - 0.0015
+          - 0.002
+          position_range_m:
+          - 0.0135
+          - 0.0034
+          - 0.0056
+          rotation_max_deg: 0.047
+          clock_range_ms: 2.36
+      rgb_right:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63457
+          - -0.25162
+          - -0.27377
+          quaternion_xyzw:
+          - -0.00271602
+          - 0.00839213
+          - -0.01787375
+          - 0.99980134
+        fx: 1020.785
+        fy: 1118.699
+        time_offset_s: 0.000126
+        line_delay_s: 0.0
+        image_height: 1080
+        recordings: 10
+        between_recordings:
+          position_sd_m:
+          - 0.0044
+          - 0.0019
+          - 0.002
+          position_range_m:
+          - 0.011
+          - 0.0062
+          - 0.007
+          rotation_max_deg: 0.05
+          clock_range_ms: 2.54
+      rgb_rear:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.60851
+          - 0.00075
+          - -0.27451
+          quaternion_xyzw:
+          - -0.01350376
+          - -0.00011324
+          - 0.99972685
+          - 0.01907504
+        fx: 1023.73
+        fy: 1116.616
+        time_offset_s: -0.000186
+        line_delay_s: 0.0
+        image_height: 1080
+        recordings: 10
+        between_recordings:
+          position_sd_m:
+          - 0.0043
+          - 0.005
+          - 0.0028
+          position_range_m:
+          - 0.0135
+          - 0.0141
+          - 0.008
+          rotation_max_deg: 0.154
+          clock_range_ms: 2.66
+      lwir:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64919
+          - 0.1027
+          - -0.26526
+          quaternion_xyzw:
+          - 0.00183557
+          - 0.01459134
+          - 0.00636677
+          - 0.99987159
+        fx: 676.766
+        fy: 701.551
+        time_offset_s: -0.049449
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        recordings: 11
+        between_recordings:
+          position_sd_m:
+          - 0.0099
+          - 0.0027
+          - 0.0034
+          position_range_m:
+          - 0.0323
+          - 0.0082
+          - 0.0106
+          rotation_max_deg: 0.068
+          clock_range_ms: 2.89
+    rtk_gps:
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      recordings: 11
+      horizontal_sd_between_recordings_m:
+      - 0.0351
+      - 0.0222
+      horizontal_range_between_recordings_m:
+      - 0.1337
+      - 0.0836
+      formal_error_scale: 2.1
+      note: 'the clock is a property of each recording; a recording that cannot determine it to 5 ms takes the median of those that can (clock_source: campaign).
+        Formal errors of single recordings should be multiplied by formal_error_scale where it exceeds 1'
+    radar:
+      x: -0.57183
+      y: 0.18711
+      yaw: 0.00808
+      dt: -0.00054
+      beta: 0.01543
+      b: -0.41351
+      yaw_deg: 0.4631
+      recordings: 5
+      sd_between_recordings:
+        x: 0.00413
+        y: 0.00291
+        yaw: 6.0e-05
+        dt: 0.00043
+        beta: 0.00363
+        b: 0.01081
+    imu:
+      reference: LiDAR odometry
+      quaternion_xyzw: &id001
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg: &id002
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg: &id003
+      - 0.031
+      - 0.02
+      - 0.052
+      yaw_rate_scale: 0.99868
+      note: yaw_rate_scale is the gyro's yaw rate against the LiDAR odometry; the devkit does not apply it
+  '2024':
+    recordings: 6
+    cameras:
+      rgb_left:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62138
+          - 0.26703
+          - -0.31424
+          quaternion_xyzw:
+          - -0.00192301
+          - 0.00850169
+          - -0.02033788
+          - 0.99975517
+        fx: 1021.869
+        fy: 1111.113
+        time_offset_s: -0.001389
+        line_delay_s: 0.0
+        image_height: 1080
+        recordings: 4
+        between_recordings:
+          position_sd_m:
+          - 0.0037
+          - 0.0069
+          - 0.0207
+          position_range_m:
+          - 0.0079
+          - 0.016
+          - 0.0502
+          rotation_max_deg: 0.156
+          clock_range_ms: 2.14
+      rgb_right:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61742
+          - -0.25425
+          - -0.30991
+          quaternion_xyzw:
+          - -0.00388832
+          - 0.00318022
+          - -0.01548711
+          - 0.99986745
+        fx: 1020.085
+        fy: 1111.092
+        time_offset_s: -0.001357
+        line_delay_s: 0.0
+        image_height: 1080
+        recordings: 4
+        between_recordings:
+          position_sd_m:
+          - 0.0021
+          - 0.0067
+          - 0.0197
+          position_range_m:
+          - 0.0044
+          - 0.0147
+          - 0.0481
+          rotation_max_deg: 0.155
+          clock_range_ms: 2.44
+      rgb_rear:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.58761
+          - -0.00839
+          - -0.29851
+          quaternion_xyzw:
+          - -0.00776961
+          - 3.461e-05
+          - 0.99984827
+          - 0.01559067
+        fx: 1024.887
+        fy: 1101.339
+        time_offset_s: -2.5e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        recordings: 3
+        between_recordings:
+          position_sd_m:
+          - 0.0088
+          - 0.0153
+          - 0.0453
+          position_range_m:
+          - 0.0176
+          - 0.0301
+          - 0.09
+          rotation_max_deg: 0.248
+          clock_range_ms: 0.87
+      lwir:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62636
+          - 0.0982
+          - -0.30373
+          quaternion_xyzw:
+          - 0.00064959
+          - 0.01062867
+          - 0.00737987
+          - 0.99991607
+        fx: 678.351
+        fy: 700.085
+        time_offset_s: -0.049744
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        recordings: 4
+        between_recordings:
+          position_sd_m:
+          - 0.0104
+          - 0.0015
+          - 0.0118
+          position_range_m:
+          - 0.0254
+          - 0.0035
+          - 0.0257
+          rotation_max_deg: 0.138
+          clock_range_ms: 1.2
+    rtk_gps:
+      lever_arm_in_lidar_xyz_m:
+      - -0.0187
+      - 0.4028
+      - -0.26
+      height_sigma_m: 0.02
+      height_source: "the shadow of the antenna housing in the LiDAR rows 33\xB0 and more below the horizon, 0.40 m to the left where the fitted horizontal position\
+        \ lies (`selfview.py`: the same rows are blocked on all six recordings, which puts its top 0.246 to 0.260 m below the origin of the LiDAR frame, the bottom\
+        \ of the sensor base, for a flat top of 52 to 73 mm radius), and the labelled photo of the vehicle on the dataset's platform page, which shows the RTK unit\
+        \ at that place with its top 0.263 \xB1 0.024 m below the origin (`photo_height.py`); the phase centre is taken 1 cm below the top (the maker's figures put\
+        \ it 61 to 72 mm above the base of the unit, 1 to 2 cm below the top of a housing 80 mm high)"
+      recordings: 5
+      horizontal_sd_between_recordings_m:
+      - 0.0334
+      - 0.0203
+      horizontal_range_between_recordings_m:
+      - 0.0906
+      - 0.047
+      formal_error_scale: 0.81
+      note: 'the clock is a property of each recording; a recording that cannot determine it to 5 ms takes the median of those that can (clock_source: campaign).
+        Formal errors of single recordings should be multiplied by formal_error_scale where it exceeds 1'
+    radar:
+      x: -0.56911
+      y: 0.1986
+      yaw: -0.01271
+      dt: 0.00011
+      beta: 0.05888
+      b: -0.4377
+      yaw_deg: -0.7281
+      recordings: 4
+      sd_between_recordings:
+        x: 0.00511
+        y: 0.00242
+        yaw: 0.00011
+        dt: 0.00191
+        beta: 0.00177
+        b: 0.00379
+    imu:
+      reference: LiDAR odometry
+      quaternion_xyzw: &id004
+      - -0.00198156
+      - 0.99999639
+      - -5.131e-05
+      - 0.00181585
+      time_offset_s: -0.004489
+      difference_from_tf_deg: &id005
+      - 0.033
+      - -0.192
+      - 3.181
+      sigma_deg: &id006
+      - 0.165
+      - 0.062
+      - 0.068
+      yaw_rate_scale: 0.99909
+      note: yaw_rate_scale is the gyro's yaw rate against the LiDAR odometry; the devkit does not apply it
+recordings:
+  2025-01-23-11-44-47:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: campaign
+      time_offset_s: -0.086921
+      measurement_time_offset_s: -0.006183
+      time_offset_sigma_s: 0.0062
+      median_arrival_delay_s: 0.080738
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0668
+        - 0.3694
+        - -0.1567
+        sigma:
+        - 0.0126
+        - 0.0114
+        - 0.0343
+        - 0.0038
+        measurement_time_offset_s: -0.0031
+      rtk_fixed_fraction: 0.237
+      heldout_horizontal_rms_m:
+        exported antenna, own clock: 0.0787
+        published: 0.0892
+        published, pose-shift corrected: 0.0843
+        tf placeholder: 0.0998
+        own_fit: 0.0863
+      own_clock:
+        measurement_time_offset_s: -0.008087
+        sigma_s: 0.005123
+        note: not determined to 5 ms on this recording; the exported clock is the median of the 8 recordings of the campaign that determine theirs
+    radar:
+      source: campaign
+      clock_source: recording
+      xy_m:
+      - -0.5718
+      - 0.1871
+      yaw_deg: 0.4631
+      time_offset_s: 0.00062
+      doppler_range_s: 0.01543
+      range_offset_m: -0.4135
+      row_clock: azimuth counter
+      rows_received: 0.1234
+      time_offset_sigma_s: 0.002036
+      own_fit:
+        params:
+          x: -0.57608
+          y: 0.17851
+          yaw: 0.00785
+          dt: 4.0e-05
+          beta: 0.03751
+          b: -0.39309
+        sigma:
+          x: 0.00546
+          y: 0.00432
+          yaw: 0.00016
+          dt: 0.00279
+          beta: 0.00377
+          b: 0.00457
+      heldout_within_20cm:
+        new: 0.8532
+        published as documented: 0.6911
+        published mount, clock refit: 0.7097
+        published mount, clock+Doppler+range refit: 0.8508
+        campaign estimate: 0.8528
+        campaign estimate, own clock: 0.8528
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw: *id001
+      time_offset_s: -0.005406
+      difference_from_tf_deg: *id002
+      sigma_deg: *id003
+      own_fit:
+        difference_from_tf_deg:
+        - 0.15
+        - -0.251
+        - 3.266
+        time_offset_s: -0.005546
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.6289
+          - 0.27813
+          - -0.2776
+          quaternion_xyzw:
+          - -0.00077405
+          - 0.01313627
+          - -0.02077587
+          - 0.99969756
+        fx: 1020.612
+        fy: 1114.361
+        time_offset_s: -3.5e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0167
+          - 0.0123
+          - 0.0184
+          translation_m:
+          - 0.0011
+          - 0.0015
+          - 0.0006
+          focal_px:
+          - 0.27
+          - 1.21
+          time_s: 0.000246
+        heldout_median_px:
+          surf: 1.31
+          epi: 0.332
+          lidar: 5.638
+          stereo_left_right: 1.054
+        fit_median_px:
+          surf: 1.294
+          epi: 0.327
+          lidar: 5.584
+          stereo_left_right: 1.031
+        recorded_tf_median_px:
+          surf: 5.946
+          epi: 1.092
+          lidar: 27.267
+          stereo_left_right: 14.198
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62787
+          - -0.25254
+          - -0.27477
+          quaternion_xyzw:
+          - -0.00264363
+          - 0.00815352
+          - -0.01779219
+          - 0.99980497
+        fx: 1020.97
+        fy: 1116.866
+        time_offset_s: -7.3e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0124
+          - 0.0085
+          - 0.0189
+          translation_m:
+          - 0.0009
+          - 0.0018
+          - 0.0004
+          focal_px:
+          - 0.26
+          - 0.98
+          time_s: 0.000191
+        heldout_median_px:
+          surf: 1.19
+          epi: 0.297
+          lidar: 5.66
+          stereo_left_right: 1.054
+        fit_median_px:
+          surf: 1.172
+          epi: 0.287
+          lidar: 5.639
+          stereo_left_right: 1.031
+        recorded_tf_median_px:
+          surf: 5.558
+          epi: 1.097
+          lidar: 21.828
+          stereo_left_right: 14.198
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.60085
+          - -0.00323
+          - -0.27452
+          quaternion_xyzw:
+          - -0.01344867
+          - -6.181e-05
+          - 0.99973628
+          - 0.01861464
+        fx: 1024.816
+        fy: 1117.829
+        time_offset_s: 0.00032
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0091
+          - 0.0197
+          - 0.0224
+          translation_m:
+          - 0.0042
+          - 0.0018
+          - 0.0019
+          focal_px:
+          - 0.51
+          - 2.22
+          time_s: 0.000341
+        heldout_median_px:
+          surf: 1.151
+          epi: 0.353
+          lidar: 7.0
+        fit_median_px:
+          surf: 1.129
+          epi: 0.347
+          lidar: 6.732
+        recorded_tf_median_px:
+          surf: 11.536
+          epi: 2.698
+          lidar: 50.866
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63436
+          - 0.1007
+          - -0.26212
+          quaternion_xyzw:
+          - 0.00204531
+          - 0.01433847
+          - 0.0064511
+          - 0.9998743
+        fx: 677.612
+        fy: 699.093
+        time_offset_s: -0.049626
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0129
+          - 0.0065
+          - 0.0093
+          translation_m:
+          - 0.0027
+          - 0.0006
+          - 0.0013
+          focal_px:
+          - 0.44
+          - 0.49
+          time_s: 0.000287
+        heldout_median_px:
+          surf: 1.044
+          epi: 0.273
+          lidar: 1.675
+        fit_median_px:
+          surf: 1.014
+          epi: 0.269
+          lidar: 1.666
+        recorded_tf_median_px:
+          surf: 8.099
+          epi: 2.087
+          lidar: 17.663
+        clock_source: recording
+  2025-01-23-12-37-23:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.101372
+      measurement_time_offset_s: 0.000858
+      time_offset_sigma_s: 0.000653
+      median_arrival_delay_s: 0.102231
+      own_fit:
+        lever_arm_xyz_m:
+        - 0.0209
+        - 0.4026
+        - 0.0921
+        sigma:
+        - 0.0125
+        - 0.0098
+        - 0.0409
+        - 0.0023
+        measurement_time_offset_s: -0.002847
+      rtk_fixed_fraction: 0.981
+      heldout_horizontal_rms_m:
+        exported: 0.0224
+        published: 0.0822
+        published, pose-shift corrected: 0.0382
+        tf placeholder: 0.107
+        own_fit: 0.0205
+    radar:
+      source: campaign
+      clock_source: recording
+      xy_m:
+      - -0.5718
+      - 0.1871
+      yaw_deg: 0.4631
+      time_offset_s: -0.00782
+      doppler_range_s: 0.01543
+      range_offset_m: -0.4135
+      row_clock: azimuth counter
+      rows_received: 0.1219
+      time_offset_sigma_s: 0.005377
+      own_fit:
+        params:
+          x: -0.55323
+          y: 0.16599
+          yaw: 0.00858
+          dt: -0.01189
+          beta: 0.02161
+          b: -0.41314
+        sigma:
+          x: 0.01025
+          y: 0.0089
+          yaw: 0.00035
+          dt: 0.00178
+          beta: 0.0058
+          b: 0.00989
+      heldout_within_20cm:
+        new: 0.5591
+        published as documented: 0.3812
+        published mount, clock refit: 0.3949
+        published mount, clock+Doppler+range refit: 0.5611
+        campaign estimate: 0.5611
+        campaign estimate, own clock: 0.5609
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.176
+        - -0.258
+        - 3.353
+        time_offset_s: -0.005444
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64011
+          - 0.28147
+          - -0.27802
+          quaternion_xyzw:
+          - -0.00109521
+          - 0.01361178
+          - -0.02089884
+          - 0.99968833
+        fx: 1019.848
+        fy: 1118.776
+        time_offset_s: 0.000162
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0118
+          - 0.0071
+          - 0.0081
+          translation_m:
+          - 0.0013
+          - 0.0004
+          - 0.0024
+          focal_px:
+          - 0.21
+          - 2.23
+          time_s: 0.00031
+        heldout_median_px:
+          surf: 1.242
+          epi: 0.329
+          lidar: 3.924
+          stereo_left_right: 0.962
+        fit_median_px:
+          surf: 1.245
+          epi: 0.33
+          lidar: 3.905
+          stereo_left_right: 0.939
+        recorded_tf_median_px:
+          surf: 5.545
+          epi: 0.748
+          lidar: 26.777
+          stereo_left_right: 15.785
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63547
+          - -0.24994
+          - -0.27217
+          quaternion_xyzw:
+          - -0.00296138
+          - 0.00873671
+          - -0.01777467
+          - 0.99979946
+        fx: 1020.244
+        fy: 1119.732
+        time_offset_s: 0.000144
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.015
+          - 0.0065
+          - 0.0092
+          translation_m:
+          - 0.0016
+          - 0.0005
+          - 0.0023
+          focal_px:
+          - 0.17
+          - 1.9
+          time_s: 0.00041
+        heldout_median_px:
+          surf: 1.23
+          epi: 0.316
+          lidar: 3.923
+          stereo_left_right: 0.962
+        fit_median_px:
+          surf: 1.231
+          epi: 0.316
+          lidar: 3.911
+          stereo_left_right: 0.939
+        recorded_tf_median_px:
+          surf: 4.402
+          epi: 0.911
+          lidar: 19.869
+          stereo_left_right: 15.785
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.60864
+          - 0.01088
+          - -0.27111
+          quaternion_xyzw:
+          - -0.01358481
+          - 0.00041144
+          - 0.99974378
+          - 0.0181016
+        fx: 1022.361
+        fy: 1117.044
+        time_offset_s: -0.000469
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0179
+          - 0.0134
+          - 0.0139
+          translation_m:
+          - 0.0049
+          - 0.0013
+          - 0.0027
+          focal_px:
+          - 0.68
+          - 2.9
+          time_s: 0.000197
+        heldout_median_px:
+          surf: 1.108
+          epi: 0.388
+          lidar: 8.541
+        fit_median_px:
+          surf: 1.076
+          epi: 0.381
+          lidar: 8.527
+        recorded_tf_median_px:
+          surf: 13.863
+          epi: 2.536
+          lidar: 74.677
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.65781
+          - 0.10721
+          - -0.26222
+          quaternion_xyzw:
+          - 0.00173652
+          - 0.01469959
+          - 0.00601825
+          - 0.99987234
+        fx: 676.617
+        fy: 700.946
+        time_offset_s: -0.049411
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0077
+          - 0.0081
+          - 0.0099
+          translation_m:
+          - 0.0034
+          - 0.0007
+          - 0.0013
+          focal_px:
+          - 0.54
+          - 0.35
+          time_s: 0.000331
+        heldout_median_px:
+          surf: 1.009
+          epi: 0.311
+          lidar: 0.983
+        fit_median_px:
+          surf: 0.981
+          epi: 0.301
+          lidar: 0.923
+        recorded_tf_median_px:
+          surf: 7.922
+          epi: 2.318
+          lidar: 15.203
+        clock_source: recording
+  2025-01-23-12-43-56:
+    campaign: '2025'
+    rtk_gps:
+      source: recording
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - 0.0141
+      - 0.4168
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.105952
+      measurement_time_offset_s: -0.00388
+      time_offset_sigma_s: 0.000844
+      median_arrival_delay_s: 0.102072
+      own_fit:
+        lever_arm_xyz_m:
+        - 0.0141
+        - 0.4168
+        - 0.1236
+        sigma:
+        - 0.0043
+        - 0.0029
+        - 0.028
+        - 0.0013
+        measurement_time_offset_s: -0.002692
+      rtk_fixed_fraction: 0.842
+      heldout_horizontal_rms_m:
+        exported: 0.0208
+        published: 0.2435
+        published, pose-shift corrected: 0.0908
+        tf placeholder: 0.3737
+        own_fit: 0.0195
+    radar:
+      source: campaign
+      clock_source: recording
+      xy_m:
+      - -0.5718
+      - 0.1871
+      yaw_deg: 0.4631
+      time_offset_s: 0.005496
+      doppler_range_s: 0.01543
+      range_offset_m: -0.4135
+      row_clock: azimuth counter
+      rows_received: 0.1229
+      time_offset_sigma_s: 0.004717
+      own_fit:
+        params:
+          x: -0.61343
+          y: 0.19558
+          yaw: 0.0046
+          dt: 0.0064
+          beta: 0.02833
+          b: -0.42854
+        sigma:
+          x: 0.02652
+          y: 0.00945
+          yaw: 0.00064
+          dt: 0.00233
+          beta: 0.01193
+          b: 0.00898
+      heldout_within_20cm:
+        new: 0.5827
+        published as documented: 0.3981
+        published mount, clock refit: 0.4518
+        published mount, clock+Doppler+range refit: 0.5781
+        campaign estimate: 0.5832
+        campaign estimate, own clock: 0.5821
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.251
+        - -0.226
+        - 3.316
+        time_offset_s: -0.005392
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63211
+          - 0.2782
+          - -0.28282
+          quaternion_xyzw:
+          - -0.00083546
+          - 0.013488
+          - -0.02093663
+          - 0.99968947
+        fx: 1021.404
+        fy: 1125.079
+        time_offset_s: 0.000406
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0052
+          - 0.0088
+          - 0.0192
+          translation_m:
+          - 0.0018
+          - 0.0015
+          - 0.0021
+          focal_px:
+          - 0.32
+          - 2.3
+          time_s: 0.00019
+        heldout_median_px:
+          surf: 1.885
+          epi: 0.51
+          lidar: 3.925
+          stereo_left_right: 0.978
+        fit_median_px:
+          surf: 1.832
+          epi: 0.497
+          lidar: 3.895
+          stereo_left_right: 0.979
+        recorded_tf_median_px:
+          surf: 10.552
+          epi: 2.003
+          lidar: 24.861
+          stereo_left_right: 16.312
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62858
+          - -0.25152
+          - -0.27491
+          quaternion_xyzw:
+          - -0.00271658
+          - 0.00862153
+          - -0.01798653
+          - 0.99979737
+        fx: 1022.269
+        fy: 1122.898
+        time_offset_s: 0.00053
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0034
+          - 0.008
+          - 0.0174
+          translation_m:
+          - 0.0023
+          - 0.0014
+          - 0.0023
+          focal_px:
+          - 0.29
+          - 2.58
+          time_s: 0.000207
+        heldout_median_px:
+          surf: 1.743
+          epi: 0.424
+          lidar: 3.827
+          stereo_left_right: 0.978
+        fit_median_px:
+          surf: 1.717
+          epi: 0.416
+          lidar: 3.809
+          stereo_left_right: 0.979
+        recorded_tf_median_px:
+          surf: 11.97
+          epi: 1.94
+          lidar: 18.265
+          stereo_left_right: 16.312
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.60254
+          - -0.00013
+          - -0.27912
+          quaternion_xyzw:
+          - -0.01369631
+          - -0.00011249
+          - 0.9997319
+          - 0.0186686
+        fx: 1025.306
+        fy: 1126.732
+        time_offset_s: -0.000509
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0215
+          - 0.0243
+          - 0.0122
+          translation_m:
+          - 0.0022
+          - 0.0012
+          - 0.0055
+          focal_px:
+          - 0.34
+          - 6.64
+          time_s: 0.000227
+        heldout_median_px:
+          surf: 1.07
+          epi: 0.454
+          lidar: 4.472
+        fit_median_px:
+          surf: 0.99
+          epi: 0.437
+          lidar: 4.422
+        recorded_tf_median_px:
+          surf: 12.286
+          epi: 3.63
+          lidar: 52.889
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64092
+          - 0.10594
+          - -0.27228
+          quaternion_xyzw:
+          - 0.00199593
+          - 0.01445091
+          - 0.00585681
+          - 0.99987643
+        fx: 678.047
+        fy: 708.898
+        time_offset_s: -0.047305
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0089
+          - 0.0126
+          - 0.0112
+          translation_m:
+          - 0.0024
+          - 0.0008
+          - 0.0035
+          focal_px:
+          - 0.28
+          - 1.74
+          time_s: 0.000136
+        heldout_median_px:
+          surf: 1.4
+          epi: 0.368
+          lidar: 1.102
+        fit_median_px:
+          surf: 1.442
+          epi: 0.354
+          lidar: 1.075
+        recorded_tf_median_px:
+          surf: 14.355
+          epi: 4.088
+          lidar: 31.393
+        clock_source: recording
+  2025-01-23-16-57-14:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.086598
+      measurement_time_offset_s: -0.007202
+      time_offset_sigma_s: 0.002556
+      median_arrival_delay_s: 0.079396
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0231
+        - 0.4275
+        - -0.105
+        sigma:
+        - 0.0378
+        - 0.0343
+        - 0.1279
+        - 0.0097
+        measurement_time_offset_s: -0.006245
+      rtk_fixed_fraction: 0.008
+      heldout_horizontal_rms_m:
+        exported: 0.0909
+        published: 0.0907
+        published, pose-shift corrected: 0.0905
+        tf placeholder: 0.0966
+        own_fit: 0.0914
+    radar:
+      source: campaign
+      clock_source: recording
+      xy_m:
+      - -0.5718
+      - 0.1871
+      yaw_deg: 0.4631
+      time_offset_s: -0.002781
+      doppler_range_s: 0.01543
+      range_offset_m: -0.4135
+      row_clock: azimuth counter
+      rows_received: 0.9495
+      time_offset_sigma_s: 0.001949
+      own_fit:
+        params:
+          x: -0.56952
+          y: 0.18675
+          yaw: 0.00821
+          dt: -0.00548
+          beta: 0.02134
+          b: -0.41096
+        sigma:
+          x: 0.00461
+          y: 0.00416
+          yaw: 7.0e-05
+          dt: 0.0026
+          beta: 0.0016
+          b: 0.00427
+      heldout_within_20cm:
+        new: 0.8084
+        published as documented: 0.6145
+        published mount, clock refit: 0.6251
+        published mount, clock+Doppler+range refit: 0.8064
+        campaign estimate: 0.8083
+        campaign estimate, own clock: 0.8083
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.127
+        - -0.232
+        - 3.32
+        time_offset_s: -0.005306
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64168
+          - 0.27913
+          - -0.27841
+          quaternion_xyzw:
+          - -0.00099885
+          - 0.01336776
+          - -0.02090411
+          - 0.99969161
+        fx: 1019.565
+        fy: 1115.864
+        time_offset_s: -0.001957
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0166
+          - 0.0102
+          - 0.0069
+          translation_m:
+          - 0.0128
+          - 0.0014
+          - 0.0021
+          focal_px:
+          - 0.42
+          - 1.53
+          time_s: 0.000155
+        heldout_median_px:
+          surf: 1.169
+          epi: 0.299
+          lidar: 8.685
+          stereo_left_right: 1.468
+        fit_median_px:
+          surf: 1.083
+          epi: 0.294
+          lidar: 8.639
+          stereo_left_right: 1.506
+        recorded_tf_median_px:
+          surf: 4.414
+          epi: 0.545
+          lidar: 22.018
+          stereo_left_right: 12.899
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63841
+          - -0.25613
+          - -0.27383
+          quaternion_xyzw:
+          - -0.00265668
+          - 0.00852794
+          - -0.01785745
+          - 0.99980064
+        fx: 1020.772
+        fy: 1117.927
+        time_offset_s: -0.002014
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0114
+          - 0.0086
+          - 0.0027
+          translation_m:
+          - 0.0149
+          - 0.0011
+          - 0.0022
+          focal_px:
+          - 0.43
+          - 1.51
+          time_s: 0.000309
+        heldout_median_px:
+          surf: 1.273
+          epi: 0.305
+          lidar: 8.675
+          stereo_left_right: 1.468
+        fit_median_px:
+          surf: 1.159
+          epi: 0.299
+          lidar: 8.596
+          stereo_left_right: 1.506
+        recorded_tf_median_px:
+          surf: 3.144
+          epi: 0.594
+          lidar: 21.297
+          stereo_left_right: 12.899
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.612
+          - 0.00956
+          - -0.27789
+          quaternion_xyzw:
+          - -0.01369788
+          - -0.00019943
+          - 0.99973067
+          - 0.01873262
+        fx: 1023.388
+        fy: 1111.574
+        time_offset_s: -0.002335
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0208
+          - 0.0106
+          - 0.0085
+          translation_m:
+          - 0.0076
+          - 0.0044
+          - 0.0023
+          focal_px:
+          - 0.13
+          - 1.64
+          time_s: 0.000182
+        heldout_median_px:
+          surf: 0.871
+          epi: 0.323
+          lidar: 18.859
+        fit_median_px:
+          surf: 0.845
+          epi: 0.323
+          lidar: 18.812
+        recorded_tf_median_px:
+          surf: 9.243
+          epi: 1.134
+          lidar: 42.217
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64968
+          - 0.10398
+          - -0.26513
+          quaternion_xyzw:
+          - 0.00167055
+          - 0.01463088
+          - 0.00633491
+          - 0.9998715
+        fx: 676.729
+        fy: 701.807
+        time_offset_s: -0.050159
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0286
+          - 0.0132
+          - 0.0092
+          translation_m:
+          - 0.0094
+          - 0.0012
+          - 0.0018
+          focal_px:
+          - 0.5
+          - 0.91
+          time_s: 0.000259
+        heldout_median_px:
+          surf: 1.211
+          epi: 0.253
+          lidar: 2.02
+        fit_median_px:
+          surf: 1.208
+          epi: 0.248
+          lidar: 2.008
+        recorded_tf_median_px:
+          surf: 5.401
+          epi: 1.278
+          lidar: 11.484
+        clock_source: recording
+  2025-01-23-17-19-16:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: campaign
+      time_offset_s: -0.085612
+      measurement_time_offset_s: -0.006183
+      time_offset_sigma_s: 0.0062
+      median_arrival_delay_s: 0.079429
+      own_fit:
+        lever_arm_xyz_m:
+        - 0.0144
+        - 0.4168
+        - -0.16
+        sigma:
+        - 0.046
+        - 0.039
+        - 0.148
+        - 0.0104
+        measurement_time_offset_s: -0.011912
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported antenna, own clock: 0.1061
+        published: 0.1072
+        published, pose-shift corrected: 0.1027
+        tf placeholder: 0.1095
+        own_fit: 0.1065
+      own_clock:
+        measurement_time_offset_s: -0.01021
+        sigma_s: 0.006852
+        note: not determined to 5 ms on this recording; the exported clock is the median of the 8 recordings of the campaign that determine theirs
+    radar:
+      source: campaign
+      clock_source: recording
+      xy_m:
+      - -0.5718
+      - 0.1871
+      yaw_deg: 0.4631
+      time_offset_s: -0.002151
+      doppler_range_s: 0.01543
+      range_offset_m: -0.4135
+      row_clock: azimuth counter
+      rows_received: 0.9347
+      time_offset_sigma_s: 0.001241
+      own_fit:
+        params:
+          x: -0.58605
+          y: 0.1876
+          yaw: 0.0082
+          dt: 0.00159
+          beta: 0.01542
+          b: -0.41028
+        sigma:
+          x: 0.00603
+          y: 0.00279
+          yaw: 0.0001
+          dt: 0.00146
+          beta: 0.00067
+          b: 0.00391
+      heldout_within_20cm:
+        new: 0.8172
+        published as documented: 0.6298
+        published mount, clock refit: 0.6528
+        published mount, clock+Doppler+range refit: 0.8156
+        campaign estimate: 0.8172
+        campaign estimate, own clock: 0.8171
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.14
+        - -0.225
+        - 3.393
+        time_offset_s: -0.005284
+    cameras:
+      rgb_left:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63926
+          - 0.27975
+          - -0.27823
+          quaternion_xyzw:
+          - -0.00097941
+          - 0.01347649
+          - -0.02088752
+          - 0.99969052
+        fx: 1019.924
+        fy: 1116.422
+        time_offset_s: -0.001943
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 10
+        sigma:
+          time_s: 0.000196
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0
+          - -0.001
+          - 0.0061
+          minus_campaign_deg:
+          - 0.013
+          - -0.008
+          - 0.011
+          sigma_translation_m:
+          - 0.0484
+          - 0.0033
+          - 0.0039
+          sigma_rotation_deg:
+          - 0.0516
+          - 0.008
+          - 0.0431
+          fit_median_px:
+            surf: 1.405
+            epi: 0.334
+            lidar: 18.447
+            stereo_left_right: 1.568
+        note: pose and focal lengths are the campaign estimate; the clock and the pixel errors come from this recording's fit with that pose held
+        heldout_median_px:
+          surf: 1.526
+          epi: 0.347
+          lidar: 18.726
+          stereo_left_right: 1.535
+        fit_median_px:
+          surf: 1.519
+          epi: 0.345
+          lidar: 18.706
+          stereo_left_right: 1.533
+        recorded_tf_median_px:
+          surf: 6.157
+          epi: 0.55
+          lidar: 26.334
+          stereo_left_right: 13.195
+        clock_source: recording
+      rgb_right:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63457
+          - -0.25162
+          - -0.27377
+          quaternion_xyzw:
+          - -0.00271602
+          - 0.00839213
+          - -0.01787375
+          - 0.99980134
+        fx: 1020.785
+        fy: 1118.699
+        time_offset_s: -0.001809
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 10
+        sigma:
+          time_s: 0.000182
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0038
+          - -0.0079
+          - 0.0082
+          minus_campaign_deg:
+          - 0.026
+          - 0.032
+          - 0.036
+          sigma_translation_m:
+          - 0.0425
+          - 0.0051
+          - 0.0036
+          sigma_rotation_deg:
+          - 0.0512
+          - 0.012
+          - 0.0076
+          fit_median_px:
+            surf: 1.649
+            epi: 0.375
+            lidar: 18.559
+            stereo_left_right: 1.568
+        note: pose and focal lengths are the campaign estimate; the clock and the pixel errors come from this recording's fit with that pose held
+        heldout_median_px:
+          surf: 1.698
+          epi: 0.388
+          lidar: 18.798
+          stereo_left_right: 1.535
+        fit_median_px:
+          surf: 1.697
+          epi: 0.388
+          lidar: 18.798
+          stereo_left_right: 1.533
+        recorded_tf_median_px:
+          surf: 4.687
+          epi: 0.606
+          lidar: 26.684
+          stereo_left_right: 13.195
+        clock_source: recording
+      rgb_rear:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.60851
+          - 0.00075
+          - -0.27451
+          quaternion_xyzw:
+          - -0.01350376
+          - -0.00011324
+          - 0.99972685
+          - 0.01907504
+        fx: 1023.73
+        fy: 1116.616
+        time_offset_s: -0.002154
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 10
+        sigma:
+          time_s: 0.0003
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0021
+          - 0.0222
+          - -0.0124
+          minus_campaign_deg:
+          - -0.014
+          - -0.02
+          - 0.038
+          sigma_translation_m:
+          - 0.0368
+          - 0.0342
+          - 0.0128
+          sigma_rotation_deg:
+          - 0.0298
+          - 0.026
+          - 0.0166
+          fit_median_px:
+            surf: 1.231
+            epi: 0.377
+            lidar: 80.163
+        note: pose and focal lengths are the campaign estimate; the clock and the pixel errors come from this recording's fit with that pose held
+        heldout_median_px:
+          surf: 1.16
+          epi: 0.38
+          lidar: 80.202
+        fit_median_px:
+          surf: 1.154
+          epi: 0.377
+          lidar: 80.179
+        recorded_tf_median_px:
+          surf: 14.117
+          epi: 1.382
+          lidar: 88.349
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64919
+          - 0.10253
+          - -0.26941
+          quaternion_xyzw:
+          - 0.00159026
+          - 0.01464102
+          - 0.00663541
+          - 0.99986953
+        fx: 676.428
+        fy: 703.468
+        time_offset_s: -0.050194
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0375
+          - 0.0092
+          - 0.0158
+          translation_m:
+          - 0.0045
+          - 0.0014
+          - 0.0018
+          focal_px:
+          - 0.54
+          - 0.55
+          time_s: 0.00045
+        heldout_median_px:
+          surf: 1.986
+          epi: 0.258
+          lidar: 2.304
+        fit_median_px:
+          surf: 1.908
+          epi: 0.251
+          lidar: 2.307
+        recorded_tf_median_px:
+          surf: 6.728
+          epi: 1.452
+          lidar: 11.995
+        clock_source: recording
+  2025-01-24-09-44-24:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.08439
+      measurement_time_offset_s: -0.005312
+      time_offset_sigma_s: 0.003072
+      median_arrival_delay_s: 0.079078
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0127
+        - 0.3982
+        - -0.0878
+        sigma:
+        - 0.0278
+        - 0.0211
+        - 0.0867
+        - 0.0064
+        measurement_time_offset_s: -0.004134
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported: 0.0483
+        published: 0.1033
+        published, pose-shift corrected: 0.0643
+        tf placeholder: 0.0759
+        own_fit: 0.0465
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5742
+      - 0.1866
+      yaw_deg: 0.4683
+      time_offset_s: -7.3e-05
+      doppler_range_s: 0.01585
+      range_offset_m: -0.4196
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.000701
+      own_fit:
+        params:
+          x: -0.57423
+          y: 0.18659
+          yaw: 0.00817
+          dt: -7.0e-05
+          beta: 0.01585
+          b: -0.41962
+        sigma:
+          x: 0.00162
+          y: 0.00307
+          yaw: 7.0e-05
+          dt: 0.0007
+          beta: 0.00139
+          b: 0.0046
+      heldout_within_20cm:
+        new: 0.844
+        published as documented: 0.6674
+        published mount, clock refit: 0.6884
+        published mount, clock+Doppler+range refit: 0.8427
+        campaign estimate: 0.8439
+        campaign estimate, own clock: 0.8438
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.154
+        - -0.238
+        - 3.264
+        time_offset_s: -0.005332
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63722
+          - 0.28144
+          - -0.27748
+          quaternion_xyzw:
+          - -0.00114398
+          - 0.01356851
+          - -0.02096264
+          - 0.99968753
+        fx: 1019.812
+        fy: 1115.536
+        time_offset_s: 0.000243
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0098
+          - 0.0152
+          - 0.0095
+          translation_m:
+          - 0.0026
+          - 0.0008
+          - 0.0012
+          focal_px:
+          - 0.2
+          - 1.03
+          time_s: 9.2e-05
+        heldout_median_px:
+          surf: 1.327
+          epi: 0.325
+          lidar: 5.484
+          stereo_left_right: 1.112
+        fit_median_px:
+          surf: 1.311
+          epi: 0.323
+          lidar: 5.478
+          stereo_left_right: 1.099
+        recorded_tf_median_px:
+          surf: 8.918
+          epi: 1.775
+          lidar: 18.242
+          stereo_left_right: 11.757
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63051
+          - -0.25172
+          - -0.27279
+          quaternion_xyzw:
+          - -0.00270902
+          - 0.00861673
+          - -0.0179459
+          - 0.99979816
+        fx: 1021.044
+        fy: 1118.699
+        time_offset_s: 0.000161
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0064
+          - 0.0136
+          - 0.0109
+          translation_m:
+          - 0.003
+          - 0.0007
+          - 0.0014
+          focal_px:
+          - 0.16
+          - 0.2
+          time_s: 0.000143
+        heldout_median_px:
+          surf: 1.237
+          epi: 0.311
+          lidar: 5.539
+          stereo_left_right: 1.112
+        fit_median_px:
+          surf: 1.218
+          epi: 0.309
+          lidar: 5.515
+          stereo_left_right: 1.099
+        recorded_tf_median_px:
+          surf: 7.996
+          epi: 1.279
+          lidar: 16.893
+          stereo_left_right: 11.757
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.61117
+          - 0.00056
+          - -0.27764
+          quaternion_xyzw:
+          - -0.01358989
+          - -6.742e-05
+          - 0.99972311
+          - 0.01920997
+        fx: 1023.772
+        fy: 1116.43
+        time_offset_s: -7.1e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0204
+          - 0.0134
+          - 0.0065
+          translation_m:
+          - 0.002
+          - 0.0019
+          - 0.0025
+          focal_px:
+          - 0.18
+          - 4.44
+          time_s: 0.000181
+        heldout_median_px:
+          surf: 1.002
+          epi: 0.351
+          lidar: 9.57
+        fit_median_px:
+          surf: 0.977
+          epi: 0.342
+          lidar: 9.536
+        recorded_tf_median_px:
+          surf: 5.336
+          epi: 1.148
+          lidar: 18.647
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.65134
+          - 0.1027
+          - -0.26462
+          quaternion_xyzw:
+          - 0.00180446
+          - 0.01462252
+          - 0.0064464
+          - 0.99987068
+        fx: 676.766
+        fy: 700.844
+        time_offset_s: -0.049683
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0052
+          - 0.0064
+          - 0.0084
+          translation_m:
+          - 0.002
+          - 0.0006
+          - 0.0008
+          focal_px:
+          - 0.28
+          - 0.35
+          time_s: 0.000265
+        heldout_median_px:
+          surf: 1.036
+          epi: 0.275
+          lidar: 1.337
+        fit_median_px:
+          surf: 1.013
+          epi: 0.275
+          lidar: 1.328
+        recorded_tf_median_px:
+          surf: 10.099
+          epi: 2.089
+          lidar: 15.37
+        clock_source: recording
+  2025-01-24-10-02-23:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.085625
+      measurement_time_offset_s: -0.007055
+      time_offset_sigma_s: 0.001936
+      median_arrival_delay_s: 0.07857
+      own_fit:
+        lever_arm_xyz_m:
+        - 0.0148
+        - 0.4027
+        - -0.0371
+        sigma:
+        - 0.0082
+        - 0.0076
+        - 0.0647
+        - 0.0031
+        measurement_time_offset_s: -0.007951
+      rtk_fixed_fraction: 0.064
+      heldout_horizontal_rms_m:
+        exported: 0.0776
+        published: 0.122
+        published, pose-shift corrected: 0.0864
+        tf placeholder: 0.1598
+        own_fit: 0.0791
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5696
+      - 0.1882
+      yaw_deg: 0.4611
+      time_offset_s: -0.000593
+      doppler_range_s: 0.01248
+      range_offset_m: -0.4199
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.000392
+      own_fit:
+        params:
+          x: -0.56961
+          y: 0.18817
+          yaw: 0.00805
+          dt: -0.00059
+          beta: 0.01248
+          b: -0.41992
+        sigma:
+          x: 0.00271
+          y: 0.00109
+          yaw: 7.0e-05
+          dt: 0.00039
+          beta: 0.00105
+          b: 0.00493
+      heldout_within_20cm:
+        new: 0.8384
+        published as documented: 0.6498
+        published mount, clock refit: 0.6829
+        published mount, clock+Doppler+range refit: 0.8367
+        campaign estimate: 0.8385
+        campaign estimate, own clock: 0.8385
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.169
+        - -0.226
+        - 3.248
+        time_offset_s: -0.005339
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64155
+          - 0.28038
+          - -0.28239
+          quaternion_xyzw:
+          - -0.00091136
+          - 0.01342983
+          - -0.02098181
+          - 0.99968924
+        fx: 1020.011
+        fy: 1119.369
+        time_offset_s: 0.000214
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0053
+          - 0.0136
+          - 0.0162
+          translation_m:
+          - 0.0037
+          - 0.001
+          - 0.0019
+          focal_px:
+          - 0.38
+          - 1.77
+          time_s: 0.000221
+        heldout_median_px:
+          surf: 1.513
+          epi: 0.407
+          lidar: 5.174
+          stereo_left_right: 1.118
+        fit_median_px:
+          surf: 1.49
+          epi: 0.399
+          lidar: 5.167
+          stereo_left_right: 1.115
+        recorded_tf_median_px:
+          surf: 9.554
+          epi: 1.814
+          lidar: 17.384
+          stereo_left_right: 11.65
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63883
+          - -0.2508
+          - -0.27914
+          quaternion_xyzw:
+          - -0.00263424
+          - 0.00844141
+          - -0.01803853
+          - 0.99979819
+        fx: 1020.798
+        fy: 1122.309
+        time_offset_s: 0.000268
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0022
+          - 0.0104
+          - 0.0172
+          translation_m:
+          - 0.0027
+          - 0.001
+          - 0.0013
+          focal_px:
+          - 0.35
+          - 1.39
+          time_s: 0.000321
+        heldout_median_px:
+          surf: 1.464
+          epi: 0.385
+          lidar: 5.367
+          stereo_left_right: 1.118
+        fit_median_px:
+          surf: 1.45
+          epi: 0.379
+          lidar: 5.349
+          stereo_left_right: 1.115
+        recorded_tf_median_px:
+          surf: 11.496
+          epi: 1.422
+          lidar: 16.532
+          stereo_left_right: 11.65
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.60839
+          - -0.00047
+          - -0.27382
+          quaternion_xyzw:
+          - -0.01369317
+          - -0.00038803
+          - 0.9997238
+          - 0.01909621
+        fx: 1024.857
+        fy: 1115.289
+        time_offset_s: -0.000113
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0076
+          - 0.0114
+          - 0.02
+          translation_m:
+          - 0.0076
+          - 0.0025
+          - 0.0037
+          focal_px:
+          - 1.12
+          - 2.79
+          time_s: 9.3e-05
+        heldout_median_px:
+          surf: 1.135
+          epi: 0.362
+          lidar: 7.63
+        fit_median_px:
+          surf: 1.111
+          epi: 0.365
+          lidar: 7.591
+        recorded_tf_median_px:
+          surf: 5.982
+          epi: 1.142
+          lidar: 16.215
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64216
+          - 0.10032
+          - -0.26849
+          quaternion_xyzw:
+          - 0.00203301
+          - 0.01459906
+          - 0.00669033
+          - 0.99986898
+        fx: 677.892
+        fy: 704.843
+        time_offset_s: -0.04782
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0091
+          - 0.0073
+          - 0.0133
+          translation_m:
+          - 0.0023
+          - 0.001
+          - 0.0009
+          focal_px:
+          - 0.33
+          - 0.36
+          time_s: 0.000244
+        heldout_median_px:
+          surf: 1.111
+          epi: 0.287
+          lidar: 1.655
+        fit_median_px:
+          surf: 1.099
+          epi: 0.28
+          lidar: 1.634
+        recorded_tf_median_px:
+          surf: 10.069
+          epi: 2.369
+          lidar: 20.457
+        clock_source: recording
+  2025-01-24-10-24-27:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.09377
+      measurement_time_offset_s: -0.012748
+      time_offset_sigma_s: 0.002914
+      median_arrival_delay_s: 0.081022
+      own_fit:
+        lever_arm_xyz_m:
+        - 0.002
+        - 0.4001
+        - -0.0722
+        sigma:
+        - 0.0138
+        - 0.0109
+        - 0.0598
+        - 0.0041
+        measurement_time_offset_s: -0.012746
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported: 0.0968
+        published: 0.1477
+        published, pose-shift corrected: 0.1011
+        tf placeholder: 0.1503
+        own_fit: 0.0993
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5708
+      - 0.189
+      yaw_deg: 0.4638
+      time_offset_s: -0.001213
+      doppler_range_s: 0.01416
+      range_offset_m: -0.4187
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.000458
+      own_fit:
+        params:
+          x: -0.57079
+          y: 0.18899
+          yaw: 0.00809
+          dt: -0.00121
+          beta: 0.01416
+          b: -0.41869
+        sigma:
+          x: 0.00236
+          y: 0.00414
+          yaw: 0.00012
+          dt: 0.00046
+          beta: 0.00153
+          b: 0.00514
+      heldout_within_20cm:
+        new: 0.8388
+        published as documented: 0.6615
+        published mount, clock refit: 0.6868
+        published mount, clock+Doppler+range refit: 0.8376
+        campaign estimate: 0.839
+        campaign estimate, own clock: 0.8391
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.167
+        - -0.245
+        - 3.231
+        time_offset_s: -0.005392
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64061
+          - 0.2812
+          - -0.2783
+          quaternion_xyzw:
+          - -0.00086367
+          - 0.01349147
+          - -0.02085378
+          - 0.99969113
+        fx: 1019.277
+        fy: 1115.356
+        time_offset_s: 6.4e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0166
+          - 0.0166
+          - 0.0122
+          translation_m:
+          - 0.0039
+          - 0.0012
+          - 0.0024
+          focal_px:
+          - 0.36
+          - 1.62
+          time_s: 0.000118
+        heldout_median_px:
+          surf: 1.529
+          epi: 0.378
+          lidar: 5.766
+          stereo_left_right: 1.261
+        fit_median_px:
+          surf: 1.505
+          epi: 0.375
+          lidar: 5.672
+          stereo_left_right: 1.243
+        recorded_tf_median_px:
+          surf: 10.607
+          epi: 2.103
+          lidar: 17.287
+          stereo_left_right: 12.254
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63699
+          - -0.25114
+          - -0.27553
+          quaternion_xyzw:
+          - -0.00264878
+          - 0.00830892
+          - -0.01780907
+          - 0.99980337
+        fx: 1020.204
+        fy: 1118.7
+        time_offset_s: 0.00011
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0093
+          - 0.0205
+          - 0.0094
+          translation_m:
+          - 0.0029
+          - 0.0008
+          - 0.002
+          focal_px:
+          - 0.33
+          - 1.42
+          time_s: 8.9e-05
+        heldout_median_px:
+          surf: 1.449
+          epi: 0.354
+          lidar: 5.791
+          stereo_left_right: 1.261
+        fit_median_px:
+          surf: 1.451
+          epi: 0.353
+          lidar: 5.762
+          stereo_left_right: 1.243
+        recorded_tf_median_px:
+          surf: 11.366
+          epi: 1.504
+          lidar: 16.79
+          stereo_left_right: 12.254
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.61439
+          - -0.00043
+          - -0.27621
+          quaternion_xyzw:
+          - -0.01379233
+          - -0.00031415
+          - 0.99972005
+          - 0.01922237
+        fx: 1023.688
+        fy: 1117.306
+        time_offset_s: -0.000116
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0128
+          - 0.0123
+          - 0.025
+          translation_m:
+          - 0.0016
+          - 0.0022
+          - 0.0027
+          focal_px:
+          - 0.42
+          - 2.65
+          time_s: 0.000117
+        heldout_median_px:
+          surf: 1.344
+          epi: 0.43
+          lidar: 7.535
+        fit_median_px:
+          surf: 1.308
+          epi: 0.416
+          lidar: 7.537
+        recorded_tf_median_px:
+          surf: 5.717
+          epi: 0.894
+          lidar: 16.074
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64834
+          - 0.10285
+          - -0.26526
+          quaternion_xyzw:
+          - 0.00204467
+          - 0.01467628
+          - 0.0067372
+          - 0.99986751
+        fx: 677.181
+        fy: 701.551
+        time_offset_s: -0.048551
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.008
+          - 0.0146
+          - 0.0101
+          translation_m:
+          - 0.0023
+          - 0.001
+          - 0.0029
+          focal_px:
+          - 0.15
+          - 1.15
+          time_s: 9.2e-05
+        heldout_median_px:
+          surf: 1.109
+          epi: 0.259
+          lidar: 1.812
+        fit_median_px:
+          surf: 1.112
+          epi: 0.256
+          lidar: 1.798
+        recorded_tf_median_px:
+          surf: 11.554
+          epi: 1.828
+          lidar: 21.395
+        clock_source: recording
+  2025-01-24-10-42-36:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: campaign
+      time_offset_s: -0.086932
+      measurement_time_offset_s: -0.006183
+      time_offset_sigma_s: 0.0062
+      median_arrival_delay_s: 0.080749
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0291
+        - 0.453
+        - -0.2216
+        sigma:
+        - 0.0327
+        - 0.0286
+        - 0.1345
+        - 0.0092
+        measurement_time_offset_s: -0.013372
+      rtk_fixed_fraction: 0.039
+      heldout_horizontal_rms_m:
+        exported antenna, own clock: 0.1228
+        published: 0.1119
+        published, pose-shift corrected: 0.1202
+        tf placeholder: 0.1234
+        own_fit: 0.1235
+      own_clock:
+        measurement_time_offset_s: -0.017854
+        sigma_s: 0.012224
+        note: not determined to 5 ms on this recording; the exported clock is the median of the 8 recordings of the campaign that determine theirs
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5773
+      - 0.1896
+      yaw_deg: 0.4622
+      time_offset_s: -0.000276
+      doppler_range_s: 0.0153
+      range_offset_m: -0.4114
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.000563
+      own_fit:
+        params:
+          x: -0.57726
+          y: 0.18962
+          yaw: 0.00807
+          dt: -0.00028
+          beta: 0.0153
+          b: -0.41142
+        sigma:
+          x: 0.00294
+          y: 0.00343
+          yaw: 0.00014
+          dt: 0.00056
+          beta: 0.00078
+          b: 0.00384
+      heldout_within_20cm:
+        new: 0.8178
+        published as documented: 0.6257
+        published mount, clock refit: 0.653
+        published mount, clock+Doppler+range refit: 0.8168
+        campaign estimate: 0.818
+        campaign estimate, own clock: 0.8181
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.167
+        - -0.229
+        - 3.258
+        time_offset_s: -0.005303
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63842
+          - 0.2781
+          - -0.27816
+          quaternion_xyzw:
+          - -0.00118774
+          - 0.01364731
+          - -0.0206804
+          - 0.99969228
+        fx: 1020.0
+        fy: 1118.164
+        time_offset_s: 9.1e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0119
+          - 0.0076
+          - 0.0065
+          translation_m:
+          - 0.0019
+          - 0.0007
+          - 0.0017
+          focal_px:
+          - 0.56
+          - 1.7
+          time_s: 0.000147
+        heldout_median_px:
+          surf: 1.244
+          epi: 0.307
+          lidar: 5.743
+          stereo_left_right: 1.13
+        fit_median_px:
+          surf: 1.241
+          epi: 0.298
+          lidar: 5.684
+          stereo_left_right: 1.138
+        recorded_tf_median_px:
+          surf: 6.044
+          epi: 0.972
+          lidar: 19.073
+          stereo_left_right: 12.62
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63366
+          - -0.25438
+          - -0.27342
+          quaternion_xyzw:
+          - -0.00276658
+          - 0.00828559
+          - -0.01763611
+          - 0.99980631
+        fx: 1021.162
+        fy: 1120.77
+        time_offset_s: 0.000115
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0088
+          - 0.0066
+          - 0.0094
+          translation_m:
+          - 0.0024
+          - 0.0009
+          - 0.0013
+          focal_px:
+          - 0.69
+          - 1.27
+          time_s: 0.000223
+        heldout_median_px:
+          surf: 1.32
+          epi: 0.322
+          lidar: 5.754
+          stereo_left_right: 1.13
+        fit_median_px:
+          surf: 1.313
+          epi: 0.311
+          lidar: 5.689
+          stereo_left_right: 1.138
+        recorded_tf_median_px:
+          surf: 8.408
+          epi: 0.882
+          lidar: 17.784
+          stereo_left_right: 12.62
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.60754
+          - 0.00443
+          - -0.27273
+          quaternion_xyzw:
+          - -0.0138678
+          - -0.00030655
+          - 0.99972416
+          - 0.01895259
+        fx: 1022.802
+        fy: 1116.803
+        time_offset_s: -3.8e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0107
+          - 0.0119
+          - 0.0074
+          translation_m:
+          - 0.007
+          - 0.0018
+          - 0.0031
+          focal_px:
+          - 0.65
+          - 3.01
+          time_s: 0.000124
+        heldout_median_px:
+          surf: 0.879
+          epi: 0.356
+          lidar: 7.651
+        fit_median_px:
+          surf: 0.85
+          epi: 0.353
+          lidar: 7.684
+        recorded_tf_median_px:
+          surf: 5.052
+          epi: 0.674
+          lidar: 16.677
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.65728
+          - 0.10212
+          - -0.2661
+          quaternion_xyzw:
+          - 0.00159226
+          - 0.01486378
+          - 0.00654806
+          - 0.99986682
+        fx: 676.477
+        fy: 702.726
+        time_offset_s: -0.050059
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0054
+          - 0.0068
+          - 0.0114
+          translation_m:
+          - 0.0031
+          - 0.0007
+          - 0.0016
+          focal_px:
+          - 0.49
+          - 1.07
+          time_s: 0.000118
+        heldout_median_px:
+          surf: 1.199
+          epi: 0.253
+          lidar: 1.656
+        fit_median_px:
+          surf: 1.177
+          epi: 0.249
+          lidar: 1.607
+        recorded_tf_median_px:
+          surf: 8.656
+          epi: 1.669
+          lidar: 12.85
+        clock_source: recording
+  2025-01-24-12-01-38:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.096993
+      measurement_time_offset_s: -0.014371
+      time_offset_sigma_s: 0.004286
+      median_arrival_delay_s: 0.082622
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0288
+        - 0.3829
+        - -0.2423
+        sigma:
+        - 0.015
+        - 0.0127
+        - 0.0425
+        - 0.0069
+        measurement_time_offset_s: -0.008799
+      rtk_fixed_fraction: 0.04
+      heldout_horizontal_rms_m:
+        exported: 0.1381
+        published: 0.1339
+        published, pose-shift corrected: 0.127
+        tf placeholder: 0.1688
+        own_fit: 0.1396
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5666
+      - 0.1823
+      yaw_deg: 0.4601
+      time_offset_s: -0.000506
+      doppler_range_s: 0.02202
+      range_offset_m: -0.3945
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.000433
+      own_fit:
+        params:
+          x: -0.56664
+          y: 0.18234
+          yaw: 0.00803
+          dt: -0.00051
+          beta: 0.02202
+          b: -0.39454
+        sigma:
+          x: 0.00458
+          y: 0.00286
+          yaw: 0.00011
+          dt: 0.00043
+          beta: 0.00289
+          b: 0.00722
+      heldout_within_20cm:
+        new: 0.8515
+        published as documented: 0.656
+        published mount, clock refit: 0.6748
+        published mount, clock+Doppler+range refit: 0.8494
+        campaign estimate: 0.851
+        campaign estimate, own clock: 0.851
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.132
+        - -0.259
+        - 3.213
+        time_offset_s: -0.005394
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63062
+          - 0.27828
+          - -0.27726
+          quaternion_xyzw:
+          - -0.0007279
+          - 0.01346073
+          - -0.02080033
+          - 0.99969277
+        fx: 1020.0
+        fy: 1115.84
+        time_offset_s: -0.000163
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0074
+          - 0.0188
+          - 0.0062
+          translation_m:
+          - 0.0016
+          - 0.0011
+          - 0.0018
+          focal_px:
+          - 0.15
+          - 1.37
+          time_s: 0.000161
+        heldout_median_px:
+          surf: 1.338
+          epi: 0.304
+          lidar: 5.174
+          stereo_left_right: 1.06
+        fit_median_px:
+          surf: 1.31
+          epi: 0.3
+          lidar: 5.158
+          stereo_left_right: 1.053
+        recorded_tf_median_px:
+          surf: 7.053
+          epi: 1.163
+          lidar: 16.288
+          stereo_left_right: 12.587
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62865
+          - -0.25238
+          - -0.27371
+          quaternion_xyzw:
+          - -0.00250797
+          - 0.00806993
+          - -0.0179362
+          - 0.99980342
+        fx: 1020.688
+        fy: 1118.662
+        time_offset_s: -0.000197
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0042
+          - 0.0183
+          - 0.009
+          translation_m:
+          - 0.0017
+          - 0.0012
+          - 0.0019
+          focal_px:
+          - 0.43
+          - 1.4
+          time_s: 0.000197
+        heldout_median_px:
+          surf: 1.296
+          epi: 0.296
+          lidar: 5.256
+          stereo_left_right: 1.06
+        fit_median_px:
+          surf: 1.262
+          epi: 0.287
+          lidar: 5.238
+          stereo_left_right: 1.053
+        recorded_tf_median_px:
+          surf: 8.072
+          epi: 1.057
+          lidar: 15.927
+          stereo_left_right: 12.587
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.60505
+          - 0.00094
+          - -0.27451
+          quaternion_xyzw:
+          - -0.01277451
+          - -0.00028386
+          - 0.99972001
+          - 0.01991554
+        fx: 1024.663
+        fy: 1115.845
+        time_offset_s: -0.000255
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0067
+          - 0.0076
+          - 0.0254
+          translation_m:
+          - 0.0021
+          - 0.0018
+          - 0.0009
+          focal_px:
+          - 0.46
+          - 0.8
+          time_s: 0.000173
+        heldout_median_px:
+          surf: 1.166
+          epi: 0.33
+          lidar: 6.49
+        fit_median_px:
+          surf: 1.104
+          epi: 0.32
+          lidar: 6.492
+        recorded_tf_median_px:
+          surf: 5.529
+          epi: 1.023
+          lidar: 16.579
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63252
+          - 0.10087
+          - -0.26168
+          quaternion_xyzw:
+          - 0.00199292
+          - 0.01455539
+          - 0.00650141
+          - 0.99987094
+        fx: 677.756
+        fy: 700.736
+        time_offset_s: -0.049449
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0043
+          - 0.0106
+          - 0.009
+          translation_m:
+          - 0.0026
+          - 0.0006
+          - 0.0015
+          focal_px:
+          - 0.2
+          - 0.61
+          time_s: 0.00028
+        heldout_median_px:
+          surf: 0.949
+          epi: 0.255
+          lidar: 1.604
+        fit_median_px:
+          surf: 0.934
+          epi: 0.254
+          lidar: 1.584
+        recorded_tf_median_px:
+          surf: 7.733
+          epi: 1.845
+          lidar: 14.124
+        clock_source: recording
+  2025-01-24-13-07-50:
+    campaign: '2025'
+    rtk_gps:
+      source: campaign
+      height_source: "the 2024 value, because the antenna has the same horizontal position in both campaigns (to 2 cm) and the LiDAR stood at the same height above\
+        \ the sensor frame (the upper edge of the radar dome is at the same height in the LiDAR frame to 1 cm, `selfview.py`). The 2025 LiDAR sees past the antenna,\
+        \ which bounds the top of its housing below -0.13 m, and the photo of the vehicle gives -0.263 \xB1 0.024 m for the top (`photo_height.py`)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0001
+      - 0.4026
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.097175
+      measurement_time_offset_s: 0.003977
+      time_offset_sigma_s: 0.003397
+      median_arrival_delay_s: 0.101151
+      own_fit:
+        lever_arm_xyz_m:
+        - 0.0669
+        - 0.4136
+        - 0.0568
+        sigma:
+        - 0.0244
+        - 0.0188
+        - 0.0815
+        - 0.0041
+        measurement_time_offset_s: -0.001998
+      rtk_fixed_fraction: 0.297
+      heldout_horizontal_rms_m:
+        exported: 0.0639
+        published: 0.118
+        published, pose-shift corrected: 0.0707
+        tf placeholder: 0.127
+        own_fit: 0.0631
+    radar:
+      source: campaign
+      clock_source: recording
+      xy_m:
+      - -0.5718
+      - 0.1871
+      yaw_deg: 0.4631
+      time_offset_s: -0.001795
+      doppler_range_s: 0.01543
+      range_offset_m: -0.4135
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.00093
+      own_fit:
+        params:
+          x: -0.59909
+          y: 0.18741
+          yaw: 0.00756
+          dt: 0.00079
+          beta: 0.02282
+          b: -0.44147
+        sigma:
+          x: 0.00434
+          y: 0.00408
+          yaw: 0.00018
+          dt: 0.00136
+          beta: 0.00287
+          b: 0.00387
+      heldout_within_20cm:
+        new: 0.5804
+        published as documented: 0.4076
+        published mount, clock refit: 0.4098
+        published mount, clock+Doppler+range refit: 0.5799
+        campaign estimate: 0.5798
+        campaign estimate, own clock: 0.5797
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00267585
+      - 0.99999334
+      - 0.00107171
+      - 0.0022383
+      time_offset_s: -0.005406
+      difference_from_tf_deg:
+      - 0.16
+      - -0.244
+      - 3.261
+      sigma_deg:
+      - 0.031
+      - 0.02
+      - 0.052
+      own_fit:
+        difference_from_tf_deg:
+        - 0.167
+        - -0.292
+        - 3.282
+        time_offset_s: -0.005566
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64244
+          - 0.28134
+          - -0.2802
+          quaternion_xyzw:
+          - -0.0012559
+          - 0.01356326
+          - -0.02108078
+          - 0.99968498
+        fx: 1019.282
+        fy: 1116.98
+        time_offset_s: 2.1e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0104
+          - 0.0058
+          - 0.0098
+          translation_m:
+          - 0.0011
+          - 0.0009
+          - 0.0021
+          focal_px:
+          - 0.34
+          - 2.13
+          time_s: 0.000176
+        heldout_median_px:
+          surf: 1.189
+          epi: 0.356
+          lidar: 3.696
+          stereo_left_right: 0.944
+        fit_median_px:
+          surf: 1.164
+          epi: 0.35
+          lidar: 3.685
+          stereo_left_right: 0.934
+        recorded_tf_median_px:
+          surf: 8.598
+          epi: 1.895
+          lidar: 14.919
+          stereo_left_right: 12.75
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.63734
+          - -0.25007
+          - -0.27276
+          quaternion_xyzw:
+          - -0.00291528
+          - 0.00815898
+          - -0.01796088
+          - 0.99980115
+        fx: 1019.838
+        fy: 1116.304
+        time_offset_s: 0.000138
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0124
+          - 0.0074
+          - 0.0099
+          translation_m:
+          - 0.0014
+          - 0.0011
+          - 0.003
+          focal_px:
+          - 0.37
+          - 2.74
+          time_s: 0.000248
+        heldout_median_px:
+          surf: 1.189
+          epi: 0.335
+          lidar: 3.701
+          stereo_left_right: 0.944
+        fit_median_px:
+          surf: 1.168
+          epi: 0.327
+          lidar: 3.696
+          stereo_left_right: 0.934
+        recorded_tf_median_px:
+          surf: 8.185
+          epi: 1.279
+          lidar: 15.868
+          stereo_left_right: 12.75
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.61068
+          - 0.00892
+          - -0.27148
+          quaternion_xyzw:
+          - -0.01289224
+          - 0.00018988
+          - 0.99971208
+          - 0.02023615
+        fx: 1023.495
+        fy: 1116.386
+        time_offset_s: -0.000677
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0086
+          - 0.0089
+          - 0.0082
+          translation_m:
+          - 0.0026
+          - 0.0008
+          - 0.0029
+          focal_px:
+          - 0.2
+          - 3.1
+          time_s: 0.000141
+        heldout_median_px:
+          surf: 0.787
+          epi: 0.318
+          lidar: 5.21
+        fit_median_px:
+          surf: 0.789
+          epi: 0.318
+          lidar: 5.208
+        recorded_tf_median_px:
+          surf: 6.299
+          epi: 0.79
+          lidar: 19.517
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.66478
+          - 0.10853
+          - -0.26898
+          quaternion_xyzw:
+          - 0.00168535
+          - 0.01442681
+          - 0.00581461
+          - 0.9998776
+        fx: 675.196
+        fy: 701.138
+        time_offset_s: -0.049217
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0079
+          - 0.0067
+          - 0.0101
+          translation_m:
+          - 0.005
+          - 0.0009
+          - 0.0017
+          focal_px:
+          - 0.57
+          - 0.83
+          time_s: 0.000335
+        heldout_median_px:
+          surf: 1.048
+          epi: 0.299
+          lidar: 1.307
+        fit_median_px:
+          surf: 1.012
+          epi: 0.287
+          lidar: 1.277
+        recorded_tf_median_px:
+          surf: 13.032
+          epi: 2.753
+          lidar: 14.79
+        clock_source: recording
+  tamu_full_high_speed_run_1_2024-04-23-15-46-20:
+    campaign: '2024'
+    rtk_gps:
+      source: campaign
+      height_source: "the shadow of the antenna housing in the LiDAR rows 33\xB0 and more below the horizon, 0.40 m to the left where the fitted horizontal position\
+        \ lies (`selfview.py`: the same rows are blocked on all six recordings, which puts its top 0.246 to 0.260 m below the origin of the LiDAR frame, the bottom\
+        \ of the sensor base, for a flat top of 52 to 73 mm radius), and the labelled photo of the vehicle on the dataset's platform page, which shows the RTK unit\
+        \ at that place with its top 0.263 \xB1 0.024 m below the origin (`photo_height.py`); the phase centre is taken 1 cm below the top (the maker's figures put\
+        \ it 61 to 72 mm above the base of the unit, 1 to 2 cm below the top of a housing 80 mm high)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0187
+      - 0.4028
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.070483
+      measurement_time_offset_s: 0.008676
+      time_offset_sigma_s: 0.004285
+      median_arrival_delay_s: 0.079159
+      own_fit:
+        lever_arm_xyz_m:
+        - 0.042
+        - 0.3919
+        - 0.1107
+        sigma:
+        - 0.0534
+        - 0.0344
+        - 0.2078
+        - 0.0086
+        measurement_time_offset_s: 0.00217
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported: 0.0901
+        published: 0.2076
+        published, pose-shift corrected: 0.108
+        tf placeholder: 0.1375
+        own_fit: 0.1039
+    radar:
+      source: campaign
+      clock_source: recording
+      xy_m:
+      - -0.5691
+      - 0.1986
+      yaw_deg: -0.7281
+      time_offset_s: 0.009811
+      doppler_range_s: 0.05888
+      range_offset_m: -0.4377
+      row_clock: azimuth counter
+      rows_received: 0.9957
+      time_offset_sigma_s: 0.001612
+      own_fit:
+        params:
+          x: -0.57414
+          y: 0.24851
+          yaw: -0.01304
+          dt: 0.01378
+          beta: 0.05257
+          b: -0.49416
+        sigma:
+          x: 0.02544
+          y: 0.00907
+          yaw: 0.00082
+          dt: 0.00156
+          beta: 0.00635
+          b: 0.0104
+      heldout_within_20cm:
+        new: 0.1901
+        published as documented: 0.1067
+        published mount, clock refit: 0.1033
+        published mount, clock+Doppler+range refit: 0.1812
+        campaign estimate: 0.1897
+        campaign estimate, own clock: 0.1898
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw: *id004
+      time_offset_s: -0.004489
+      difference_from_tf_deg: *id005
+      sigma_deg: *id006
+      own_fit:
+        difference_from_tf_deg:
+        - 0.425
+        - -0.32
+        - 3.336
+        time_offset_s: -0.004857
+    cameras:
+      rgb_left:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62138
+          - 0.26703
+          - -0.31424
+          quaternion_xyzw:
+          - -0.00192301
+          - 0.00850169
+          - -0.02033788
+          - 0.99975517
+        fx: 1021.869
+        fy: 1111.113
+        time_offset_s: -0.001389
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 4
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0842
+          - 0.0016
+          - -0.0115
+          minus_campaign_deg:
+          - 0.59
+          - 0.131
+          - -0.029
+          sigma_translation_m:
+          - 0.0506
+          - 0.0838
+          - 0.0118
+          sigma_rotation_deg:
+          - 0.0867
+          - 0.0711
+          - 0.0807
+          fit_median_px:
+            surf: 4.087
+            epi: 0.657
+            stereo_left_right: 1.328
+        note: pose and focal lengths are the campaign estimate; this recording could not determine its clock either, so the clock is the campaign median and no pixel
+          errors are listed
+        recorded_tf_median_px:
+          surf: 1.794
+          epi: 2.484
+          stereo_left_right: 6.618
+        clock_source: campaign
+      rgb_right:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61742
+          - -0.25425
+          - -0.30991
+          quaternion_xyzw:
+          - -0.00388832
+          - 0.00318022
+          - -0.01548711
+          - 0.99986745
+        fx: 1020.085
+        fy: 1111.092
+        time_offset_s: -0.001357
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 4
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0831
+          - 0.0206
+          - -0.0105
+          minus_campaign_deg:
+          - 0.599
+          - 0.115
+          - -0.034
+          sigma_translation_m:
+          - 0.0506
+          - 0.0842
+          - 0.0126
+          sigma_rotation_deg:
+          - 0.087
+          - 0.0781
+          - 0.0373
+          fit_median_px:
+            surf: 4.098
+            epi: 0.77
+            stereo_left_right: 1.328
+        note: pose and focal lengths are the campaign estimate; this recording could not determine its clock either, so the clock is the campaign median and no pixel
+          errors are listed
+        recorded_tf_median_px:
+          surf: 4.365
+          epi: 2.561
+          stereo_left_right: 6.618
+        clock_source: campaign
+      rgb_rear:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.58761
+          - -0.00839
+          - -0.29851
+          quaternion_xyzw:
+          - -0.00776961
+          - 3.461e-05
+          - 0.99984827
+          - 0.01559067
+        fx: 1024.887
+        fy: 1101.339
+        time_offset_s: -2.5e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 3
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0926
+          - -0.1616
+          - -0.0534
+          minus_campaign_deg:
+          - 0.717
+          - 0.173
+          - -0.297
+          sigma_translation_m:
+          - 0.0895
+          - 0.176
+          - 0.0455
+          sigma_rotation_deg:
+          - 0.259
+          - 0.1035
+          - 0.0566
+          fit_median_px:
+            surf: 1.825
+            epi: 0.928
+        note: pose and focal lengths are the campaign estimate; this recording could not determine its clock either, so the clock is the campaign median and no pixel
+          errors are listed
+        recorded_tf_median_px:
+          surf: 2.701
+          epi: 1.196
+        clock_source: campaign
+      lwir:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62636
+          - 0.0982
+          - -0.30373
+          quaternion_xyzw:
+          - 0.00064959
+          - 0.01062867
+          - 0.00737987
+          - 0.99991607
+        fx: 678.351
+        fy: 700.085
+        time_offset_s: -0.049179
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        campaign_recordings: 4
+        sigma:
+          time_s: 0.000675
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0312
+          - -0.0069
+          - -0.0195
+          minus_campaign_deg:
+          - 0.404
+          - -0.032
+          - -0.015
+          sigma_translation_m:
+          - 0.0215
+          - 0.0054
+          - 0.0043
+          sigma_rotation_deg:
+          - 0.058
+          - 0.0287
+          - 0.0256
+          fit_median_px:
+            surf: 1.485
+            epi: 0.747
+            lidar: 9.624
+        note: pose and focal lengths are the campaign estimate; the clock and the pixel errors come from this recording's fit with that pose held
+        heldout_median_px:
+          surf: 1.42
+          epi: 1.046
+          lidar: 9.207
+        fit_median_px:
+          surf: 1.415
+          epi: 1.045
+          lidar: 9.16
+        recorded_tf_median_px:
+          surf: 7.697
+          epi: 2.242
+          lidar: 17.438
+        clock_source: recording
+  tamu_full_stack_morning_run_1_2024-04-24-08-30-42:
+    campaign: '2024'
+    rtk_gps:
+      source: campaign
+      height_source: "the shadow of the antenna housing in the LiDAR rows 33\xB0 and more below the horizon, 0.40 m to the left where the fitted horizontal position\
+        \ lies (`selfview.py`: the same rows are blocked on all six recordings, which puts its top 0.246 to 0.260 m below the origin of the LiDAR frame, the bottom\
+        \ of the sensor base, for a flat top of 52 to 73 mm radius), and the labelled photo of the vehicle on the dataset's platform page, which shows the RTK unit\
+        \ at that place with its top 0.263 \xB1 0.024 m below the origin (`photo_height.py`); the phase centre is taken 1 cm below the top (the maker's figures put\
+        \ it 61 to 72 mm above the base of the unit, 1 to 2 cm below the top of a housing 80 mm high)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0187
+      - 0.4028
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: campaign
+      time_offset_s: -0.085242
+      measurement_time_offset_s: -0.003985
+      time_offset_sigma_s: 0.008934
+      median_arrival_delay_s: 0.081257
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0486
+        - 0.4377
+        - -0.0409
+        sigma:
+        - 0.0324
+        - 0.0297
+        - 0.1711
+        - 0.0078
+        measurement_time_offset_s: -0.03169
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported antenna, own clock: 0.2644
+        published: 0.2684
+        published, pose-shift corrected: 0.265
+        tf placeholder: 0.2737
+        own_fit: 0.2541
+      own_clock:
+        measurement_time_offset_s: -0.034818
+        sigma_s: 0.024999
+        note: not determined to 5 ms on this recording; the exported clock is the median of the 3 recordings of the campaign that determine theirs
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5684
+      - 0.1987
+      yaw_deg: -0.7241
+      time_offset_s: -0.001109
+      doppler_range_s: 0.05672
+      range_offset_m: -0.4399
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.000618
+      own_fit:
+        params:
+          x: -0.56838
+          y: 0.19873
+          yaw: -0.01264
+          dt: -0.00111
+          beta: 0.05672
+          b: -0.43987
+        sigma:
+          x: 0.00249
+          y: 0.00306
+          yaw: 0.00012
+          dt: 0.00062
+          beta: 0.00129
+          b: 0.00727
+      heldout_within_20cm:
+        new: 0.4979
+        published as documented: 0.3292
+        published mount, clock refit: 0.3259
+        published mount, clock+Doppler+range refit: 0.4871
+        campaign estimate: 0.498
+        campaign estimate, own clock: 0.4979
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00198156
+      - 0.99999639
+      - -5.131e-05
+      - 0.00181585
+      time_offset_s: -0.004489
+      difference_from_tf_deg:
+      - 0.033
+      - -0.192
+      - 3.181
+      sigma_deg:
+      - 0.165
+      - 0.062
+      - 0.068
+      own_fit:
+        difference_from_tf_deg:
+        - -0.099
+        - -0.24
+        - 3.284
+        time_offset_s: -0.004913
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62149
+          - 0.25862
+          - -0.3442
+          quaternion_xyzw:
+          - -0.00221276
+          - 0.00779081
+          - -0.02050513
+          - 0.99975694
+        fx: 1019.197
+        fy: 1106.965
+        time_offset_s: -0.00249
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0251
+          - 0.0368
+          - 0.0325
+          translation_m:
+          - 0.0112
+          - 0.0055
+          - 0.0074
+          focal_px:
+          - 1.05
+          - 2.46
+          time_s: 0.000634
+        heldout_median_px:
+          surf: 2.77
+          epi: 1.091
+          stereo_left_right: 1.392
+        fit_median_px:
+          surf: 2.554
+          epi: 1.067
+          stereo_left_right: 1.361
+        recorded_tf_median_px:
+          surf: 5.635
+          epi: 1.647
+          stereo_left_right: 5.761
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61882
+          - -0.24189
+          - -0.33681
+          quaternion_xyzw:
+          - -0.00418511
+          - 0.00247744
+          - -0.01610772
+          - 0.99985843
+        fx: 1018.509
+        fy: 1104.039
+        time_offset_s: -0.00272
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0172
+          - 0.0359
+          - 0.0426
+          translation_m:
+          - 0.012
+          - 0.0039
+          - 0.0075
+          focal_px:
+          - 0.89
+          - 2.86
+          time_s: 0.000604
+        heldout_median_px:
+          surf: 2.592
+          epi: 1.115
+          stereo_left_right: 1.392
+        fit_median_px:
+          surf: 2.444
+          epi: 1.096
+          stereo_left_right: 1.361
+        recorded_tf_median_px:
+          surf: 7.056
+          epi: 1.725
+          stereo_left_right: 5.761
+        clock_source: recording
+      rgb_rear:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.58761
+          - -0.00839
+          - -0.29851
+          quaternion_xyzw:
+          - -0.00776961
+          - 3.461e-05
+          - 0.99984827
+          - 0.01559067
+        fx: 1024.887
+        fy: 1101.339
+        time_offset_s: -0.00021
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 3
+        sigma:
+          time_s: 0.000612
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0201
+          - 0.0818
+          - -0.056
+          minus_campaign_deg:
+          - -0.043
+          - 0.18
+          - -0.174
+          sigma_translation_m:
+          - 0.0106
+          - 0.082
+          - 0.0158
+          sigma_rotation_deg:
+          - 0.042
+          - 0.0476
+          - 0.0502
+          fit_median_px:
+            surf: 1.951
+            epi: 1.114
+        note: pose and focal lengths are the campaign estimate; the clock and the pixel errors come from this recording's fit with that pose held
+        heldout_median_px:
+          surf: 2.015
+          epi: 1.309
+        fit_median_px:
+          surf: 1.926
+          epi: 1.242
+        recorded_tf_median_px:
+          surf: 8.765
+          epi: 1.89
+        clock_source: recording
+      lwir:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62636
+          - 0.0982
+          - -0.30373
+          quaternion_xyzw:
+          - 0.00064959
+          - 0.01062867
+          - 0.00737987
+          - 0.99991607
+        fx: 678.351
+        fy: 700.085
+        time_offset_s: -0.049744
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        campaign_recordings: 4
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0125
+          - -0.0049
+          - -0.0533
+          minus_campaign_deg:
+          - -0.003
+          - -0.29
+          - -0.057
+          sigma_translation_m:
+          - 0.0263
+          - 0.0112
+          - 0.0246
+          sigma_rotation_deg:
+          - 0.1592
+          - 0.1486
+          - 0.086
+          fit_median_px:
+            surf: 3.74
+            epi: 0.63
+            lidar: 17.159
+        note: pose and focal lengths are the campaign estimate; this recording could not determine its clock either, so the clock is the campaign median and no pixel
+          errors are listed
+        recorded_tf_median_px:
+          surf: 11.411
+          epi: 1.869
+          lidar: 27.484
+        clock_source: campaign
+  tamu_full_stack_morning_run_2_2024-04-24-08-46-21:
+    campaign: '2024'
+    rtk_gps:
+      source: campaign
+      height_source: "the shadow of the antenna housing in the LiDAR rows 33\xB0 and more below the horizon, 0.40 m to the left where the fitted horizontal position\
+        \ lies (`selfview.py`: the same rows are blocked on all six recordings, which puts its top 0.246 to 0.260 m below the origin of the LiDAR frame, the bottom\
+        \ of the sensor base, for a flat top of 52 to 73 mm radius), and the labelled photo of the vehicle on the dataset's platform page, which shows the RTK unit\
+        \ at that place with its top 0.263 \xB1 0.024 m below the origin (`photo_height.py`); the phase centre is taken 1 cm below the top (the maker's figures put\
+        \ it 61 to 72 mm above the base of the unit, 1 to 2 cm below the top of a housing 80 mm high)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0187
+      - 0.4028
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: campaign
+      time_offset_s: -0.089074
+      measurement_time_offset_s: -0.003985
+      time_offset_sigma_s: 0.008934
+      median_arrival_delay_s: 0.085088
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0244
+        - 0.3907
+        - -0.0896
+        sigma:
+        - 0.0188
+        - 0.0143
+        - 0.0753
+        - 0.0056
+        measurement_time_offset_s: -0.01806
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported antenna, own clock: 0.1945
+        published: 0.2067
+        published, pose-shift corrected: 0.2018
+        tf placeholder: 0.2367
+        own_fit: 0.2
+      own_clock:
+        measurement_time_offset_s: -0.01903
+        sigma_s: 0.013916
+        note: not determined to 5 ms on this recording; the exported clock is the median of the 3 recordings of the campaign that determine theirs
+    radar:
+      source: campaign
+      clock_source: recording
+      xy_m:
+      - -0.5691
+      - 0.1986
+      yaw_deg: -0.7281
+      time_offset_s: -0.000391
+      doppler_range_s: 0.05888
+      range_offset_m: -0.4377
+      row_clock: azimuth counter
+      rows_received: 0.9637
+      time_offset_sigma_s: 0.001116
+      own_fit:
+        params:
+          x: -0.56937
+          y: 0.1997
+          yaw: -0.01287
+          dt: -0.00022
+          beta: 0.05843
+          b: -0.44186
+        sigma:
+          x: 0.00558
+          y: 0.00242
+          yaw: 0.00012
+          dt: 0.0018
+          beta: 0.00187
+          b: 0.00653
+      heldout_within_20cm:
+        new: 0.5048
+        published as documented: 0.3344
+        published mount, clock refit: 0.3283
+        published mount, clock+Doppler+range refit: 0.49
+        campaign estimate: 0.505
+        campaign estimate, own clock: 0.5049
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00198156
+      - 0.99999639
+      - -5.131e-05
+      - 0.00181585
+      time_offset_s: -0.004489
+      difference_from_tf_deg:
+      - 0.033
+      - -0.192
+      - 3.181
+      sigma_deg:
+      - 0.165
+      - 0.062
+      - 0.068
+      own_fit:
+        difference_from_tf_deg:
+        - 0.021
+        - -0.208
+        - 3.185
+        time_offset_s: -0.005228
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62127
+          - 0.26412
+          - -0.31343
+          quaternion_xyzw:
+          - -0.00138648
+          - 0.00744069
+          - -0.02022813
+          - 0.99976674
+        fx: 1022.581
+        fy: 1105.977
+        time_offset_s: -0.000349
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0198
+          - 0.047
+          - 0.036
+          translation_m:
+          - 0.0129
+          - 0.0095
+          - 0.0188
+          focal_px:
+          - 1.1
+          - 8.77
+          time_s: 0.000502
+        heldout_median_px:
+          surf: 4.598
+          epi: 1.188
+          stereo_left_right: 1.484
+        fit_median_px:
+          surf: 4.692
+          epi: 1.107
+          stereo_left_right: 1.434
+        recorded_tf_median_px:
+          surf: 8.255
+          epi: 1.859
+          stereo_left_right: 5.712
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61633
+          - -0.25657
+          - -0.30846
+          quaternion_xyzw:
+          - -0.00331408
+          - 0.0021665
+          - -0.01532052
+          - 0.99987479
+        fx: 1021.385
+        fy: 1106.191
+        time_offset_s: -0.000277
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0181
+          - 0.0436
+          - 0.0434
+          translation_m:
+          - 0.0133
+          - 0.0131
+          - 0.0183
+          focal_px:
+          - 0.68
+          - 8.88
+          time_s: 0.000464
+        heldout_median_px:
+          surf: 4.025
+          epi: 1.203
+          stereo_left_right: 1.484
+        fit_median_px:
+          surf: 3.994
+          epi: 1.123
+          stereo_left_right: 1.434
+        recorded_tf_median_px:
+          surf: 7.787
+          epi: 1.904
+          stereo_left_right: 5.712
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.57838
+          - -0.00839
+          - -0.35265
+          quaternion_xyzw:
+          - -0.00608116
+          - -0.00016615
+          - 0.99985403
+          - 0.0159661
+        fx: 1024.729
+        fy: 1090.328
+        time_offset_s: 4.3e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0261
+          - 0.0652
+          - 0.0431
+          translation_m:
+          - 0.0108
+          - 0.0147
+          - 0.0162
+          focal_px:
+          - 2.6
+          - 9.06
+          time_s: 0.001569
+        heldout_median_px:
+          surf: 3.027
+          epi: 1.295
+        fit_median_px:
+          surf: 3.11
+          epi: 1.176
+        recorded_tf_median_px:
+          surf: 3.495
+          epi: 1.895
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61494
+          - 0.0976
+          - -0.30086
+          quaternion_xyzw:
+          - 0.00094471
+          - 0.00993207
+          - 0.00768254
+          - 0.99992072
+        fx: 678.386
+        fy: 692.769
+        time_offset_s: -0.049278
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0289
+          - 0.0458
+          - 0.0281
+          translation_m:
+          - 0.0055
+          - 0.0036
+          - 0.0058
+          focal_px:
+          - 0.56
+          - 4.99
+          time_s: 0.000706
+        heldout_median_px:
+          surf: 1.914
+          epi: 0.737
+          lidar: 7.805
+        fit_median_px:
+          surf: 1.806
+          epi: 0.728
+          lidar: 7.766
+        recorded_tf_median_px:
+          surf: 6.284
+          epi: 2.928
+          lidar: 26.078
+        clock_source: recording
+  tamu_full_stack_ravine_run_1_2024-04-23-12-21-36:
+    campaign: '2024'
+    rtk_gps:
+      source: recording
+      height_source: "the shadow of the antenna housing in the LiDAR rows 33\xB0 and more below the horizon, 0.40 m to the left where the fitted horizontal position\
+        \ lies (`selfview.py`: the same rows are blocked on all six recordings, which puts its top 0.246 to 0.260 m below the origin of the LiDAR frame, the bottom\
+        \ of the sensor base, for a flat top of 52 to 73 mm radius), and the labelled photo of the vehicle on the dataset's platform page, which shows the RTK unit\
+        \ at that place with its top 0.263 \xB1 0.024 m below the origin (`photo_height.py`); the phase centre is taken 1 cm below the top (the maker's figures put\
+        \ it 61 to 72 mm above the base of the unit, 1 to 2 cm below the top of a housing 80 mm high)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0192
+      - 0.3932
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: campaign
+      time_offset_s: -0.076089
+      measurement_time_offset_s: -0.003985
+      time_offset_sigma_s: 0.008934
+      median_arrival_delay_s: 0.072104
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0192
+        - 0.3932
+        - -0.1677
+        sigma:
+        - 0.0133
+        - 0.0113
+        - 0.0458
+        - 0.0063
+        measurement_time_offset_s: -0.0104
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported antenna, own clock: 0.1416
+        published: 0.149
+        published, pose-shift corrected: 0.1515
+        tf placeholder: 0.1999
+        own_fit: 0.1415
+      own_clock:
+        measurement_time_offset_s: -0.009748
+        sigma_s: 0.024797
+        note: not determined to 5 ms on this recording; the exported clock is the median of the 3 recordings of the campaign that determine theirs
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5624
+      - 0.199
+      yaw_deg: -0.7254
+      time_offset_s: -0.000847
+      doppler_range_s: 0.05976
+      range_offset_m: -0.4328
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.001413
+      own_fit:
+        params:
+          x: -0.56238
+          y: 0.19897
+          yaw: -0.01266
+          dt: -0.00085
+          beta: 0.05976
+          b: -0.43282
+        sigma:
+          x: 0.00225
+          y: 0.00226
+          yaw: 0.00018
+          dt: 0.00141
+          beta: 0.00505
+          b: 0.00704
+      heldout_within_20cm:
+        new: 0.4554
+        published as documented: 0.2899
+        published mount, clock refit: 0.2962
+        published mount, clock+Doppler+range refit: 0.4396
+        campaign estimate: 0.4555
+        campaign estimate, own clock: 0.4555
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00198156
+      - 0.99999639
+      - -5.131e-05
+      - 0.00181585
+      time_offset_s: -0.004489
+      difference_from_tf_deg:
+      - 0.033
+      - -0.192
+      - 3.181
+      sigma_deg:
+      - 0.165
+      - 0.062
+      - 0.068
+      own_fit:
+        difference_from_tf_deg:
+        - 0.016
+        - -0.215
+        - 3.137
+        time_offset_s: -0.004137
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62224
+          - 0.27458
+          - -0.29402
+          quaternion_xyzw:
+          - -0.00221688
+          - 0.0098251
+          - -0.02043811
+          - 0.99974038
+        fx: 1021.34
+        fy: 1115.26
+        time_offset_s: -0.001027
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0177
+          - 0.026
+          - 0.0361
+          translation_m:
+          - 0.0038
+          - 0.0049
+          - 0.0045
+          focal_px:
+          - 0.58
+          - 1.98
+          time_s: 9.1e-05
+        heldout_median_px:
+          surf: 1.962
+          epi: 0.518
+          stereo_left_right: 1.385
+        fit_median_px:
+          surf: 1.959
+          epi: 0.499
+          stereo_left_right: 1.238
+        recorded_tf_median_px:
+          surf: 4.685
+          epi: 0.975
+          stereo_left_right: 5.825
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61852
+          - -0.25362
+          - -0.2887
+          quaternion_xyzw:
+          - -0.00418013
+          - 0.00448868
+          - -0.0153096
+          - 0.99986399
+        fx: 1019.559
+        fy: 1115.993
+        time_offset_s: -0.000898
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0142
+          - 0.0237
+          - 0.0308
+          translation_m:
+          - 0.0058
+          - 0.0045
+          - 0.0042
+          focal_px:
+          - 0.97
+          - 1.89
+          time_s: 0.000138
+        heldout_median_px:
+          surf: 2.116
+          epi: 0.532
+          stereo_left_right: 1.385
+        fit_median_px:
+          surf: 2.072
+          epi: 0.509
+          stereo_left_right: 1.238
+        recorded_tf_median_px:
+          surf: 4.586
+          epi: 0.965
+          stereo_left_right: 5.825
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.58761
+          - 0.01162
+          - -0.26262
+          quaternion_xyzw:
+          - -0.0098836
+          - 0.00044357
+          - 0.99983342
+          - 0.01533762
+        fx: 1026.315
+        fy: 1110.048
+        time_offset_s: -0.000824
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.018
+          - 0.0541
+          - 0.0521
+          translation_m:
+          - 0.0102
+          - 0.0143
+          - 0.0102
+          focal_px:
+          - 1.08
+          - 2.85
+          time_s: 0.000785
+        heldout_median_px:
+          surf: 1.879
+          epi: 0.567
+        fit_median_px:
+          surf: 1.792
+          epi: 0.539
+        recorded_tf_median_px:
+          surf: 7.676
+          epi: 2.049
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62753
+          - 0.09881
+          - -0.28231
+          quaternion_xyzw:
+          - 0.00067446
+          - 0.01183086
+          - 0.00735126
+          - 0.99990276
+        fx: 678.316
+        fy: 700.732
+        time_offset_s: -0.049602
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0093
+          - 0.0129
+          - 0.0159
+          translation_m:
+          - 0.0039
+          - 0.0012
+          - 0.0019
+          focal_px:
+          - 0.32
+          - 0.52
+          time_s: 0.000311
+        heldout_median_px:
+          surf: 1.244
+          epi: 0.387
+          lidar: 2.063
+        fit_median_px:
+          surf: 1.23
+          epi: 0.381
+          lidar: 2.012
+        recorded_tf_median_px:
+          surf: 6.651
+          epi: 1.987
+          lidar: 15.829
+        clock_source: recording
+  tamu_full_stack_route_1_run_2_2024-04-23-10-27-20:
+    campaign: '2024'
+    rtk_gps:
+      source: recording
+      height_source: "the shadow of the antenna housing in the LiDAR rows 33\xB0 and more below the horizon, 0.40 m to the left where the fitted horizontal position\
+        \ lies (`selfview.py`: the same rows are blocked on all six recordings, which puts its top 0.246 to 0.260 m below the origin of the LiDAR frame, the bottom\
+        \ of the sensor base, for a flat top of 52 to 73 mm radius), and the labelled photo of the vehicle on the dataset's platform page, which shows the RTK unit\
+        \ at that place with its top 0.263 \xB1 0.024 m below the origin (`photo_height.py`); the phase centre is taken 1 cm below the top (the maker's figures put\
+        \ it 61 to 72 mm above the base of the unit, 1 to 2 cm below the top of a housing 80 mm high)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0142
+      - 0.4136
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.086469
+      measurement_time_offset_s: -0.008573
+      time_offset_sigma_s: 0.003935
+      median_arrival_delay_s: 0.077897
+      own_fit:
+        lever_arm_xyz_m:
+        - -0.0142
+        - 0.4136
+        - -0.0995
+        sigma:
+        - 0.0111
+        - 0.0098
+        - 0.0512
+        - 0.0046
+        measurement_time_offset_s: -0.008077
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported: 0.1418
+        published: 0.1636
+        published, pose-shift corrected: 0.1674
+        tf placeholder: 0.2303
+        own_fit: 0.1348
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5739
+      - 0.2014
+      yaw_deg: -0.7253
+      time_offset_s: 0.000128
+      doppler_range_s: 0.06075
+      range_offset_m: -0.4412
+      row_clock: header
+      rows_received: 1.0
+      time_offset_sigma_s: 0.000677
+      own_fit:
+        params:
+          x: -0.57391
+          y: 0.20138
+          yaw: -0.01266
+          dt: 0.00013
+          beta: 0.06075
+          b: -0.44124
+        sigma:
+          x: 0.00244
+          y: 0.00388
+          yaw: 0.00015
+          dt: 0.00068
+          beta: 0.00353
+          b: 0.00542
+      heldout_within_20cm:
+        new: 0.4416
+        published as documented: 0.2681
+        published mount, clock refit: 0.277
+        published mount, clock+Doppler+range refit: 0.4224
+        campaign estimate: 0.4416
+        campaign estimate, own clock: 0.4416
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00198156
+      - 0.99999639
+      - -5.131e-05
+      - 0.00181585
+      time_offset_s: -0.004489
+      difference_from_tf_deg:
+      - 0.033
+      - -0.192
+      - 3.181
+      sigma_deg:
+      - 0.165
+      - 0.062
+      - 0.068
+      own_fit:
+        difference_from_tf_deg:
+        - 0.034
+        - -0.122
+        - 3.19
+        time_offset_s: -0.004365
+    cameras:
+      rgb_left:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61431
+          - 0.26995
+          - -0.31504
+          quaternion_xyzw:
+          - -0.00187593
+          - 0.00895015
+          - -0.02018009
+          - 0.99975454
+        fx: 1022.398
+        fy: 1122.482
+        time_offset_s: -0.001751
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0245
+          - 0.0646
+          - 0.0204
+          translation_m:
+          - 0.0034
+          - 0.0072
+          - 0.0103
+          focal_px:
+          - 0.29
+          - 1.6
+          time_s: 0.000196
+        heldout_median_px:
+          surf: 1.98
+          epi: 0.625
+          stereo_left_right: 1.314
+        fit_median_px:
+          surf: 1.963
+          epi: 0.62
+          stereo_left_right: 1.295
+        recorded_tf_median_px:
+          surf: 5.376
+          epi: 1.204
+          stereo_left_right: 5.886
+        clock_source: recording
+      rgb_right:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61438
+          - -0.25488
+          - -0.31137
+          quaternion_xyzw:
+          - -0.00387396
+          - 0.00358826
+          - -0.01521058
+          - 0.99987037
+        fx: 1020.611
+        fy: 1122.402
+        time_offset_s: -0.001815
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0274
+          - 0.0656
+          - 0.0243
+          translation_m:
+          - 0.0026
+          - 0.0037
+          - 0.0103
+          focal_px:
+          - 0.32
+          - 1.38
+          time_s: 0.000278
+        heldout_median_px:
+          surf: 1.951
+          epi: 0.673
+          stereo_left_right: 1.314
+        fit_median_px:
+          surf: 1.936
+          epi: 0.667
+          stereo_left_right: 1.295
+        recorded_tf_median_px:
+          surf: 5.267
+          epi: 1.235
+          stereo_left_right: 5.886
+        clock_source: recording
+      rgb_rear:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.59594
+          - -0.01843
+          - -0.29851
+          quaternion_xyzw:
+          - -0.00734404
+          - -0.0001736
+          - 0.99985337
+          - 0.01546821
+        fx: 1024.887
+        fy: 1101.339
+        time_offset_s: -2.5e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        sigma:
+          rotation_deg:
+          - 0.0339
+          - 0.073
+          - 0.0447
+          translation_m:
+          - 0.0062
+          - 0.0153
+          - 0.0169
+          focal_px:
+          - 0.78
+          - 3.4
+          time_s: 0.000386
+        heldout_median_px:
+          surf: 1.74
+          epi: 0.661
+        fit_median_px:
+          surf: 1.631
+          epi: 0.64
+        recorded_tf_median_px:
+          surf: 11.053
+          epi: 1.862
+        clock_source: recording
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62518
+          - 0.09634
+          - -0.30659
+          quaternion_xyzw:
+          - 0.00078375
+          - 0.01048989
+          - 0.00750287
+          - 0.99991652
+        fx: 678.453
+        fy: 704.402
+        time_offset_s: -0.050482
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0251
+          - 0.0448
+          - 0.017
+          translation_m:
+          - 0.007
+          - 0.0016
+          - 0.0048
+          focal_px:
+          - 0.69
+          - 0.82
+          time_s: 0.000461
+        heldout_median_px:
+          surf: 1.338
+          epi: 0.483
+          lidar: 2.242
+        fit_median_px:
+          surf: 1.334
+          epi: 0.476
+          lidar: 2.184
+        recorded_tf_median_px:
+          surf: 6.457
+          epi: 2.096
+          lidar: 19.608
+        clock_source: recording
+  route1_morning_2024-04-23-08-24-52:
+    campaign: '2024'
+    rtk_gps:
+      source: campaign
+      height_source: "the shadow of the antenna housing in the LiDAR rows 33\xB0 and more below the horizon, 0.40 m to the left where the fitted horizontal position\
+        \ lies (`selfview.py`: the same rows are blocked on all six recordings, which puts its top 0.246 to 0.260 m below the origin of the LiDAR frame, the bottom\
+        \ of the sensor base, for a flat top of 52 to 73 mm radius), and the labelled photo of the vehicle on the dataset's platform page, which shows the RTK unit\
+        \ at that place with its top 0.263 \xB1 0.024 m below the origin (`photo_height.py`); the phase centre is taken 1 cm below the top (the maker's figures put\
+        \ it 61 to 72 mm above the base of the unit, 1 to 2 cm below the top of a housing 80 mm high)"
+      lever_arm_in_lidar_xyz_m:
+      - -0.0187
+      - 0.4028
+      - -0.26
+      height_sigma_m: 0.02
+      clock_source: recording
+      time_offset_s: -0.081473
+      measurement_time_offset_s: -0.003985
+      time_offset_sigma_s: 0.004652
+      median_arrival_delay_s: 0.077488
+      own_fit:
+        lever_arm_xyz_m:
+        - 0.0716
+        - 0.4319
+        - -0.0502
+        sigma:
+        - 0.0646
+        - 0.0609
+        - 0.2157
+        - 0.0164
+        measurement_time_offset_s: -0.011311
+      rtk_fixed_fraction: 0.0
+      heldout_horizontal_rms_m:
+        exported: 0.1564
+        published: 0.1371
+        published, pose-shift corrected: 0.145
+        tf placeholder: 0.1631
+        own_fit: 0.1558
+    radar:
+      source: recording
+      clock_source: recording
+      xy_m:
+      - -0.5722
+      - 0.1955
+      yaw_deg: -0.7379
+      time_offset_s: 0.003053
+      doppler_range_s: 0.05995
+      range_offset_m: -0.4363
+      row_clock: azimuth counter
+      rows_received: 0.9997
+      time_offset_sigma_s: 0.002147
+      own_fit:
+        params:
+          x: -0.57219
+          y: 0.19549
+          yaw: -0.01288
+          dt: 0.00305
+          beta: 0.05995
+          b: -0.43625
+        sigma:
+          x: 0.00448
+          y: 0.00263
+          yaw: 0.00017
+          dt: 0.00215
+          beta: 0.00171
+          b: 0.00792
+      heldout_within_20cm:
+        new: 0.4713
+        published as documented: 0.297
+        published mount, clock refit: 0.2967
+        published mount, clock+Doppler+range refit: 0.4557
+        campaign estimate: 0.4714
+        campaign estimate, own clock: 0.4713
+    imu:
+      source: campaign
+      reference: LiDAR odometry
+      quaternion_xyzw:
+      - -0.00198156
+      - 0.99999639
+      - -5.131e-05
+      - 0.00181585
+      time_offset_s: -0.004489
+      difference_from_tf_deg:
+      - 0.033
+      - -0.192
+      - 3.181
+      sigma_deg:
+      - 0.165
+      - 0.062
+      - 0.068
+      own_fit:
+        difference_from_tf_deg:
+        - 0.104
+        - -0.296
+        - 3.263
+        time_offset_s: -0.004908
+    cameras:
+      rgb_left:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.62138
+          - 0.26703
+          - -0.31424
+          quaternion_xyzw:
+          - -0.00192301
+          - 0.00850169
+          - -0.02033788
+          - 0.99975517
+        fx: 1021.869
+        fy: 1111.113
+        time_offset_s: -0.000734
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 4
+        sigma:
+          time_s: 0.000478
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.009
+          - 0.0236
+          - 0.0023
+          minus_campaign_deg:
+          - -0.027
+          - 0.006
+          - -0.038
+          sigma_translation_m:
+          - 0.022
+          - 0.0472
+          - 0.0129
+          sigma_rotation_deg:
+          - 0.0451
+          - 0.0396
+          - 0.0359
+          fit_median_px:
+            surf: 1.682
+            epi: 0.616
+            stereo_left_right: 1.269
+        note: pose and focal lengths are the campaign estimate; the clock and the pixel errors come from this recording's fit with that pose held
+        heldout_median_px:
+          surf: 1.694
+          epi: 0.625
+          stereo_left_right: 1.306
+        fit_median_px:
+          surf: 1.649
+          epi: 0.627
+          stereo_left_right: 1.308
+        recorded_tf_median_px:
+          surf: 2.672
+          epi: 0.821
+          stereo_left_right: 5.473
+        clock_source: recording
+      rgb_right:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.61742
+          - -0.25425
+          - -0.30991
+          quaternion_xyzw:
+          - -0.00388832
+          - 0.00318022
+          - -0.01548711
+          - 0.99986745
+        fx: 1020.085
+        fy: 1111.092
+        time_offset_s: -0.000192
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 4
+        sigma:
+          time_s: 0.000714
+        own_fit_not_accepted:
+          minus_campaign_m:
+          - 0.0065
+          - 0.0227
+          - 0.0039
+          minus_campaign_deg:
+          - -0.016
+          - 0.012
+          - -0.041
+          sigma_translation_m:
+          - 0.0236
+          - 0.0505
+          - 0.0105
+          sigma_rotation_deg:
+          - 0.0628
+          - 0.0392
+          - 0.0451
+          fit_median_px:
+            surf: 1.816
+            epi: 0.618
+            stereo_left_right: 1.269
+        note: pose and focal lengths are the campaign estimate; the clock and the pixel errors come from this recording's fit with that pose held
+        heldout_median_px:
+          surf: 1.875
+          epi: 0.631
+          stereo_left_right: 1.306
+        fit_median_px:
+          surf: 1.835
+          epi: 0.631
+          stereo_left_right: 1.308
+        recorded_tf_median_px:
+          surf: 4.15
+          epi: 0.879
+          stereo_left_right: 5.473
+        clock_source: recording
+      rgb_rear:
+        source: campaign
+        T_lidar_link:
+          translation_xyz_m:
+          - -0.58761
+          - -0.00839
+          - -0.29851
+          quaternion_xyzw:
+          - -0.00776961
+          - 3.461e-05
+          - 0.99984827
+          - 0.01559067
+        fx: 1024.887
+        fy: 1101.339
+        time_offset_s: -2.5e-05
+        line_delay_s: 0.0
+        image_height: 1080
+        campaign_recordings: 3
+        note: pose and focal lengths are the campaign estimate; this recording could not determine its clock either, so the clock is the campaign median and no pixel
+          errors are listed
+        clock_source: campaign
+      lwir:
+        source: recording
+        T_lidar_link:
+          translation_xyz_m:
+          - 0.64033
+          - 0.09981
+          - -0.30805
+          quaternion_xyzw:
+          - 0.00019544
+          - 0.01026185
+          - 0.00698281
+          - 0.99992295
+        fx: 677.301
+        fy: 699.439
+        time_offset_s: -0.049886
+        line_delay_s: 3.1609e-05
+        image_height: 512
+        sigma:
+          rotation_deg:
+          - 0.0537
+          - 0.0205
+          - 0.0251
+          translation_m:
+          - 0.0076
+          - 0.0045
+          - 0.0034
+          focal_px:
+          - 0.76
+          - 1.57
+          time_s: 0.000483
+        heldout_median_px:
+          surf: 1.45
+          epi: 0.421
+          lidar: 2.81
+        fit_median_px:
+          surf: 1.404
+          epi: 0.414
+          lidar: 2.669
+        recorded_tf_median_px:
+          surf: 5.412
+          epi: 1.608
+          lidar: 13.392
+        clock_source: recording

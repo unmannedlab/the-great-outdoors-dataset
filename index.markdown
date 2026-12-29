@@ -61,6 +61,16 @@ permalink: /
   </div>
 </section>
 
+<section class="section section--notice" aria-label="New data releases">
+  <div class="wrap">
+    <div class="notice">
+      <strong>New for 17 recordings</strong> · <a href="{{ '/trajectories/' | relative_url }}">View fused trajectories v4.0.0</a> ·
+      <a href="{{ '/download/' | relative_url }}#trajectories">Download poses</a> ·
+      <a href="{{ '/platform/' | relative_url }}#refined-calibration">Explore per-recording calibration</a>
+    </div>
+  </div>
+</section>
+
 {% include go-mini.html %}
 
 {% assign analytics = site.data.analytics %}

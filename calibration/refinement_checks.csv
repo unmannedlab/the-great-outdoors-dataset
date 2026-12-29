@@ -1,0 +1,101 @@
+bag,measurement,baseline,refined,baseline_adjustment
+2025-01-23-11-44-47.bag,Left RGB track error (px),5.334745,2.034704,
+2025-01-23-11-44-47.bag,Right RGB track error (px),5.080652,2.033518,
+2025-01-23-11-44-47.bag,Rear RGB track error (px),10.042080,1.721665,
+2025-01-23-11-44-47.bag,Thermal track error (px),7.867261,2.103750,
+2025-01-23-11-44-47.bag,Radar returns within 20 cm (%),47.178150,88.756490,clock fitted on other sweeps
+2025-01-23-11-44-47.bag,GPS horizontal residual (cm),4.361661,3.462149,72 ms added to reach LiDAR point clock
+2025-01-23-12-37-23.bag,Left RGB track error (px),3.756104,2.612729,
+2025-01-23-12-37-23.bag,Right RGB track error (px),3.998415,2.485246,
+2025-01-23-12-37-23.bag,Rear RGB track error (px),13.146193,1.636975,
+2025-01-23-12-37-23.bag,Thermal track error (px),8.122459,2.652399,
+2025-01-23-12-37-23.bag,Radar returns within 20 cm (%),15.243890,44.806022,clock fitted on other sweeps
+2025-01-23-12-37-23.bag,GPS horizontal residual (cm),3.800419,2.179966,72 ms added to reach LiDAR point clock
+2025-01-23-12-43-56.bag,Left RGB track error (px),9.467142,2.579124,
+2025-01-23-12-43-56.bag,Right RGB track error (px),9.133887,2.596787,
+2025-01-23-12-43-56.bag,Rear RGB track error (px),11.454342,1.435368,
+2025-01-23-12-43-56.bag,Thermal track error (px),12.706110,2.672571,
+2025-01-23-12-43-56.bag,Radar returns within 20 cm (%),24.053842,42.964630,clock fitted on other sweeps
+2025-01-23-12-43-56.bag,GPS horizontal residual (cm),8.384718,1.978997,72 ms added to reach LiDAR point clock
+2025-01-23-16-57-14.bag,Left RGB track error (px),3.684107,2.355435,
+2025-01-23-16-57-14.bag,Right RGB track error (px),3.253546,2.384337,
+2025-01-23-16-57-14.bag,Rear RGB track error (px),7.704098,1.751946,
+2025-01-23-16-57-14.bag,Thermal track error (px),5.931260,2.490335,
+2025-01-23-16-57-14.bag,Radar returns within 20 cm (%),61.437523,85.048970,clock fitted on other sweeps
+2025-01-23-16-57-14.bag,GPS horizontal residual (cm),8.469979,8.711065,72 ms added to reach LiDAR point clock
+2025-01-23-17-19-16.bag,Left RGB track error (px),4.437158,2.597195,
+2025-01-23-17-19-16.bag,Right RGB track error (px),4.219421,2.711013,
+2025-01-23-17-19-16.bag,Rear RGB track error (px),10.246379,2.120561,
+2025-01-23-17-19-16.bag,Thermal track error (px),6.311141,2.682264,
+2025-01-23-17-19-16.bag,Radar returns within 20 cm (%),55.440191,85.309640,clock fitted on other sweeps
+2025-01-23-17-19-16.bag,GPS horizontal residual (cm),8.379283,8.563036,72 ms added to reach LiDAR point clock
+2025-01-24-09-44-24_newcal.bag,Left RGB track error (px),5.085726,2.118679,
+2025-01-24-09-44-24_newcal.bag,Right RGB track error (px),5.441585,2.155190,
+2025-01-24-09-44-24_newcal.bag,Rear RGB track error (px),4.258584,1.579745,
+2025-01-24-09-44-24_newcal.bag,Thermal track error (px),9.389800,2.164543,
+2025-01-24-09-44-24_newcal.bag,Radar returns within 20 cm (%),70.970430,88.411183,clock fitted on other sweeps
+2025-01-24-09-44-24_newcal.bag,GPS horizontal residual (cm),5.925071,3.827083,72 ms added to reach LiDAR point clock
+2025-01-24-10-02-23_newcal.bag,Left RGB track error (px),5.754450,2.284867,
+2025-01-24-10-02-23_newcal.bag,Right RGB track error (px),6.102832,2.227054,
+2025-01-24-10-02-23_newcal.bag,Rear RGB track error (px),4.631648,1.691720,
+2025-01-24-10-02-23_newcal.bag,Thermal track error (px),9.867480,2.185328,
+2025-01-24-10-02-23_newcal.bag,Radar returns within 20 cm (%),69.971675,86.455963,clock fitted on other sweeps
+2025-01-24-10-02-23_newcal.bag,GPS horizontal residual (cm),7.256222,6.759779,72 ms added to reach LiDAR point clock
+2025-01-24-10-24-27.bag,Left RGB track error (px),10.512675,2.344967,
+2025-01-24-10-24-27.bag,Right RGB track error (px),10.699063,2.319700,
+2025-01-24-10-24-27.bag,Rear RGB track error (px),5.337424,1.842614,
+2025-01-24-10-24-27.bag,Thermal track error (px),10.435210,2.281605,
+2025-01-24-10-24-27.bag,Radar returns within 20 cm (%),69.206510,86.772093,clock fitted on other sweeps
+2025-01-24-10-24-27.bag,GPS horizontal residual (cm),10.506042,9.411930,72 ms added to reach LiDAR point clock
+2025-01-24-10-42-36_newcal.bag,Left RGB track error (px),5.277729,2.332250,
+2025-01-24-10-42-36_newcal.bag,Right RGB track error (px),5.764193,2.326389,
+2025-01-24-10-42-36_newcal.bag,Rear RGB track error (px),3.396933,1.472532,
+2025-01-24-10-42-36_newcal.bag,Thermal track error (px),8.341150,2.344928,
+2025-01-24-10-42-36_newcal.bag,Radar returns within 20 cm (%),66.189704,84.308906,clock fitted on other sweeps
+2025-01-24-10-42-36_newcal.bag,GPS horizontal residual (cm),8.327298,8.622464,72 ms added to reach LiDAR point clock
+2025-01-24-12-01-38_newcal.bag,Left RGB track error (px),4.528567,2.089690,
+2025-01-24-12-01-38_newcal.bag,Right RGB track error (px),4.961450,2.067525,
+2025-01-24-12-01-38_newcal.bag,Rear RGB track error (px),4.545597,1.653697,
+2025-01-24-12-01-38_newcal.bag,Thermal track error (px),8.096873,2.042474,
+2025-01-24-12-01-38_newcal.bag,Radar returns within 20 cm (%),67.345222,86.434526,clock fitted on other sweeps
+2025-01-24-12-01-38_newcal.bag,GPS horizontal residual (cm),11.106523,10.886260,72 ms added to reach LiDAR point clock
+2025-01-24-13-07-50_newcal.bag,Left RGB track error (px),6.985920,2.397413,
+2025-01-24-13-07-50_newcal.bag,Right RGB track error (px),7.663831,2.335661,
+2025-01-24-13-07-50_newcal.bag,Rear RGB track error (px),4.423886,1.324659,
+2025-01-24-13-07-50_newcal.bag,Thermal track error (px),10.626018,2.664190,
+2025-01-24-13-07-50_newcal.bag,Radar returns within 20 cm (%),32.895425,49.711625,clock fitted on other sweeps
+2025-01-24-13-07-50_newcal.bag,GPS horizontal residual (cm),7.466053,6.831031,72 ms added to reach LiDAR point clock
+route1_morning_2024-04-23-08-24-52.bag,Left RGB track error (px),3.084070,2.285063,
+route1_morning_2024-04-23-08-24-52.bag,Right RGB track error (px),3.867612,2.354910,
+route1_morning_2024-04-23-08-24-52.bag,Thermal track error (px),5.367091,2.234358,
+route1_morning_2024-04-23-08-24-52.bag,Radar returns within 20 cm (%),37.534580,54.601058,clock fitted on other sweeps
+route1_morning_2024-04-23-08-24-52.bag,GPS horizontal residual (cm),10.019488,8.463816,72 ms added to reach LiDAR point clock
+tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag,Left RGB track error (px),5.072600,2.420220,
+tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag,Right RGB track error (px),5.466469,2.481615,
+tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag,Rear RGB track error (px),8.698768,1.970922,
+tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag,Thermal track error (px),7.005607,2.205403,
+tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag,Radar returns within 20 cm (%),37.357577,61.356537,clock fitted on other sweeps
+tamu_full_stack_route_1_run_2_2024-04-23-10-27-20.bag,GPS horizontal residual (cm),8.037980,6.104959,72 ms added to reach LiDAR point clock
+tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag,Left RGB track error (px),4.113633,2.401082,
+tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag,Right RGB track error (px),4.535710,2.442711,
+tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag,Rear RGB track error (px),6.637040,2.025763,
+tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag,Thermal track error (px),6.706135,2.040998,
+tamu_full_stack_ravine_run_1_2024-04-23-12-21-36.bag,GPS horizontal residual (cm),7.160889,8.744530,72 ms added to reach LiDAR point clock
+tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag,Left RGB track error (px),2.545074,2.394906,
+tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag,Right RGB track error (px),5.168360,2.434668,
+tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag,Rear RGB track error (px),2.779767,1.722769,
+tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag,Thermal track error (px),8.015329,2.582176,
+tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag,Radar returns within 20 cm (%),11.611063,26.051055,clock fitted on other sweeps
+tamu_full_high_speed_run_1_2024-04-23-15-46-20.bag,GPS horizontal residual (cm),9.231267,6.674879,72 ms added to reach LiDAR point clock
+tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag,Left RGB track error (px),5.500475,3.007854,
+tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag,Right RGB track error (px),6.808602,3.048757,
+tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag,Rear RGB track error (px),6.575771,2.255338,
+tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag,Thermal track error (px),9.468003,3.328966,
+tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag,Radar returns within 20 cm (%),40.919384,64.771913,clock fitted on other sweeps
+tamu_full_stack_morning_run_1_2024-04-24-08-30-42.bag,GPS horizontal residual (cm),9.306849,9.423837,72 ms added to reach LiDAR point clock
+tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag,Left RGB track error (px),5.938799,3.335976,
+tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag,Right RGB track error (px),6.580400,3.459429,
+tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag,Rear RGB track error (px),4.311369,2.512669,
+tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag,Thermal track error (px),7.197076,2.456601,
+tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag,Radar returns within 20 cm (%),38.803319,64.812672,clock fitted on other sweeps
+tamu_full_stack_morning_run_2_2024-04-24-08-46-21.bag,GPS horizontal residual (cm),16.237825,17.536728,72 ms added to reach LiDAR point clock

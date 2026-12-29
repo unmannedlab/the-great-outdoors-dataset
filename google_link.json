@@ -247,11 +247,32 @@
       "sha256": "7ae3ee0a6b29758a2f34e0e67323ae4ed9b7dc4cb655901982b90c9e4415e798"
     },
     {
+      "name": "calib_refined.yaml",
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/calibration/v0.6.0/calib_refined.yaml",
+      "size_bytes": 130500,
+      "sha256": "58ce23ca033523fc4e3b0ca4ff0f1bc671fd81d84b6ab04fb363644f0b5769e1",
+      "schema_version": 2,
+      "path": "/calibration/calib_refined.yaml",
+      "description": "Optional LiDAR-relative sensor calibration for 17 recordings in go-devkit 0.6.0"
+    },
+    {
       "name": "radar_timestamp_sync.zip",
       "description": "Anchor-interpolated header.stamp -> bag_time CSV mappings (nominal 70 ms sweep offset) for drifted Oxford polar radar archives",
       "path": "/calibration/radar_timestamp_sync.zip",
       "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/calibration/radar_timestamp_sync.zip"
     }
   ],
-  "hf_bucket": "hf://buckets/maskjp/the-great-outdoors-dataset"
+  "hf_bucket": "hf://buckets/maskjp/the-great-outdoors-dataset",
+  "trajectories": [
+    {
+      "name": "GO_trajectories_v4.0.0.zip",
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip",
+      "size_bytes": 79000939,
+      "sha256": "d32d4b709054fea8cd773beaa66a5d6638f0c514049bebcf1343c73f8c88bd0c",
+      "version": "v4.0.0",
+      "recordings": 17,
+      "scoring": false,
+      "description": "Experimental fused LiDAR poses for development and qualitative analysis"
+    }
+  ]
 }

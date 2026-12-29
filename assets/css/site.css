@@ -364,6 +364,20 @@ li + li {
   color: #4b3b10;
 }
 
+#refined-calibration code,
+#trajectories code {
+  overflow-wrap: anywhere;
+}
+
+.refinement-checks {
+  margin: 1.25rem 0;
+}
+
+.refinement-checks summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
 .notice strong {
   color: #2d250c;
 }
