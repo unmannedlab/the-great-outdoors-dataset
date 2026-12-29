@@ -8,19 +8,27 @@
 
 A multimodal off-road perception dataset collected with a Clearpath Robotics Warthog UGV, combining 64-channel Ouster LiDAR, multi-view RGB cameras, FLIR Boson LWIR thermal imagery, Navtech CTS350-X spinning mmWave radar, INS, and RTK GPS with 23-class semantic annotations and human-refined captions.
 
+## Fused trajectories and per-recording calibration
+
+[View all 17 routes](https://unmannedlab.org/the-great-outdoors-dataset/trajectories/) · [Download v4.0.0 (79 MB)](https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip) · [SHA-256](https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip.sha256) · [Optional sensor calibration](https://unmannedlab.org/the-great-outdoors-dataset/platform/#refined-calibration)
+
+With [go-devkit 0.6.0](https://github.com/unmannedlab/go-devkit/releases/tag/v0.6.0), run `go-devkit download --task trajectories --out ./go_data`. Open `OPEN.html` in the printed folder. The archive includes 160,157 estimated poses across both campaigns. The reader selects the preview subset by default. Keep gaps open and use these experimental poses for qualitative analysis only. Benchmark scoring is disabled.
+
+Use `Calibration.for_sequence(name, refined=True)` to opt in to the camera, radar, GPS and IMU estimates. The original campaign files remain the defaults. See the [reader and calibration examples](https://github.com/unmannedlab/go-devkit/blob/v0.6.0/README.md#fused-trajectories-and-sensor-calibration).
+
 ## Try GO-Mini
 
-[Explore 12 scenes in your browser](https://unmannedlab.org/the-great-outdoors-dataset/mini/) · [Open in Colab](https://colab.research.google.com/github/maskjp/go-devkit/blob/v0.2.0/notebooks/01_thermal_labels.ipynb) · [Download GO-Mini (7.49 MB)](https://github.com/maskjp/go-devkit/releases/download/v0.2.0/go-mini-v2.zip)
+[Explore 12 scenes in your browser](https://unmannedlab.org/the-great-outdoors-dataset/mini/) · [Open in Colab](https://colab.research.google.com/github/unmannedlab/go-devkit/blob/v0.6.0/notebooks/01_thermal_labels.ipynb) · [Download GO-Mini (7.49 MB)](https://github.com/unmannedlab/go-devkit/releases/download/v0.6.0/go-mini-v2.zip)
 
 Compare RGB and thermal images, masks and captions from six spring and six winter training scenes. Run all cells in the CPU notebook to see where manual corrections changed **7.32% of the pixels** in the first thermal frame. This measures agreement between two annotations on one frame.
 
-For offline viewing, extract the [starter bundle (12.03 MB)](https://github.com/maskjp/go-devkit/releases/download/v0.2.0/go-mini-starter-0.2.0.zip) and open `go-demo/index.html`. For training and evaluation, use the [full v2 annotations](https://unmannedlab.org/the-great-outdoors-dataset/download/#v2-annotations).
+For offline viewing, extract the [starter bundle (about 24 MB)](https://github.com/unmannedlab/go-devkit/releases/download/v0.6.0/go-mini-starter-0.6.0.zip) and open `go-demo/index.html`. For training and evaluation, use the [full v2 annotations](https://unmannedlab.org/the-great-outdoors-dataset/download/#v2-annotations).
 
 ## Links
 
 - **Website & Documentation**: https://unmannedlab.github.io/the-great-outdoors-dataset/
 - **Dataset (Hugging Face Bucket)**: https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset
-- **Python SDK, Benchmarks & Tools (`go-devkit`)**: https://github.com/maskjp/go-devkit
+- **Python SDK, Benchmarks & Tools (`go-devkit`)**: https://github.com/unmannedlab/go-devkit
 - **Paper (IEEE IV 2026)**: [DOI: 10.1109/IV66570.2026.11623979](https://doi.org/10.1109/IV66570.2026.11623979) ([arXiv:2501.19274](https://arxiv.org/abs/2501.19274))
 
 ## Citation
