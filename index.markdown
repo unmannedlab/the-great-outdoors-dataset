@@ -64,8 +64,8 @@ permalink: /
 <section class="section section--notice" aria-label="New data releases">
   <div class="wrap">
     <div class="notice">
-      <strong>New for 17 recordings</strong> · <a href="{{ '/trajectories/' | relative_url }}">View fused trajectories v4.0.0</a> ·
-      <a href="{{ '/download/' | relative_url }}#trajectories">Download poses</a> ·
+      <strong>17 recordings</strong> · <a href="{{ '/trajectories/continuous/' | relative_url }}">Explore continuous tracks v4.2.0</a> · <a href="{{ '/trajectories/' | relative_url }}">View fused trajectories v4.0.0</a> ·
+      <a href="{{ '/download/' | relative_url }}#continuous">Download poses</a> ·
       <a href="{{ '/trajectories/route1/' | relative_url }}">View continuous Route 1 v4.1.0</a> ·
       <a href="{{ '/platform/' | relative_url }}#refined-calibration">Explore per-recording calibration</a>
     </div>

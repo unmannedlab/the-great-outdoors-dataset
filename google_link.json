@@ -283,6 +283,16 @@
       "recordings": 1,
       "scoring": false,
       "description": "Optional Route 1 morning reconstruction with source and quality flags for visualization and development"
+    },
+    {
+      "name": "GO_continuous_v4.2.0.zip",
+      "link": "https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.2.0/GO_continuous_v4.2.0.zip",
+      "size_bytes": 18118876,
+      "sha256": "22ca54135e83757f1d05f97ff0cb52afaf222c96e0e6f1f395976d9b9d7f16f3",
+      "version": "v4.2.0",
+      "recordings": 17,
+      "scoring": false,
+      "description": "One separate continuous experimental trajectory per recording with diagnostic and reconstructed poses flagged"
     }
   ]
 }

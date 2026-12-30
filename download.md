@@ -14,6 +14,27 @@ permalink: /download/
   </div>
 </section>
 
+<section class="section section--tight" id="continuous" aria-labelledby="continuous-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Experimental · v4.2.0</p>
+      <h2 id="continuous-title">Continuous trajectories</h2>
+      <p class="lead">Get one continuous track per recording for all 17 drives. This separate download preserves the original V4 poses and adds 12,857 estimates, including the Route 1 extension.</p>
+      <div class="button-row">
+        <a class="button" href="{{ '/trajectories/continuous/' | relative_url }}">Explore all 17 tracks</a>
+        <a class="button button--quiet" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.2.0/GO_continuous_v4.2.0.zip">Download CSV and TUM (18.1 MB)</a>
+      </div>
+      <p class="mini-links"><a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.2.0/GO_continuous_v4.2.0.zip.sha256">SHA-256</a><a href="{{ '/trajectories/continuous/recordings.csv' | relative_url }}">Recording index</a><a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.2/README.md#continuous-trajectories">Python reader</a></p>
+    </div>
+    <div>
+      <h3>Which files should I use?</h3>
+      <p>Use <code>poses.csv</code> for timestamps, sources and quality flags. The TUM files omit the flags. The 82.7 s Morning 2 reconstruction, Route 2 reversal and late Route 1 estimates can drift. Use these tracks for visualization and development only. Scoring is disabled.</p>
+      <p>With <a href="https://github.com/{{ site.devkit.repository }}/releases/tag/v{{ site.devkit.version }}">go-devkit {{ site.devkit.version }}</a>, run <code>go-devkit download --task continuous --out ./go_data</code>.</p>
+      <p><a href="#trajectories">Original scan intervals and warnings</a> · <a href="#route1-continuous">Route 1 only</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="section section--tight" id="trajectories" aria-labelledby="trajectory-title">
   <div class="wrap split">
     <div>
@@ -25,7 +46,7 @@ permalink: /download/
         <a class="button" href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip">Download poses (79 MB)</a>
         <a class="button button--quiet" href="{{ '/trajectories/' | relative_url }}">View all 17 routes</a>
       </div>
-      <p class="mini-links"><a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip.sha256">SHA-256</a><a href="{{ '/trajectories/recordings.csv' | relative_url }}">Recording index</a><a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.1/README.md#fused-trajectories-and-sensor-calibration">Python examples</a></p>
+      <p class="mini-links"><a href="https://huggingface.co/buckets/maskjp/the-great-outdoors-dataset/resolve/trajectories/v4.0.0/GO_trajectories_v4.0.0.zip.sha256">SHA-256</a><a href="{{ '/trajectories/recordings.csv' | relative_url }}">Recording index</a><a href="https://github.com/unmannedlab/go-devkit/blob/v0.6.2/README.md#fused-trajectories-and-sensor-calibration">Python examples</a></p>
     </div>
     <div>
       <h3>Using the estimates</h3>
@@ -255,6 +276,7 @@ permalink: /download/
             <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">GPS map</a>
             {% assign fused_label = site.data.fused[trajectory.name] %}
             {% if fused_label %}<a class="button button--quiet" href="{{ '/trajectories/' | relative_url }}#{{ fused_label }}">Fused trajectory</a>{% endif %}
+            {% if fused_label %}<a class="button button--quiet" href="{{ '/trajectories/continuous/' | relative_url }}#{{ fused_label }}">Continuous v4.2</a>{% endif %}
           </div>
         </div>
       </article>
@@ -304,6 +326,7 @@ permalink: /download/
             <a class="button button--quiet" href="{{ trajectory.map_html | relative_url }}">GPS map</a>
             {% assign fused_label = site.data.fused[trajectory.name] %}
             {% if fused_label %}<a class="button button--quiet" href="{{ '/trajectories/' | relative_url }}#{{ fused_label }}">Fused trajectory</a>{% endif %}
+            {% if fused_label %}<a class="button button--quiet" href="{{ '/trajectories/continuous/' | relative_url }}#{{ fused_label }}">Continuous v4.2</a>{% endif %}
             {% if fused_label == 'route1' %}<a class="button button--quiet" href="{{ '/trajectories/route1/' | relative_url }}">Continuous v4.1</a>{% endif %}
           </div>
         </div>
